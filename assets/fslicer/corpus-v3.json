@@ -1,0 +1,25 @@
+{
+  "schema": "3dp/constructed-fixture-corpus/1",
+  "source_sha256": "fe0eee64ac09f48d99b12c19557b99f6c68708a7dd3f1c92594184ec6fd6260c",
+  "cases": [
+    {
+      "family": "fixture-overhang-45deg",
+      "features": [
+        "overhang-45deg"
+      ],
+      "id": "overhang-45deg",
+      "input": {
+        "bytes": 1263,
+        "path": "assets/fslicer/fixtures/overhang-45deg.stl",
+        "sha256": "73094da97fc33e1a5b33491a10b2f8741cd6c63584f01c1f1d3e7e82944c5089"
+      },
+      "kind": "constructed_fixture",
+      "native_scope": "behavior_oracle",
+      "routes": [
+        "qidi",
+        "prusa"
+      ],
+      "split": "fixture"
+    }
+  ]
+}

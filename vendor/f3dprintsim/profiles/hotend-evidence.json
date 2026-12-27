@@ -1,0 +1,44 @@
+[
+  {
+    "title": "QIDI Q2 technical specifications",
+    "url": "https://qidi3d.com/pages/qidi-q2-techspecs",
+    "kind": "Manufacturer specification",
+    "use": "Machine identity and standard nozzle. Internal bore geometry, wall conductance and usable PLA flow are not established by the maximum nozzle temperature."
+  },
+  {
+    "title": "Zhang et al. (2022), Temperature Analyses in Fused Filament Fabrication",
+    "url": "https://journals.sagepub.com/doi/full/10.1089/3dp.2020.0339",
+    "kind": "Published CFD plus separate IR experiment",
+    "use": "E3D v6, 2.85 mm ColorFabb PLA, 1 mm nozzle, 200 C wall. Table 2 temperatures are CFD means. The measured relative IR drop between lowest and highest flow is 10.1 C. The inherited Bi=4.18 fit used the CFD values as skin temperatures, so it is not independent validation."
+  },
+  {
+    "title": "Rheological characterization of complex fluids through a table-top 3D printer (2022)",
+    "url": "https://link.springer.com/article/10.1007/s00397-022-01361-0",
+    "kind": "Experimental rheology, different PLA grade",
+    "use": "BewiSynbra PLA 710M. Reported high-shear fit at 180 C: K=83 kPa s^n, n=0.4, 20–200 /s. Shown only over that range; not installed as a universal PLA law or extended to printing shear rates."
+  },
+  {
+    "title": "de Vries et al. (2024), Pressure drop non-linearities",
+    "url": "https://doi.org/10.1016/j.addma.2024.103966",
+    "kind": "Experimental pressure and numerical study",
+    "use": "Backflow and elastic effects can contribute substantially to pressure. Our viscous capillary calculation omits them; hydraulic force is not measured feeder force."
+  },
+  {
+    "title": "Shared library: Osswald, Understanding Polymer Processing, 2nd edition",
+    "url": "",
+    "kind": "Existing local textbook",
+    "use": "Temperature dependence, shear thinning, capillary flow and heat-transfer foundations. Local source: knowledge/3dprint/library/books/corpus/osswald-processing-2e/reading.md."
+  },
+  {
+    "title": "RSC Advances 2018, PLA/polyamide blend surface-energy estimates (Table 5)",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2018/ra/c8ra03339k",
+    "kind": "Published extrapolated estimate, not direct Q2 melt measurement",
+    "use": "Table 5 gives PLA 26.0 mN/m at 200 C and 24.3 at 230 C, with temperature coefficient magnitude 0.060 mN/(m K). The history model starts at 26.0 and uses slope -0.060. Grade transfer, wetting and extrapolation remain uncertain; user scenarios span 20–45 mN/m."
+  },
+  {
+    "title": "Primkulov (2026), Beyond Tate’s law: Geometric control of pendant drop detachment",
+    "url": "https://doi.org/10.1103/95pk-yfpr",
+    "kind": "Primary research on drop-detachment geometry, not PLA validation",
+    "use": "Gravity and surface tension set a classical force-balance drop scale, but geometry changes detachment. We use that reduced scale with an assumed correction factor, not a dynamic viscoelastic breakup prediction."
+  }
+]

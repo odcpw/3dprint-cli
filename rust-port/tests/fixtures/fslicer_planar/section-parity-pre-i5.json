@@ -1,0 +1,141 @@
+{
+  "schema": "3dp/fslicer-section-parity/1",
+  "produced_by": "rust-port/tests/planar_section_parity.rs dump_section_hashes compiled at 71e7478 (pre-I5 sectioning; binary copied before any I5 edit took effect)",
+  "hash": "sha256 of serde_json::to_vec(&LayerSection.polygons.regions)",
+  "fixtures": {
+    "box": [
+      {
+        "index": 0,
+        "section_tick": 0,
+        "regions_sha256": "474b495c05391ad175c02c6986e0424975901ca468dfcb7aef2c673d3bf76f70"
+      },
+      {
+        "index": 0,
+        "section_tick": 50000,
+        "regions_sha256": "474b495c05391ad175c02c6986e0424975901ca468dfcb7aef2c673d3bf76f70"
+      },
+      {
+        "index": 0,
+        "section_tick": 100000,
+        "regions_sha256": "474b495c05391ad175c02c6986e0424975901ca468dfcb7aef2c673d3bf76f70"
+      },
+      {
+        "index": 0,
+        "section_tick": 199999,
+        "regions_sha256": "474b495c05391ad175c02c6986e0424975901ca468dfcb7aef2c673d3bf76f70"
+      },
+      {
+        "index": 0,
+        "section_tick": 200000,
+        "regions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "cavity": [
+      {
+        "index": 0,
+        "section_tick": 50000,
+        "regions_sha256": "cdedd55b43e302aac71ffd58a37667cfeac7a55c8b4dfd264f60c0ce764a837c"
+      },
+      {
+        "index": 0,
+        "section_tick": 100000,
+        "regions_sha256": "524bb8cbcb18a87ef3e4d315b0d2be88223070ccd20e0dffdd08e86330bd9a94"
+      },
+      {
+        "index": 0,
+        "section_tick": 200000,
+        "regions_sha256": "524bb8cbcb18a87ef3e4d315b0d2be88223070ccd20e0dffdd08e86330bd9a94"
+      },
+      {
+        "index": 0,
+        "section_tick": 300000,
+        "regions_sha256": "cdedd55b43e302aac71ffd58a37667cfeac7a55c8b4dfd264f60c0ce764a837c"
+      },
+      {
+        "index": 0,
+        "section_tick": 350000,
+        "regions_sha256": "cdedd55b43e302aac71ffd58a37667cfeac7a55c8b4dfd264f60c0ce764a837c"
+      }
+    ],
+    "cylinder96": [
+      {
+        "index": 0,
+        "section_tick": 0,
+        "regions_sha256": "ccf4f50295b8dddac48840e44a841b4f8e25c5d3ca6e2536fd2b624dc724d117"
+      },
+      {
+        "index": 0,
+        "section_tick": 73000,
+        "regions_sha256": "dd2b9cdecb6c004abce83bc8845054853778b2d8fa19c41095eacdbade05d66d"
+      },
+      {
+        "index": 0,
+        "section_tick": 100000,
+        "regions_sha256": "436f4782f428a1b2f12e53aaa4870af81049e52fde14df331a254a66c3d26a1a"
+      },
+      {
+        "index": 0,
+        "section_tick": 150000,
+        "regions_sha256": "cf00f481995794ab3afae03c69e442540e14fab6c90e113384fe7546299df722"
+      }
+    ],
+    "cube342": [
+      {
+        "index": 0,
+        "section_tick": 71000,
+        "regions_sha256": "6684e28e53bfaec8686ca3d9b0b9c4be26858bc330e021f4612242f9d312002d"
+      },
+      {
+        "index": 0,
+        "section_tick": 100000,
+        "regions_sha256": "6684e28e53bfaec8686ca3d9b0b9c4be26858bc330e021f4612242f9d312002d"
+      }
+    ],
+    "octahedron": [
+      {
+        "index": 0,
+        "section_tick": -100000,
+        "regions_sha256": "31c49f2b5006ff7a553f0358f0844ddd69982f3537b744fcf8d981a8247649a6"
+      },
+      {
+        "index": 0,
+        "section_tick": 0,
+        "regions_sha256": "8be971d5479e950236f9e1787a89b319f55042d1ad8998b1a055278adbeecfcf"
+      },
+      {
+        "index": 0,
+        "section_tick": 100000,
+        "regions_sha256": "31c49f2b5006ff7a553f0358f0844ddd69982f3537b744fcf8d981a8247649a6"
+      },
+      {
+        "index": 0,
+        "section_tick": 50000,
+        "regions_sha256": "a17bdf92ebabf0302fd5abd0096d557e225976ce424b1929435855519f8385ff"
+      }
+    ],
+    "pins3mf_model": [
+      {
+        "index": 0,
+        "section_tick": 570000,
+        "regions_sha256": "dbb2c960616aa1c96afb95f61cd0efb8e208134638823f32b48fdc7719d6758c"
+      },
+      {
+        "index": 0,
+        "section_tick": 620000,
+        "regions_sha256": "42132c015827b7e2076ff8181b22abf049de0ecee33128835a6bd77a8784b493"
+      }
+    ],
+    "pins3mf_pin": [
+      {
+        "index": 0,
+        "section_tick": 570000,
+        "regions_sha256": "dc153f4eb4e6cd5bbc2c1eac775e1e7245b9c6b83c474fed1f8ecea428ea5373"
+      },
+      {
+        "index": 0,
+        "section_tick": 620000,
+        "regions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ]
+  }
+}

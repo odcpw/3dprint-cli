@@ -1,0 +1,56 @@
+# FM12 attached text: every default and threshold of the `text` edit.
+# Embedded in the binary (rust-port/src/modeller/text/text-profile.toml); its sha256 is recorded
+# in every text effect. Millimetres throughout.
+schema = "3dp/model-text-profile/1"
+
+[legibility]
+# QIDI Q2 line width of the repository's 0.16 mm figurine process (outer_wall_line_width).
+# The effective minimum stroke and gap are max(request, line width). `model prepare` binds
+# the value to the slice process instead (outer_wall_line_width, hash-bound).
+line_width_mm = 0.42
+# Stroke width: the largest disk diameter whose opening removes at most this fraction of the
+# footprint area. Gap: the largest diameter whose closing fills at most this fraction. The
+# fraction admits the corner losses of every disk opening ((1 - pi/4) r^2 per right corner).
+max_changed_area_fraction = 0.05
+# Bisection resolution of both measurements.
+width_resolution_mm = 0.001
+
+[outline]
+# Chord tolerance when flattening TrueType quadratics, and the arc tolerance of round offsets.
+flatten_tolerance_mm = 0.002
+arc_tolerance_mm = 0.0005
+max_characters = 64
+min_cap_height_mm = 0.5
+max_cap_height_mm = 100.0
+max_depth_mm = 20.0
+max_font_bytes = 33554432
+max_footprint_vertices = 200000
+
+[attachment]
+# Emboss: glyph solids reach overlap_mm below the text plane. Engrave: the cutting solid
+# reaches overlap_mm above it. Both must exceed max_surface_deviation_mm + min_embed_mm.
+overlap_mm = 0.3
+min_embed_mm = 0.1
+# The surface under every footprint sample must lie within this distance of the text plane
+# (a flat face: 0; a gently curved one: its sagitta over the footprint).
+max_surface_deviation_mm = 0.15
+# Grid spacing of footprint samples (plus every footprint vertex), and the most allowed.
+sample_spacing_mm = 0.1
+max_samples = 400000
+# Rays look this far beyond the operand, along both directions of n.
+search_mm = 5.0
+# A protected face within this distance of the operand refuses before Blender runs; other
+# surfaces this close above the operand count as obstruction.
+clearance_mm = 0.2
+# Engrave: material left under the groove floor must be at least this (two Q2 walls).
+min_wall_mm = 0.87
+
+[verification]
+# Measured volume change against the footprint area times the probed relief.
+volume_tolerance_fraction = 0.01
+# Area of the generated glyph tops (emboss) or groove floors (engrave) against the footprint.
+cap_area_tolerance_fraction = 0.005
+cap_normal_tolerance_deg = 0.5
+cap_plane_tolerance_mm = 0.0001
+# Blender's FreeType area of each glyph (scaled by the font bbox height) against the native one.
+glyph_area_tolerance_fraction = 0.002

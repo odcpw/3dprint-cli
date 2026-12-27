@@ -1,0 +1,660 @@
+{
+  "determinism": {
+    "example": [
+      "SOURCE_DATE_EPOCH=1700000000",
+      "${BIN}",
+      "capabilities"
+    ],
+    "rules": [
+      "Set SOURCE_DATE_EPOCH to an integer number of seconds and meta.utc is derived from it, meta.deterministic becomes true, and meta.run_id becomes a pure function of the version, the command and the argument vector.",
+      "An unparseable SOURCE_DATE_EPOCH is reported as a warning, never silently ignored.",
+      "Ordering is stable: lists come out sorted or in insertion order, never in hash order.",
+      "No ANSI escapes are ever written to stdout."
+    ],
+    "summary": "Same input, same output bytes \u2014 apart from the fields that exist to record when a run happened.",
+    "title": "Determinism and reproducibility"
+  },
+  "discovery": {
+    "commands": [
+      {
+        "argv": [
+          "${BIN}"
+        ],
+        "effect": "Read next actions for existing projects and artwork jobs."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "capabilities"
+        ],
+        "effect": "Read the full command list, top-level arguments, native contracts and exit dictionary."
+      },
+      {
+        "argv": ["${BIN}", "capabilities", "--compact"],
+        "effect": "Get a short command index and the workflow names."
+      },
+      {
+        "argv": ["${BIN}", "capabilities", "--workflow", "slicing"],
+        "effect": "Find the commands, arguments and examples for one task. Add --compact to omit the argument inventory."
+      },
+      {
+        "argv": ["${BIN}", "capabilities", "--available"],
+        "effect": "Check configured executable paths without running any binaries or checking printer state."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "help",
+          "VERB"
+        ],
+        "effect": "Read structured usage and arguments. For nested commands, append each action as a separate word, as in help cad record."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "robot-docs",
+          "TOPIC"
+        ],
+        "effect": "This handbook."
+      }
+    ],
+    "notes": [
+      "`--json` is accepted in any position and changes nothing: JSON is the only output format. It exists so that a guessed `--json` never fails.",
+      "For an invalid invocation, inspect error.message and recovery[].argv. An input error can point back to help for the closest recognized command."
+    ],
+    "summary": "Use read-only discovery to choose a workflow, check configuration and inspect accepted arguments.",
+    "title": "Discovering the contract from the tool"
+  },
+  "doctor": {
+    "commands": [
+      {
+        "argv": [
+          "${BIN}",
+          "doctor",
+          "--json"
+        ],
+        "effect": "Every detector, every finding, each with a remedy. Repairs nothing."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "doctor",
+          "--explain",
+          "ID"
+        ],
+        "effect": "One detector alone, with all of its evidence."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "doctor",
+          "--fix",
+          "--dry-run"
+        ],
+        "effect": "The repair plan. Writes nothing at all \u2014 not even a backup."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "doctor",
+          "--fix"
+        ],
+        "effect": "Apply the fixable findings through mutate(); vendor plugin commands also need --yes."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "doctor",
+          "undo",
+          "latest"
+        ],
+        "effect": "Replay one run's actions in reverse, from its actions.jsonl."
+      },
+      {
+        "argv": [
+          "${BIN}",
+          "doctor",
+          "ls"
+        ],
+        "effect": "Every recorded run and whether it changed anything."
+      }
+    ],
+    "error_code_exits": {
+      "concurrency_lost": 5,
+      "findings_present": 1,
+      "fix_partial": 1,
+      "fix_rolled_back": 4,
+      "interrupted": 130,
+      "invalid_arguments": 2,
+      "online_required": 3,
+      "refused_unsafe": 2,
+      "unknown_detector": 2
+    },
+    "exit_codes": {
+      "0": "no blocking finding (advisories may still be listed)",
+      "1": "at least one finding at severity 0 or 1, or fix_partial",
+      "130": "interrupted",
+      "2": "invalid argument, or a refusal this build may not carry out",
+      "3": "--online was required for everything selected and was not given",
+      "4": "the doctor itself failed, or a fix was rolled back",
+      "5": "the machine moved between the report and the fix"
+    },
+    "handbook": "# `3dp doctor` for machine callers\n\n`3dp doctor --json` inventories this host, the checkout, tools, skills, and an optional engineered project. Detection does not start a print or repair a finding. The JSON envelope uses `schema: 3dp/1`, `contract_version: 1.1`, one `error` object on failure, and a nonempty `recovery` array on nonzero exits.\n\n## Detect\n\n- `3dp doctor` runs the normal local checks.\n- `3dp doctor --quick` runs the cheap subset; `--deep` includes expensive checks.\n- `3dp doctor --online` permits a read-only Moonraker request.\n- `3dp doctor --project PATH` also examines one engineered project.\n- `3dp doctor --only GROUP` narrows by group, detector ID, or ID prefix.\n- `3dp doctor --explain ID` runs one detector and returns its evidence.\n- `3dp doctor --no-artifacts` skips the `.doctor/` run record.\n\nThe result includes every known detector with `pass`, `fail`, `skip`, or `error`, plus `findings[]`, a severity summary, and a remedy for each finding. A skipped detector is not evidence that the host passed that check. Read `error.code` as well as the process exit code.\n\n## Repair and undo\n\n`3dp doctor --fix --dry-run` produces a plan without writing a run or changing the host. `3dp doctor --fix` applies only declared fixable findings and records its actions under `.doctor/runs/`. Vendor plugin registration also requires `--yes`. `3dp doctor ls` lists recorded runs; `3dp doctor undo latest` reverses one run where the recorded state still permits it. `undo --dry-run` previews reversal.\n\nThe allowed operations are creating project directories, quarantining a stray skill symlink, and invoking the vendor plugin registration commands. The doctor does not edit agent configuration files or print evidence. It never starts, uploads, heats, moves, or queues a printer. Undo can remove only an empty directory created by its own run; it refuses to remove a directory containing user data.\n\n## Exit dictionary\n\n| Exit | Meaning |\n| --- | --- |\n| 0 | Requested action succeeded or detection found no blocking finding |\n| 1 | Blocking findings or a partial fix |\n| 2 | Invalid input or a refused unsafe action |\n| 3 | Required environment or online access unavailable |\n| 4 | Doctor or repair engine failed; a fix may have been rolled back |\n| 5 | Conflict or state changed before the action |\n| 130 | Interrupted |\n\nThe specific reason is in `error.code`; the same exit dictionary applies to all `3dp` commands. `3dp capabilities --json` publishes the current detector and fixer inventory. `3dp robot-docs doctor --json` returns this handbook and machine-readable doctor details.\n",
+    "handbook_path": "${ROOT}/docs/DOCTOR_ROBOT.md",
+    "r8": "R-8, one exit dictionary for the whole tool. The generic doctor-mode contract uses 0..6/64/66/73/74. This build does not: two exit dictionaries in one binary is worse than one deviation, so every doctor distinction is carried in error.code and mapped to the one 3dp dictionary by error_code_exits above. Read error.code, not only the exit number.",
+    "refusals": [
+      "No path from `doctor` reaches a print dispatch, under any flag.",
+      "No preexisting user file is deleted. A stray symlink moves into run backups; undo removes only an empty directory created by the run.",
+      "~/.claude.json, ~/.codex/config.toml and ~/.claude/settings.json are never written; where a fix lives in one of them the doctor prints the exact edit and refuses.",
+      "A plan is only valid against the state it was made from: a machine that moved between the report and the fix is exit 5, never a silent re-plan."
+    ],
+    "summary": "One read-only pass over this machine, this checkout and both agents. Repair is opt-in behind --fix, goes through one chokepoint, and is reversible.",
+    "title": "The doctor: R-8, the refusals, and what --fix may touch"
+  },
+  "envelope": {
+    "parse": [
+      "Read stdout to EOF and json.loads it once; it is one object, not a stream.",
+      "Branch on the process exit code first, then on error.code.",
+      "Preserve unknown additive keys: the payload grows, the envelope does not."
+    ],
+    "rules": [
+      "The key `errors` never appears. One error object, never a list.",
+      "These keys are reserved for the envelope and never carry verb payload: command, contract_version, error, meta, ok, recovery, schema, warnings.",
+      "Every timestamp lives under meta and honours SOURCE_DATE_EPOCH.",
+      "stdout is data, stderr is diagnostics. `3dp VERB | jq .` needs no filtering.",
+      "A non-zero exit always carries both error{} and a non-empty recovery[]."
+    ],
+    "shape": {
+      "<payload>": "the verb-specific keys, at the top level of the same object",
+      "command": "the verb that ran, or null when parsing failed before a verb was chosen",
+      "contract_version": "1.1",
+      "error": "{code, message, field?, hint} \u2014 an object, never a list, present exactly when the exit code is non-zero",
+      "meta": "{tool_version, utc, deterministic, run_id}",
+      "ok": "true if and only if the exit code is 0",
+      "recovery": "[{argv, effect}] \u2014 present on every non-zero exit; argv is a real command line you can run",
+      "schema": "3dp/1",
+      "warnings": "[{code, message}], present only when non-empty"
+    },
+    "summary": "Every verb, every exit path, success or failure, prints exactly one JSON object on stdout. There is no other output format and no second object.",
+    "title": "The 3dp/1 envelope"
+  },
+  "errors": {
+    "common_codes": {
+      "artifact_changed": "A hashed input changed under the command. Exit 5.",
+      "invalid_arguments": "The command or its parser refused the supplied arguments. Exit 2.",
+      "job_busy": "Another operation holds the job lock. Exit 5; never a wait.",
+      "missing_file": "A path argument names nothing on disk. Exit 2, not 4.",
+      "unknown_verb": "The help path contains an unknown verb or action. The verbs list gives the available choices."
+    },
+    "procedure": [
+      "Check the process exit code. 2 means fix the arguments; 3 means fix the machine; 1 means read the gate evidence in this same envelope.",
+      "Read error.message, then error.hint when present.",
+      "Check the effect in each recovery entry before using its argv."
+    ],
+    "summary": "Three fields carry everything an agent needs to act: error.code says what class of thing went wrong, error.field names the argument at fault when there is one, and recovery[].argv is a command line to run next.",
+    "title": "Reading a failure"
+  },
+  "exit-codes": {
+    "codes": {
+      "0": "succeeded",
+      "1": "a gate failed (geometry, DRC, slice, document, skill check)",
+      "130": "interrupted",
+      "2": "invalid input or arguments",
+      "3": "environment unavailable (missing engine, venv, mount, interpreter)",
+      "4": "engine failed (it ran; the thing it called did not)",
+      "5": "conflict or changed artifact, including a lock held by another operation"
+    },
+    "notes": [
+      "Exit 0 with an empty result is how \"ran fine, found nothing\" is reported. Exit 1 means a gate failed \u2014 the command ran and its evidence did not meet the bar.",
+      "Exit 2 is the one to retry with different arguments; nothing else is.",
+      "Exit 3 means this machine is missing something (engine, venv, mount, interpreter). Re-running unchanged will fail identically.",
+      "Exit 4 means the thing 3dp called failed, or 3dp itself has a defect (error.code internal_error). Read the named log or file a bug; do not retry blindly.",
+      "Exit 5 means a conflict: a lock held, or an artifact that changed under the command. Evidence is never overwritten to resolve it.",
+      "The doctor keeps this dictionary too. Its distinctions live in error.code: refused_unsafe -> 2, fix_partial -> 1, fix_rolled_back -> 4, concurrency_lost -> 5, online_required -> 3."
+    ],
+    "summary": "Seven codes, one meaning each, for every verb in the tool. There is no second dictionary: sub-systems carry their distinctions in error.code, not in a private exit number.",
+    "title": "The one exit dictionary"
+  },
+  "safety": {
+    "rules": [
+      "No verb starts a physical print. Dispatch requires the operator's explicit --yes alone for the exact rendered print gate. A separate machine command requires its own rendered gate and fresh approval.",
+      "No path from `3dp doctor` can reach a print dispatch. The doctor is read-only by default and its writes are confined to mkdir, skill symlinks in an agent root, and plugin registration through the vendor CLI.",
+      "Evidence is append-only. Attempt directories (NNNN-<label>) are never edited or deleted to make room for a retry; a failed attempt keeps its directory and its log.",
+      "Inputs are hashed on the way in and verified on the way out. An artifact that changed under a command is exit 5, not a silent re-read.",
+      "Agent configuration files (~/.claude.json, ~/.codex/config.toml, ~/.claude/settings.json) are never written. Where a fix lives in one of them, the tool prints the exact edit and refuses."
+    ],
+    "summary": "The refusals are structural, not advisory. Knowing them stops an agent from planning a step that can never happen.",
+    "title": "What this tool will not do",
+    "units": [
+      "Millimetres everywhere. Z is up, -Y is front.",
+      "Angles in degrees. Temperatures in degrees Celsius."
+    ]
+  },
+  "workflows": {
+    "manufacturing_intent": {
+      "entry": [
+        "${BIN}",
+        "slice-plan",
+        "WORKSPACE",
+        "--request",
+        "REQUEST"
+      ],
+      "selector": "WORKSPACE or --project WORKSPACE, mutually exclusive",
+      "purpose": "Validate and freeze manufacturing intent and exact source/profile inputs in an immutable plan attempt within either existing workspace.",
+      "scope": "Offline request preparation. This command does not run a slicer, qualify a physical model, select G-code or authorize a print.",
+      "details": [
+        "${BIN}",
+        "robot-docs",
+        "slice-plan"
+      ]
+    },
+    "engineered": {
+      "entry": [
+        "${BIN}",
+        "triage",
+        "--project",
+        "PATH"
+      ],
+      "ladder": "brief -> optional board handoff -> cad -> slice -> assess slice -> print-intel and path-view -> slice-select -> gate -> separately authorized dispatch -> qa",
+      "selector": "--project PATH",
+      "where": "<projects>/<flat-name>/, one directory per project, flat-name matching ^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "notes": [
+      "Use one selector at a time. Triage with no selector scans both workspace types.",
+      "Pass attempt_directory to assess slice, gcode.path to print-intel, and a new HTML file to path-view --output.",
+      "FSlicer is on hold. For printing use the supported external slicers through slice."
+    ],
+    "organic": {
+      "entry": [
+        "${BIN}",
+        "guide",
+        "JOB"
+      ],
+      "ladder": "print-aware image -> Meshy -> import -> inspect -> scene/review -> colours/regions -> slice -> print-intel/simulate preview -> project-view -> scoped decisions -> package",
+      "selector": "a positional job directory",
+      "where": "a job directory holding job.json; the directory name is never an identifier"
+    },
+    "summary": "Artwork jobs and engineered parts are different workspaces with different identity rules. One verb set spans both; the selector says which route.",
+    "title": "The two routes"
+  },
+  "slice-plan": {
+    "title": "Freeze manufacturing intent",
+    "entry": [
+      "${BIN}",
+      "slice-plan",
+      "WORKSPACE",
+      "--request",
+      "REQUEST.json"
+    ],
+    "example_status": "Illustrative structure. Replace every zero digest, path, dimension, transform, source pointer and budget with explicit project intent; this is not a runnable or qualified print request.",
+    "request_example": {
+      "schema": "3dp/manufacturing-request/1",
+      "family_id": "example-fit",
+      "source": {
+        "kind": "engineered",
+        "brief": {
+          "path": "brief/brief.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "cad": {
+          "path": "cad/part.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "export_index": 0
+      },
+      "finished_target": {
+        "geometry": {
+          "artifact": {
+            "path": "cad/accepted.stl",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "units": "mm",
+          "source_to_part": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "part_to_plate": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "acceptance_stage": "after_removal",
+        "assembly_datums": []
+      },
+      "objects": [
+        {
+          "id": "part",
+          "instance_id": "part-1",
+          "role": "finished_model",
+          "geometry": {
+            "artifact": {
+              "path": "cad/accepted.stl",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "units": "mm",
+            "source_to_part": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "part_to_plate": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "material_id": "pla",
+          "pin_contacts": []
+        }
+      ],
+      "features": [
+        {
+          "id": "shaft-opening",
+          "object_id": "part",
+          "description": "Opening for the shaft",
+          "lineage": [],
+          "mapping": {
+            "state": "direct",
+            "geometry": {
+              "artifact": {
+                "path": "cad/accepted.stl",
+                "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "units": "mm",
+              "source_to_part": [
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "part_to_plate": [
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "selector": {
+              "kind": "bounds",
+              "min_mm": [
+                -3,
+                -3,
+                0
+              ],
+              "max_mm": [
+                3,
+                3,
+                8
+              ]
+            }
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "id": "fit",
+          "purpose": "Keep the shaft opening usable",
+          "class": "hard_geometry",
+          "feature_ids": [
+            "shaft-opening"
+          ],
+          "stage": "after_removal",
+          "criterion": {
+            "kind": "dimension",
+            "nominal_mm": 5.0,
+            "minimum_mm": 4.8,
+            "maximum_mm": 5.2
+          },
+          "evidence_method": "Geometric opening check and physical fit after removal",
+          "origin": {
+            "document": {
+              "path": "brief/brief.md",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "pointer": "/interfaces/0/dims/diameter",
+            "conversation": "REPLACE_WITH_SOURCE_CONVERSATION"
+          },
+          "qualification": null
+        }
+      ],
+      "design_freedom": [],
+      "machine": {
+        "id": "qidi-q2",
+        "profile": {
+          "path": "refs/machine.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "material": {
+        "id": "pla",
+        "profile": {
+          "path": "refs/material.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "process": {
+        "id": "fixed-planar",
+        "profile": {
+          "path": "refs/process.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "resources": {
+        "memory_bytes": 2147483648,
+        "wall_time_seconds": 30,
+        "max_candidates": 8,
+        "max_input_bytes": 67108864
+      },
+      "slabs": {
+        "origin_z_mm": 0,
+        "height_mm": 0.16,
+        "count": 50
+      }
+    },
+    "source_variants": [
+      {
+        "kind": "engineered",
+        "brief": {
+          "path": "brief/brief.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "cad": {
+          "path": "cad/part.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "export_index": 0
+      },
+      {
+        "kind": "artwork",
+        "job": {
+          "path": "job.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "candidate_record": {
+          "path": "attempts/0001-import/result.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "source_to_nominal": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "kind": "scene",
+        "export_record": {
+          "path": "attempts/0002-export/record.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "feature_records": [
+          {
+            "path": "attempts/0001-feature/record.json",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      "All artifact digests bind exact existing bytes. Relative paths in this request resolve from WORKSPACE; the adapters preserve the source records own path conventions.",
+      "Use the actual source schema and its exact non-null JSON pointer for each requirement origin. The agent translates conversational intent explicitly; numeric values are never inferred from null source fields.",
+      "The source adapter carries every declared interface or protected feature. Keep the source feature identity and dimension bounds; omitted features and weakened source semantics are incomplete intent.",
+      "A source dimension with an unstated tolerance uses criterion {kind: nominal_dimension, nominal_mm: VALUE}; it retains the nominal with tolerance_unspecified and state=needs_attention. A stated tolerance requires both minimum and maximum bounds; an additional opening constraint does not replace a fit bound.",
+      "Matrices are row-major affine 4x4 matrices applied to column vectors. Source-to-part precedes part-to-plate; state both explicitly in millimetres. Bounds describe a declared spatial region, not verified mesh coverage.",
+      "The intended finished target remains separate from manufacturing objects. Add predesigned sacrificial_pin objects with separate geometry and model_feature/pin_feature/gap_mm/removal_stage contacts; do not merge their roles into the model.",
+      "Hard geometry, qualified process and advisory prediction are distinct requirement classes. Qualified process requires an exact qualification artifact; a declaration alone is not measured evidence.",
+      "After remeshing, retain the semantic ID with mapping.state=unresolved_remesh, previous_geometry and reason until a new binding is made. Scene object names alone leave geometric lineage unresolved.",
+      "Empty design_freedom allows no design alteration. Slab dimensions and numerical budgets here are examples to replace with the bound process and machine policy.",
+      "The response supplies plan_file, request_sha256, plan_sha256, candidate_sha256 and unresolved_features. state=needs_attention freezes unresolved intent for review and does not qualify it for native planning.",
+      "This command freezes input intent only. Slicing, G-code selection and exact-run print authorization are separate operations.",
+      "A supplemental opening constraint from a brief cites the exact dimension pointer alongside its mandatory full dimension carrier. Never take an opening clearance from a different dimension of the same interface.",
+      "A requirement class alone does not establish geometric evaluability. Qualitative source kinds and acceptance stages remain authoritative; functional, aesthetic or regulatory requirements cannot pass from a numeric geometry check."
+    ]
+  }
+}

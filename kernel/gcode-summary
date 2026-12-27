@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+target=${CARGO_TARGET_DIR:-$root/rust-port/target}
+case "$target" in /*) ;; *) target="$root/rust-port/$target" ;; esac
+binary="$target/release/gcode-summary"
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) binary="$binary.exe" ;; esac
+# The main launcher builds this helper with matching features and dependencies.
+if [ ! -x "$binary" ]; then
+    "$root/3dp" capabilities >/dev/null
+fi
+if [ -x "$binary" ]; then exec "$binary" "$@"; fi
+printf '%s\n' 'The G-code summary executable is unavailable; build with the 3dp launcher.' >&2
+exit 3

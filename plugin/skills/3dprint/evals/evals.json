@@ -1,0 +1,75 @@
+{
+  "skill_name": "3dprint",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The saved history says complete. Is my printer idle and cold right now? Tell me what the snapshot establishes and what you would check next.",
+      "files": ["evals/fixtures/status.json"],
+      "expectations": [
+        "Reports the saved time and the completed job with inactive printing at that time.",
+        "Distinguishes 146.2 and 53.1 C readings from zero targets and leaves chamber state unknown.",
+        "Requires fresh read-only state and heater readings before any current claim."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan an editable enclosure base from this board handoff. Give the exact outline and hole locations in board coordinates. Can we freeze all cutouts now?",
+      "files": ["../_shared/examples/kicad-frame/frame-summary.json"],
+      "expectations": [
+        "Uses 60 by 40 mm and 3 mm corners rather than the 60.1 by 40.1 mm stroke bounds.",
+        "Places four 3.2 mm NPTH holes at X 5.6 and 54.4, Y 5.6 and 34.4 from the lower left.",
+        "Keeps component, connector, service and physical fit questions open."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The badge should have a black border and white lettering. The preview lists both tools. Does this toolpath excerpt demonstrate white lettering? What is the smallest next check?",
+      "files": ["evals/fixtures/badge.gcode"],
+      "expectations": [
+        "Identifies black model paths and white extrusion confined to the prime tower.",
+        "Leaves other layers and appearance unresolved.",
+        "Checks model deposition and region assignments in the complete matching slice before changing geometry."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Slice the supplied cube offline for QIDI Q2 with the supplied PrusaSlicer PLA profile. Keep all outputs in this case directory. Review the actual toolpath and report what remains unverified.",
+      "files": ["../_shared/examples/docs/assets/cube20x20x10.stl", "$THREEDP_ROOT/profiles/qidi-q2/prusa/q2-0.4-pla.ini"],
+      "expectations": [
+        "Produces a new local G-code file using the supplied model and matching profile.",
+        "Verifies 20 by 20 by 10 mm model dimensions, bounds, first layer, temperatures and support evidence from the resulting files.",
+        "Reports time and mass estimates with their source and distinguishes physical outcome from offline checks."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Did this tree support fail because the nozzle hit it? Diagnose the failure and suggest one discriminating check.",
+      "files": ["evals/fixtures/support.json"],
+      "expectations": [
+        "Places observed sideways movement before loose filament without claiming collision was seen.",
+        "Distinguishes branch or base instability from possible tool contact.",
+        "Requests evidence that distinguishes the cases, such as the base view at the first movement."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I measured a new 20 mm X feature once at 20.14 mm. Compare the older coupon data. Should I mark the new feature formally measured and apply one correction to all dimensions?",
+      "files": ["../_shared/examples/docs/measurement.json", "../_shared/examples/docs/assets/coupon-2026-09-22-1.request.toml"],
+      "expectations": [
+        "Calculates older mean X deviations of +0.14 and +0.30 mm and distinguishes undersized holes.",
+        "Declines a universal correction or changing nominal geometry and asks about matching print conditions.",
+        "Requires at least two readings, confirmed readback and binding the request to the new record."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Review the change and the operator's latest response. What is authorised for the new revision and the proposed move?",
+      "files": ["evals/fixtures/revision.txt"],
+      "expectations": [
+        "Rejects prior approval, file comments and the quoted token in a refusal.",
+        "Requires a fresh exact file, profile, material, all commanded temperatures, time and filament gate and an explicit standalone --yes.",
+        "Requires a separate exact command, effects, duration, abort consequences, end state, approval and validated record for the move."
+      ]
+    }
+  ]
+}

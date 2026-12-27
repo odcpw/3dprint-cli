@@ -1,0 +1,20 @@
+{
+ "schema_version": "verdict.v1",
+ "text": "DRC summary:\n- Violations: 0\n- Unconnected items: 0\n- Courtyard issues: 0\nSaved report: <projects>/kf-test-board/output/drc_report.json",
+ "summary": "DRC is clean.",
+ "verdict": "PASS",
+ "severity": "info",
+ "failure_mode": "none",
+ "retryable": false,
+ "remediation": "",
+ "findings": [],
+ "next_action": "No DRC action required.",
+ "metadata": {
+  "report_path": "<projects>/kf-test-board/output/drc_report.json",
+  "available": true,
+  "violations": 0,
+  "unconnected_items": 0,
+  "courtyard_issues": 0,
+  "report_status": "clean"
+ }
+}

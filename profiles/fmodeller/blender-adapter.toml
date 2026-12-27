@@ -1,0 +1,25 @@
+# FModeller headless-Blender adapter: default per-run budget and the bounds a request may ask for.
+# Read by rust-port/src/modeller/adapters/blender.rs; see docs/fmodeller/BLENDER-ADAPTER.md.
+# Every run is a transient systemd user unit: MemoryMax, MemorySwapMax=0, RuntimeMaxSec, TasksMax.
+schema = "3dp/fmodeller-blender-adapter/1"
+
+[budget]
+# Used when an edit request gives no budget. Blender itself needs roughly 150 MiB to start.
+memory_mib = 4096
+runtime_s = 300
+tasks = 64
+threads = 4
+
+[limits]
+max_memory_mib = 12288
+max_runtime_s = 1800
+max_tasks = 256
+max_threads = 8
+max_halo_rings = 8
+max_result_json_bytes = 1048576
+stderr_tail_bytes = 4096
+# The once-per-run `blender --version` probe.
+probe_memory_mib = 1024
+probe_runtime_s = 60
+# Watchdog margin beyond RuntimeMaxSec before the adapter kills the unit itself.
+kill_grace_s = 20

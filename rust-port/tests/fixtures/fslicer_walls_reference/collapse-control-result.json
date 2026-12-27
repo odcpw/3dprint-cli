@@ -1,0 +1,43 @@
+{
+    "error_string": "Success.",
+    "export_time": 2,
+    "layer_height": 0.1599999964237213,
+    "plate_index": 0,
+    "prepare_time": 2,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Custom": 24.207252502441406,
+                "Flush": 35.0,
+                "Inner wall": 6.106756210327148,
+                "Outer wall": 13.625475883483887,
+                "Travel": 18.553070068359375,
+                "Undefined": 4.045002460479736
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "QD_1_0_1",
+                    "id": 1,
+                    "main_used_g": 0.08894341439008713,
+                    "total_used_g": 0.08894341439008713
+                }
+            ],
+            "generate_support_material_time": 0,
+            "id": 1,
+            "infill_time": 0,
+            "layer_filament_change": 0,
+            "main_predication": 3.389068603515625,
+            "make_perimeters_time": 1,
+            "obj_cached_cnt": 0,
+            "sliced_time": 46,
+            "sliced_time_with_cache": 42,
+            "total_predication": 82.98453521728516,
+            "triangle_count": 24,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 0.0,
+    "wall_loops": 2
+}

@@ -1,0 +1,2 @@
+# Optional, isolated reference-image environment.
+Pillow==12.3.0

@@ -1,0 +1,5 @@
+# Heuristic correspondence controls, not appearance or manufacturing acceptance.
+# Applied only to a prepared STL with millimetre coordinates.
+max_distance_mm = 2.0
+min_normal_dot = 0.25
+candidate_faces = 24

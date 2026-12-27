@@ -1,0 +1,111 @@
+# FM14 `model prepare` profile: every default and threshold the recipe uses.
+# Embedded in the binary; pass an edited copy with `model prepare --profile FILE`
+# (its sha256 is recorded in the result). Millimetres and seconds throughout.
+schema = "3dp/model-prepare-profile/1"
+
+# Whole-run wall-clock budget, checked before every step and sub-operation.
+total_max_elapsed_s = 3600
+
+[step_budget_s]
+# Each step's own budget. An edit gets min(step budget, run remainder) as its
+# max_elapsed_ms; any step that ends over its budget stops the recipe.
+scale_place = 300
+check = 300
+repair = 900
+thicken = 1500
+base = 900
+text = 600
+export = 600
+slice = 900
+feedback = 900
+
+[edit]
+# Admission limits for every edit the recipe issues (1M-face Meshy models need
+# far more than the interactive defaults of 1 GiB / 200M steps / 30 s).
+max_bytes = 6442450944
+max_work_steps = 4000000000
+
+[check]
+# FM04 limits for the recipe's own check and for every required postcondition.
+max_elapsed_ms = 240000
+intersection_max_elapsed_ms = 200000
+max_candidate_tests = 800000000
+max_node_visits = 800000000
+
+[thicken]
+# Defaults for F10 `inflate`, overridable per request.
+max_displacement_mm = 0.3
+falloff_mm = 1.5
+tolerance_mm = 0.03
+opposite_max_angle_deg = 30.0
+smoothing_iterations = 2
+max_passes = 16
+# FR candidates examined for automatic targets (one published page).
+candidate_limit = 16
+# Candidate kinds thickened automatically when unprotected and below min wall.
+auto_kinds = ["protrusion", "neck"]
+# Candidates with these reasons are reported, never thickened automatically.
+skip_reasons = ["near_zero_wall_possible_self_contact"]
+# A measured face counts as thin below min_wall_mm - tolerance_mm; a feature
+# needs at least this much thin measured area before it is a target/residual.
+min_thin_area_mm2 = 0.5
+# Minimum per-face map confidence for a measured thin face to count.
+min_confidence = 0.5
+# An automatic target must be at least this many minimum walls long (FR length_mm);
+# shorter protrusions are surface tufts and bumps, reported but not thickened.
+auto_min_length_factor = 2.0
+# Crease, coincident-sheet and self-contact artefacts (measure::artefact): a measured face
+# thinner than artefact_max_mm whose exit is antiparallel within the sheet angle, on another
+# shell, or in its own two-ring (a fold) is not a wall. It is excluded from thin statistics
+# and the protected_thin_region residual and reported as protected_thin_artefacts.
+# 0.05 mm is 1/8 of the 0.4 mm nozzle; 0 disables the class.
+artefact_max_mm = 0.05
+artefact_sheet_max_angle_deg = 15.0
+
+[base]
+# Attached base: sculpture overlap into the base top, footprint margin and
+# polygon resolution of elliptic outlines.
+overlap_mm = 0.4
+margin_mm = 3.0
+segments = 128
+# The flat bed-contact faces are those within this distance of the lowest z
+# with |n_z| above contact_normal_z.
+contact_tolerance_mm = 0.001
+contact_normal_z = 0.999
+
+[export]
+format = "3mf"
+max_stl_position_error_mm = 0.001
+
+[residual]
+# Feature kinds treated as declared gaps/openings: they must survive the recipe
+# unchanged up to the declared similarity, or the candidate is not ready.
+gap_kinds = ["opening", "gap", "clearance"]
+
+[views]
+image_px = 768
+padding_mm = 2.0
+# (direction from eye toward model, up)
+overview = [
+  { id = "front", direction = [0.0, 1.0, 0.0], up = [0.0, 0.0, 1.0] },
+  { id = "oblique", direction = [1.0, 1.0, -0.6], up = [0.0, 0.0, 1.0] },
+  # Tilted off the vertical: an exactly axial view sees every vertical wall edge-on, and the
+  # renderer refuses float32-tilted walls (engraved text) as grazing (render_precision).
+  { id = "underside", direction = [0.03, 0.05, 1.0], up = [0.0, 1.0, 0.0] },
+]
+closeup_direction = [1.0, 1.0, -0.4]
+closeup_margin_mm = 2.0
+
+[slice]
+# "Normal QIDI settings" for a figurine (PREPARE.md; profiles/qidi-q2/README.md). Used when the
+# request omits slice.process / slice.filaments; the result echoes the choice and this reason.
+default_process = "process-0.16-figurine.json"
+default_filaments = "filament-generic-pla.json"
+default_reason = "Figurine default: QIDI Studio's stock 0.16mm Optimal @Q2 with tree supports on, 4 walls and gyroid 15 percent infill. The stock process has supports off, so a figurine's overhangs (chin, belly, tail, ears) would start in mid-air; a floating island blocks readiness (L-82)."
+stock_process = "process-0.16-optimal.json"
+stock_note = "QIDI Studio's stock 0.16mm Optimal @Q2: supports OFF, 2 walls, grid 15 percent. Overhanging figurine parts get no support; expect floating-island residuals unless the model is self-supporting."
+
+[guidance]
+# Recovery templates for a protected-defect refusal: each located defect's bounding box grows by
+# this margin into the box that the feature-revise template leaves out of the protected feature.
+release_margin_mm = 1.5

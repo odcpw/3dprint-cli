@@ -1,0 +1,33 @@
+{
+  "through_line": 218,
+  "grid": {
+    "origin_mm": [130, 130],
+    "nx": 10,
+    "ny": 10,
+    "dx_mm": 1,
+    "dy_mm": 1,
+    "vertical_cells": 8
+  },
+  "source_options": {
+    "ambient_c": 35,
+    "element_mm": 0.5,
+    "raster_mm": 0.1,
+    "max_elements": 3000000,
+    "pa_smooth_time_s": 0.03,
+    "extruder_max_step_s": 0.0003125,
+    "timelapse": "disabled",
+    "bed_c": null
+  },
+  "duration_s": 60,
+  "sample_s": 1,
+  "max_step_s": 0.02,
+  "bed_c": 220,
+  "ambient_c": 35,
+  "radiant_c": 35,
+  "emissivity": null,
+  "gravity_m_s2": 9.80665,
+  "surface_tension_n_m": null,
+  "bed_contact_w_m2_k": null,
+  "convection_w_m2_k": 8,
+  "flow_enabled": true
+}

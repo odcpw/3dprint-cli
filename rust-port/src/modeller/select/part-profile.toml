@@ -1,0 +1,165 @@
+# FModeller part-selection profile (data, not code): `{"kind":"part"}` selection queries.
+# Every value is a declared geometric screening assumption, not a semantic rule. A part is the
+# shape of a protrusion (a horn, an ear, a leg, a stalk) cut where it joins the rest; the agent
+# still confirms names with the user's words and the images.
+schema = "3dp/model-part-profile/1"
+
+# A part never covers more than this fraction of its connected surface. Larger regions are the
+# body seen from the seed, not a protrusion of it.
+max_part_area_fraction = 0.4
+
+[sweep]
+# Geodesic level spacing: bin = bin_area_scale x sqrt(component surface area). On an 80 mm
+# figurine (about 14,000 mm^2) this is about 0.47 mm. More bins than max_bins coarsen the spacing.
+bin_area_scale = 0.004
+max_bins = 4000
+# A neck needs at least this many levels on the part side (no zero-length parts).
+min_part_bins = 3
+
+[necks]
+# Flare neck (protrusion root). Score s = L^2 / (4 pi A): L is the exact geodesic level-curve
+# length, A the enclosed area. s is 1 for a flat disc and falls along a tube or cone; where a
+# protrusion meets the body the level curve flares and s rises. A minimum of s counts as a neck
+# when s later rises by flare_ratio AND the level-curve length rises by flare_length_ratio
+# (the second guards against noise along long thin stems), and the minimum is at most
+# max_neck_score. These are geometric screening assumptions, not semantic guarantees.
+flare_ratio = 1.5
+flare_length_ratio = 1.3
+max_neck_score = 0.6
+# The cut sits on the last level after the minimum whose score is within this fraction of it.
+plateau_tolerance = 0.05
+# Constriction neck (a cross-section minimum, e.g. a flower head on its stalk): the level-curve
+# length falls to at most constriction_ratio of the widest level before it and has stopped
+# falling (the next level is no more than constriction_settle shorter).
+constriction_ratio = 0.5
+constriction_settle = 0.1
+
+[seeds]
+# A seed whose geodesic distance to a part's neck is at most the smaller of junction_neck_radii x
+# the neck radius (perimeter / 2 pi) and junction_length_fraction x the part's apex-to-neck
+# length sits on that junction: the query returns ranked alternatives. (The length term keeps a
+# stubby part, such as a cup ear whose length is about its neck radius, selectable from its tip.)
+junction_neck_radii = 1.0
+junction_length_fraction = 0.25
+# Protrusion tips near the seed are distance maxima whose persistence is at least
+# tip_persistence_area_scale x sqrt(component area). At most
+# max_tips nearest tips are swept again to find parts the seed touches but did not enclose.
+tip_persistence_area_scale = 0.03
+max_tips = 4
+# Near tips: any distance maximum with persistence of at least near_tip_persistence_area_scale x
+# sqrt(area) within near_tip_radius_area_scale x sqrt(area) of the
+# seed, nearest first, at most max_near_tips more. A short wide horn seen from a
+# seed on its side or beside its root has little persistence but is still the nearest tip.
+near_tip_persistence_area_scale = 0.004
+near_tip_radius_area_scale = 0.12
+max_near_tips = 3
+# Global tips: persistent maxima (tip_persistence_area_scale) of the geodesic distance from the
+# vertex nearest the area centroid of the seed's surface, within the seed sweep's reach and not
+# within the near-tip radius of a tip already swept; at most max_global_tips, nearest to the
+# seed first. A tail's far end seen from its curl is not a maximum of the seed's own distance.
+max_global_tips = 2
+# When no candidate contains the seed but some sit beside it (the seed is within their junction
+# reach, e.g. a tail curl resting on a hind leg), the seed is swept again with those parts'
+# vertices blocked, so its own part is not hidden behind them; parts found are swept again from
+# their apex like any other.
+junction_resweep = true
+# Each part found that way is swept again (blocked) from its apex and from the junction_tips
+# strongest global tips inside it (persistence of at least near_tip_persistence_area_scale):
+# an apex taken from a tilted first cut can sit on the wrong side of a broad part (a tail's
+# top, where its far end gives the clean root). Every resulting part containing the seed is
+# refined in its blocked sweep and listed; the smallest ranks first.
+junction_tips = 2
+# A part found that way must have at least junction_min_area_ratio x the area of the smallest
+# part beside the seed (the seed's own part is at that scale; a mane ripple next to a horn root
+# is not).
+junction_min_area_ratio = 0.25
+# Two candidate parts whose face sets overlap by at least this Jaccard index are one part.
+dedupe_jaccard = 0.9
+max_candidates = 12
+
+[refine]
+# The level-curve cut is moved to the cheapest nearby closed cut: an s-t minimum cut in a band of
+# band_neck_radii x the neck radius either side of the level, with an area reward (Dinkelbach
+# iterations on L^2/A) so it does not shrink the part. A cut edge costs its length divided by
+# (1 + crease_length_mm x concave curvature across it); curvature is taken from vertex normals
+# smoothed normal_smoothing_iterations times, so triangulation noise does not read as a crease.
+# Edges whose raw dihedral is a sharp concave crease (at least sharp_crease_degrees, and concave
+# after smoothing) cost a further sharp_crease_weight times.
+enabled = true
+band_neck_radii = 0.6
+crease_length_mm = 1.0
+normal_smoothing_iterations = 4
+sharp_crease_degrees = 60.0
+sharp_crease_weight = 0.25
+area_reward_iterations = 3
+# A wider band is narrowed in proportion once (a whole tail on a million-face mesh), so the
+# refinement stays bounded; band_faces and band_mm in the report say what was used.
+max_band_faces = 40000
+
+[probe]
+# Refined probes (fallback). When no level-curve part contains the seed, the seed sweep is
+# probed at levels spaced step_neck_radii x the level-curve radius (L / 2 pi), starting at
+# start_area_scale x sqrt(component area): each probe moves its level curve to the cheapest
+# closed cut nearby (the [refine] minimum cut) and scores that cut, L_cut^2 / (4 pi A). A level
+# curve from the tip of a broad, rolled or tilted protrusion (a cup ear set into a mane) never
+# looks like a neck, but the refined cut around its root does. A probe is a neck when its cut
+# is one loop, its score is at most max_score, and the later level curves rise by
+# necks.flare_ratio (and their length by necks.flare_length_ratio), as for a flare neck. A
+# refined cut is the cheapest cut nearby, so it scores below the level curve of the same
+# region; max_score sits between the measured ear necks and the measured body seeds.
+# A probe band wider than max_band_faces is narrowed in proportion once, as for [refine] (a
+# narrower band only constrains the cut: it can lose a neck, never invent one). Probing stops at
+# max_probes, when a narrowed band still exceeds max_band_faces, or once a probe scores
+# flare_ratio x the best neck so far or x the lowest single-loop probe at or below
+# refine_below_score (past the minimum: later probes only grow; the report lists
+# every probe and why probing stopped). When the lowest single-loop probe score is at most
+# refine_below_score, refine_rounds bisections probe the levels halfway to its neighbours (the
+# minimum of a refined-cut score usually lies between scan probes).
+# Historical case-specific observations are private and not included.
+enabled = true
+start_area_scale = 0.016
+step_neck_radii = 0.5
+max_probes = 24
+max_band_faces = 50000
+refine_rounds = 2
+refine_below_score = 0.9
+max_score = 0.7
+
+[settle]
+# Canonical analysis of the part a seed lands in (not run for an ambiguous seed), so the cut does
+# not depend on where on the part the seed fell. A pass sweeps from the part's canonical source and
+# lists that sweep's nested necks containing the seed (plus continuation necks, below), each cut
+# refined; when it has none, refined probes of that sweep stand in. The source is the part's apex
+# (the vertex farthest from its cut) moved to the most persistent global tip (a maximum of the
+# distance from the object's centre) within tip_snap_neck_radii x the part's neck radius of it:
+# the apex moves with the cut and wanders into whatever a loose cut takes in, the tip does not.
+# The member overlapping the part best (sharing at least match_overlap of the larger part's faces),
+# moved outward by the taper rule, is the part of the next pass, until its source repeats or after `passes` passes.
+# Chains are computed once per source and query.
+enabled = true
+tip_snap_neck_radii = 1.0
+# A seed in no level-curve part that lies within direct_tip_area_scale x sqrt(component area) of
+# a global tip settles straight from the most persistent such
+# tip, skipping the probes of its own sweep (they would be repeated from the tip anyway).
+direct_tip_area_scale = 0.03
+# Each chain cut is then refined again in bands centred on the cut itself (as for probe cuts),
+# at most recentre_rounds times or until it stops moving: a sweep's band is tilted when its source
+# is off the protrusion's axis, a band around the cut is not.
+passes = 3
+recentre_rounds = 2
+# Settling's own share of the query's work bound (max_part_work_steps). When it runs out, the
+# seed's part is kept unsettled and the report's settle.outcome says so; the query does not fail.
+max_work_steps = 1500000000
+match_overlap = 0.5
+# Taper rule. After each flare cut the canonical sweep also looks for a continuation neck once
+# the level-curve score has fallen more than necks.plateau_tolerance below its running maximum
+# (a groove partway up a spiral horn is a score minimum whose flare test is passed only by the
+# horn's root further on). The next neck out of the chain replaces a flare or probe neck while its
+# part is at most taper_max_area_ratio x the area and its crease-weighted cut, W^2 / (4 pi A) with
+# W the cut length the refinement minimises, is at most taper_max_score_ratio x the inner one's:
+# the same protrusion with a better cut. A constriction (a cross-section minimum: a flower head on
+# its stalk) always stays; a petal is far smaller than the flower head around it.
+# Historical case-specific observations are private and not included.
+taper = true
+taper_max_area_ratio = 4.0
+taper_max_score_ratio = 1.0

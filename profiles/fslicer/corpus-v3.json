@@ -1,0 +1,37 @@
+{
+  "native_quality_bounds": {
+    "boundary_error_mm": {
+      "max": 0.1
+    },
+    "coverage_deficit_fraction": {
+      "max": 0.02
+    },
+    "coverage_excess_fraction": {
+      "max": 0.05
+    },
+    "filament_g": {
+      "max_ratio": 1.2
+    },
+    "peak_rss_bytes": {
+      "max": 2147483648
+    },
+    "planning_wall_s": {
+      "max": 30
+    },
+    "print_time_s": {
+      "max_ratio": 1.25
+    },
+    "protected_features_lost": {
+      "max": 0
+    },
+    "required_openings_lost": {
+      "max": 0
+    },
+    "unsupported_model_starts": {
+      "max": 0
+    }
+  },
+  "schema": "3dp/public-quality-bounds/1",
+  "scope": "Numerical policy excerpt; private source records are not included.",
+  "source_sha256": "fe0eee64ac09f48d99b12c19557b99f6c68708a7dd3f1c92594184ec6fd6260c"
+}

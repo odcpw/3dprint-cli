@@ -1,0 +1,1440 @@
+; HEADER_BLOCK_START
+; QIDIStudio 02.07.02.60
+; total layer number: 12
+; total filament length [mm] : 36.88
+; total filament volume [cm^3] : 88.70
+; total filament weight [g] : 0.11
+; filament_density: 1.2
+; filament_diameter: 1.75
+; max_z_height: 1.96
+; filament: 1
+; HEADER_BLOCK_END
+
+; EXECUTABLE_BLOCK_START
+EXCLUDE_OBJECT_DEFINE NAME=narrow-neck_id_0_copy_0 CENTER=106,102 POLYGON=[[100,100],[112,100],[112,104],[100,104],[100,100]]
+M73 P0 R1
+; FEATURE: Custom
+DISABLE_BOX_HEATER
+BOX_TEMP_SET VT0=0
+
+PRINT_START BED=45 HOTEND=220 CHAMBER=0 EXTRUDER=0
+SET_PRINT_STATS_INFO TOTAL_LAYER=12
+M83
+T0
+M140 S45
+M104 S220
+M141 S0
+G4 P3000
+M73 P37 R0
+G1 X108 Y1 F30000
+G0 Z0.2 F600
+G0 X128 E8 F740.474
+G0 X133 E.3742 F1234.12
+G0 X138 E.3742 F4936.5
+G0 X143 E.3742 F1234.12
+G0 X148 E.3742 F4936.5
+G0 X153 E.3742 F1234.12
+M73 P40 R0
+G1 X154 Z-0.1
+G1 X158
+M73 P42 R0
+G1 Z1 F600
+G1 X108 Y2.5 F30000
+G0 Z0.2 F600
+G0 X128 E10 F740.474
+G0 X133 E.3742 F1234.12
+G0 X138 E.3742 F4936.5
+G0 X143 E.3742 F1234.12
+G0 X148 E.3742 F4936.5
+G0 X153 E.3742 F1234.12
+G1 X154 Z-0.1
+G1 X158
+M73 P43 R0
+G1 Z1 F600
+; MACHINE_START_GCODE_END
+M106 S0
+M106 P2 S0
+SET_PRESSURE_ADVANCE ADVANCE=0.034; Override pressure advance value
+; Filament start gcode
+;VT0 H-1
+M106 P3 S255
+G90
+G21
+M83 ; use relative distances for extrusion
+; CHANGE_LAYER
+; Z_HEIGHT: 0.2
+; LAYER_HEIGHT: 0.2
+G1 E-.8 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=1
+M106 S0
+M106 P2 S0
+M204 S6000
+G1 Z.4 F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.142 Y103.143
+G1 Z.2
+G1 E.8 F1800
+; FEATURE: Inner wall
+; LINE_WIDTH: 0.5
+G1 F1200
+M204 S500
+M73 P45 R0
+G1 X100.857 Y103.143 E.08511
+G1 X100.857 Y100.857 E.08514
+G1 X103.142 Y100.857 E.08511
+M73 P46 R0
+G1 X103.2 Y101.495 E.02384
+G1 X103.309 Y102 E.01926
+G2 X103.144 Y103.083 I4.52 J1.244 E.0409
+M204 S6000
+G1 X103.6 Y103.6 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S500
+G1 X100.4 Y103.6 E.1192
+G1 X100.4 Y100.4 E.11919
+G1 X103.6 Y100.4 E.1192
+M73 P47 R0
+G1 X103.601 Y100.465 E.00241
+G2 X103.777 Y102 I5.71 J.123 E.05774
+G2 X103.598 Y103.54 I4.777 J1.336 E.05799
+; WIPE_START
+G1 F3000
+G1 X101.598 Y103.578 E-.76
+; WIPE_END
+G1 E-.04 F1800
+M204 S6000
+G1 X108.858 Y103.143 Z.6 F30000
+G1 Z.2
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+M204 S500
+G2 X108.691 Y102 I-4.687 J.101 E.04313
+G2 X108.858 Y100.857 I-4.52 J-1.244 E.04313
+M73 P48 R0
+G1 X111.143 Y100.857 E.08511
+G1 X111.143 Y103.143 E.08514
+G1 X108.918 Y103.143 E.08287
+M204 S6000
+G1 X108.4 Y103.6 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S500
+G2 X108.223 Y102 I-4.953 J-.264 E.06022
+G2 X108.4 Y100.4 I-4.777 J-1.336 E.06022
+G1 X111.6 Y100.4 E.1192
+G1 X111.6 Y103.6 E.11919
+G1 X108.46 Y103.6 E.11697
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 0.36
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F3000
+G1 X108.392 Y103.062 E-.20617
+G1 X108.348 Y102.575 E-.18583
+G1 X108.223 Y102 E-.22344
+M73 P49 R0
+G1 X108.304 Y101.628 E-.14456
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=2
+M106 S255
+M140 S45 ; set bed temperature
+M204 S10000
+G17
+G3 Z.6 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z.36
+G1 E.8 F1800
+; FEATURE: Inner wall
+; LINE_WIDTH: 0.42
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+M73 P50 R0
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z.76 F30000
+G1 Z.36
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+M73 P51 R0
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 0.52
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+M73 P52 R0
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=3
+G17
+G3 Z.76 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z.52
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+M73 P53 R0
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z.92 F30000
+G1 Z.52
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+M73 P54 R0
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+M73 P55 R0
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 0.68
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=4
+M106 P2 S255
+G17
+G3 Z.92 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z.68
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+M73 P56 R0
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z1.08 F30000
+G1 Z.68
+M73 P57 R0
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+M73 P58 R0
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 0.84
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=5
+G17
+G3 Z1.08 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z.84
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+M73 P59 R0
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+M73 P60 R0
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z1.24 F30000
+G1 Z.84
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+M73 P61 R0
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=6
+G17
+G3 Z1.24 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z1
+M73 P62 R0
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+M73 P63 R0
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z1.4 F30000
+G1 Z1
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+M73 P64 R0
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1.16
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=7
+G17
+G3 Z1.4 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+M73 P65 R0
+G1 Z1.16
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+M73 P66 R0
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z1.56 F30000
+G1 Z1.16
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+M73 P67 R0
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1.32
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+M73 P68 R0
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=8
+G17
+G3 Z1.56 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z1.32
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+M73 P69 R0
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z1.72 F30000
+G1 Z1.32
+G1 E.8 F1800
+; FEATURE: Inner wall
+M73 P70 R0
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+M73 P71 R0
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1.48
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=9
+G17
+G3 Z1.72 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z1.48
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+M73 P72 R0
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z1.88 F30000
+G1 Z1.48
+M73 P73 R0
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+M73 P74 R0
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1.64
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=10
+G17
+G3 Z1.88 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z1.64
+G1 E.8 F1800
+; FEATURE: Inner wall
+M73 P75 R0
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+M73 P76 R0
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z2.04 F30000
+G1 Z1.64
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+M73 P77 R0
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1.8
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=11
+G17
+G3 Z2.04 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.404 Y103.404
+G1 Z1.8
+M73 P78 R0
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X100.596 Y103.404 E.07061
+G1 X100.596 Y100.596 E.07062
+G1 X103.404 Y100.596 E.07061
+G1 X103.404 Y103.344 E.06911
+M204 S250
+G1 X103.79 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+M73 P79 R0
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.596 Y103.404 Z2.2 F30000
+G1 Z1.8
+G1 E.8 F1800
+; FEATURE: Inner wall
+G1 F1200
+G1 X108.596 Y100.596 E.07062
+M73 P80 R0
+G1 X111.404 Y100.596 E.07061
+G1 X111.404 Y103.404 E.07062
+G1 X108.656 Y103.404 E.06911
+M204 S250
+G1 X108.21 Y103.79 F30000
+; FEATURE: Outer wall
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; CHANGE_LAYER
+; Z_HEIGHT: 1.96
+; LAYER_HEIGHT: 0.16
+; WIPE_START
+G1 F6000
+M204 S10000
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+ ; timelapse without wipe tower
+TIMELAPSE_TAKE_FRAME
+
+G92 E0
+SET_PRINT_STATS_INFO CURRENT_LAYER=12
+G17
+G3 Z2.2 I1.217 J0 P1  F30000
+; OBJECT_ID: 8
+EXCLUDE_OBJECT_START NAME=narrow-neck_id_0_copy_0
+G1 X103.79 Y103.79
+M73 P81 R0
+G1 Z1.96
+G1 E.8 F1800
+G1 F1200
+M204 S5000
+G1 X100.21 Y103.79 E.09001
+G1 X100.21 Y100.21 E.09001
+G1 X103.79 Y100.21 E.09001
+G1 X103.79 Y103.73 E.0885
+; WIPE_START
+M73 P82 R0
+G1 F6000
+M204 S10000
+G1 X101.79 Y103.764 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G1 X108.21 Y103.79 Z2.36 F30000
+G1 Z1.96
+G1 E.8 F1800
+G1 F1200
+M204 S5000
+G1 X108.21 Y100.21 E.09001
+G1 X111.79 Y100.21 E.09001
+G1 X111.79 Y103.79 E.09001
+G1 X108.27 Y103.79 E.0885
+EXCLUDE_OBJECT_END NAME=narrow-neck_id_0_copy_0
+; WIPE_START
+G1 F6000
+M204 S10000
+M73 P83 R0
+G1 X108.236 Y101.79 E-.76
+; WIPE_END
+G1 E-.04 F1800
+G17
+G3 Z2.36 I1.217 J0 P1  F30000
+M106 S0
+M106 P2 S0
+; FEATURE: Custom
+; MACHINE_END_GCODE_START
+; Filament-specific end gcode 
+;END gcode for filament
+SET_PRINT_MAIN_STATUS MAIN_STATUS=print_end
+DISABLE_BOX_HEATER
+M141 S0
+M140 S0
+BUFFER_MONITORING ENABLE=0
+DISABLE_ALL_SENSOR
+G1 E-3 F1800
+
+G0 Z4.96 F600
+
+UNLOAD_FILAMENT T=0
+G0 Y270 F12000
+G0 X90 Y270 F12000
+G1 Z138 F600
+M104 S0
+PRINT_END
+M73 P100 R0
+; EXECUTABLE_BLOCK_END
+
+M106 P3 S0
+; filament used [mm] = 14.34
+; filament used [cm3] = 0.03
+; total filament used [g] = 0.04
+; model printing time: 49s; total estimated time: 1m 34s
+; used_extruders = 0
+
+; CONFIG_BLOCK_START
+; accel_to_decel_enable = 0
+; accel_to_decel_factor = 50%
+; activate_air_filtration = 1
+; additional_cooling_fan_speed = 100
+; additional_cooling_fan_speed_unseal = 0
+; additional_fan_full_speed_layer = 0
+; alternate_extra_wall = 0
+; apply_scarf_seam_on_circles = 1
+; auxiliary_fan = 1
+; avoid_crossing_wall_includes_support = 0
+; bed_custom_model = 
+; bed_custom_texture = 
+; bed_exclude_area = 0x0,11x0,11x16,0x16
+; bed_temperature_formula = by_first_filament
+; before_layer_change_gcode = 
+; best_object_pos = 0.5,0.5
+; bottom_color_penetration_layers = 4
+; bottom_shell_layers = 0
+; bottom_shell_thickness = 0
+; bottom_surface_density = 100%
+; bottom_surface_pattern = monotonic
+; box_id = 1
+; box_temperature = 0
+; box_temperature_range_high = 0
+; box_temperature_range_low = 0
+; bridge_angle = 0
+; bridge_flow = 1
+; bridge_no_support = 0
+; bridge_speed = 50
+; brim_object_gap = 0.1
+; brim_type = no_brim
+; brim_width = 5
+; chamber_temperatures = 0
+; change_filament_gcode = {if max_layer_z + 3 > max_print_height}\nG0 Z{max_print_height} F1200\n{else}\nG1 Z{max_layer_z + 3.0} F1200\n{endif}\nTOOL_CHANGE_START F=[current_extruder] T=[next_extruder]\nBUFFER_MONITORING ENABLE=0\nDISABLE_ALL_SENSOR\nM106 S255\nMOVE_TO_TRASH\n{if long_retractions_when_cut[previous_extruder]}\nG1 E-{retraction_distances_when_cut[previous_extruder]} F{old_filament_e_feedrate}\n{else}\nG1 E-10 F{old_filament_e_feedrate}\n{endif}\nM400\nCUT_FILAMENT T=[current_extruder]\nMOVE_TO_TRASH\nM106 P2 S0\nUNLOAD_T[current_extruder]\nT[next_extruder]\n{if nozzle_temperature_range_high[current_extruder] >= nozzle_temperature_range_high[next_extruder]}\nM104 S{nozzle_temperature_range_high[current_extruder]}\n{else}\nM104 S{nozzle_temperature_range_high[next_extruder]}\n{endif}\n; FLUSH_START\nM106 S25\nG1 E30 F300\n; FLUSH_END\n{if long_retractions_when_cut[previous_extruder]}\nG1 E{retraction_distances_when_cut[previous_extruder]} F{old_filament_e_feedrate}\n{endif}\n{if flush_length_1 > 1}\n; FLUSH_START\n{if flush_length_1 > 23.7}\nG1 E23.7 F{old_filament_e_feedrate}\nG1 E{(flush_length_1 - 23.7) * 0.02} F50\nG1 E{(flush_length_1 - 23.7) * 0.23} F{old_filament_e_feedrate}\nG1 E{(flush_length_1 - 23.7) * 0.02} F50\nG1 E{(flush_length_1 - 23.7) * 0.23} F{new_filament_e_feedrate}\nG1 E{(flush_length_1 - 23.7) * 0.02} F50\nG1 E{(flush_length_1 - 23.7) * 0.23} F{new_filament_e_feedrate}\nG1 E{(flush_length_1 - 23.7) * 0.02} F50\nG1 E{(flush_length_1 - 23.7) * 0.23} F{new_filament_e_feedrate}\n{else}\nG1 E{flush_length_1} F{old_filament_e_feedrate}\n{endif}\nG1 E-[old_retract_length_toolchange] F1800\n; FLUSH_END\n{endif}\n{if flush_length_2 > 1}\n; FLUSH_START\nG1 X92 F9000\nG1 E[old_retract_length_toolchange] F300\nG1 E{flush_length_2 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_2 * 0.02} F50\nG1 E{flush_length_2 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_2 * 0.02} F50\nG1 E{flush_length_2 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_2 * 0.02} F50\nG1 E{flush_length_2 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_2 * 0.02} F50\nG1 E{flush_length_2 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_2 * 0.02} F50\nG1 E-[new_retract_length_toolchange] F1800\n; FLUSH_END\n{endif}\n{if flush_length_3 > 1}\n; FLUSH_START\nG1 X85 F9000\nG1 E[new_retract_length_toolchange] F300\nG1 E{flush_length_3 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_3 * 0.02} F50\nG1 E{flush_length_3 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_3 * 0.02} F50\nG1 E{flush_length_3 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_3 * 0.02} F50\nG1 E{flush_length_3 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_3 * 0.02} F50\nG1 E{flush_length_3 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_3 * 0.02} F50\nG1 E-[new_retract_length_toolchange] F1800\n; FLUSH_END\n{endif}\n{if flush_length_4 > 1}\n; FLUSH_START\nG1 X92 F9000\nG1 E[new_retract_length_toolchange] F300\nG1 E{flush_length_4 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_4 * 0.02} F50\nG1 E{flush_length_4 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_4 * 0.02} F50\nG1 E{flush_length_4 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_4 * 0.02} F50\nG1 E{flush_length_4 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_4 * 0.02} F50\nG1 E{flush_length_4 * 0.18} F{new_filament_e_feedrate}\nG1 E{flush_length_4 * 0.02} F50\nG1 E-[new_retract_length_toolchange] F1800\n; FLUSH_END\n{endif}\nM400\nM106 S255\nM104 S[new_filament_temp]\nINIT_SYNC_BUFFER_STATE\nBUFFER_MONITORING ENABLE=1\nG1 E10 F25 \nM109 S[new_filament_temp]\nG1 E-5 F1800\nCLEAR_OOZE\nTOOL_CHANGE_END\nG1 Y270 F8000\nM106 S0\nG1 E2 F1800\nENABLE_ALL_SENSOR\n
+; circle_compensation_manual_offset = 0
+; circle_compensation_speed = 200
+; close_additional_fan_first_x_layers = 3
+; close_fan_the_first_x_layers = 1
+; compatible_printers_condition = 
+; complete_print_exhaust_fan_speed = 0
+; cool_plate_temp = 45
+; cool_plate_temp_initial_layer = 45
+; cooling_filter_enabled = 0
+; cooling_perimeter_transition_distance = 10
+; cooling_slowdown_logic = uniform_cooling
+; counter_coef_1 = 0
+; counter_coef_2 = 0.025
+; counter_coef_3 = -0.11
+; counter_limit_max = 0.05
+; counter_limit_min = -0.04
+; curr_bed_type = Cool Plate
+; default_acceleration = 10000
+; default_filament_colour = ""
+; default_filament_profile = "QIDI PLA Rapido @Qidi Q2 0.4 nozzle"
+; default_jerk = 0
+; default_print_profile = 0.20mm Standard @Q2
+; deretraction_speed = 30
+; detect_floating_vertical_shell = 1
+; detect_narrow_internal_solid_infill = 1
+; detect_overhang_wall = 1
+; detect_thin_wall = 0
+; diameter_limit = 50
+; different_settings_to_system = ;;
+; draft_shield = disabled
+; during_print_exhaust_fan_speed = 100
+; elefant_foot_compensation = 0.15
+; embedding_wall_into_infill = 0
+; enable_arc_fitting = 1
+; enable_circle_compensation = 0
+; enable_filament_dynamic_map = 0
+; enable_height_slowdown = 0
+; enable_long_retraction_when_cut = 2
+; enable_mixed_color_sublayer = 0
+; enable_order_independent_overlap_carving = 0
+; enable_overhang_bridge_fan = 1
+; enable_overhang_speed = 1
+; enable_pre_heating = 0
+; enable_pressure_advance = 1
+; enable_prime_tower = 1
+; enable_support = 0
+; enable_support_ironing = 0
+; enable_tower_interface_features = 0
+; enable_wrapping_detection = 0
+; enforce_support_layers = 0
+; eng_plate_temp = 60
+; eng_plate_temp_initial_layer = 60
+; ensure_vertical_shell_thickness = enabled
+; exclude_object = 1
+; extruder_ams_count = 
+; extruder_clearance_dist_to_rod = 47
+; extruder_clearance_height_to_lid = 152
+; extruder_clearance_height_to_rod = 47
+; extruder_clearance_max_radius = 75
+; extruder_colour = #FCE94F
+; extruder_max_nozzle_count = 1
+; extruder_nozzle_stats = 
+; extruder_offset = 0x0
+; extruder_printable_area = 
+; extruder_printable_height = 0
+; extruder_type = Direct Drive
+; fan_cooling_layer_time = 60
+; fan_direction = right
+; fan_max_speed = 100
+; fan_min_speed = 100
+; filament_adaptive_volumetric_speed = 0
+; filament_adhesiveness_category = 100
+; filament_bridge_speed = 25
+; filament_change_length = 10
+; filament_change_length_nc = 10
+; filament_colour = #4479FB
+; filament_cooling_before_tower = 0
+; filament_cost = 0
+; filament_density = 1.2
+; filament_dev_ams_drying_ams_limitations = 1
+; filament_dev_ams_drying_heat_distortion_temperature = 45
+; filament_dev_ams_drying_temperature = 40
+; filament_dev_ams_drying_time = 8
+; filament_dev_chamber_drying_bed_temperature = 90
+; filament_dev_chamber_drying_time = 12
+; filament_dev_drying_cooling_temperature = 35
+; filament_dev_drying_softening_temperature = 40
+; filament_diameter = 1.75
+; filament_enable_overhang_speed = 1
+; filament_end_gcode = "; Filament-specific end gcode \n;END gcode for filament"
+; filament_extruder_compatibility = 0
+; filament_extruder_variant = "Direct Drive Standard"
+; filament_flow_ratio = 0.98
+; filament_flush_temp = 0
+; filament_flush_temp_fast = 0
+; filament_flush_volumetric_speed = 0
+; filament_ids = QD_1_0_1
+; filament_is_mixed = 0
+; filament_is_support = 0
+; filament_map = 1
+; filament_map_2 = 0
+; filament_map_mode = Auto For Flush
+; filament_max_volumetric_speed = 14
+; filament_metal_stickiness = None
+; filament_minimal_purge_on_wipe_tower = 15
+; filament_mixed_components = ""
+; filament_mixed_gradient = 0
+; filament_mixed_gradient_curve = ""
+; filament_mixed_gradient_per_part = 0
+; filament_mixed_gradient_range = ""
+; filament_mixed_sublayer_ratios = ""
+; filament_notes = 
+; filament_nozzle_map = 0
+; filament_overhang_1_4_speed = 0
+; filament_overhang_2_4_speed = 0
+; filament_overhang_3_4_speed = 0
+; filament_overhang_4_4_speed = 0
+; filament_overhang_totally_speed = 10
+; filament_pre_cooling_temperature = 0
+; filament_pre_cooling_temperature_nc = 0
+; filament_preheat_temperature_delta = 0
+; filament_prime_volume = 30
+; filament_prime_volume_nc = 60
+; filament_printable = 3
+; filament_ramming_travel_time = 0
+; filament_ramming_travel_time_nc = 0
+; filament_ramming_volumetric_speed = -1
+; filament_ramming_volumetric_speed_nc = -1
+; filament_retract_length_nc = 10
+; filament_scarf_gap = 0
+; filament_scarf_height = 10%
+; filament_scarf_length = 10
+; filament_scarf_seam_type = none
+; filament_self_index = 1
+; filament_settings_id = "Generic PLA @Qidi Q2 0.4 nozzle"
+; filament_shrink = 100%
+; filament_soluble = 0
+; filament_start_gcode = "; Filament start gcode"
+; filament_tower_interface_pre_extrusion_dist = 10
+; filament_tower_interface_pre_extrusion_length = 0
+; filament_tower_interface_print_temp = -1
+; filament_tower_interface_purge_volume = 20
+; filament_tower_ironing_area = 4
+; filament_type = PLA
+; filament_velocity_adaptation_factor = 1
+; filament_vendor = Generic
+; filament_volume_map = 0
+; filename_format = {input_filename_base}.gcode
+; fill_multiline = 1
+; filter_out_gap_fill = 0
+; first_layer_print_sequence = 0
+; first_x_layer_fan_speed = 0
+; first_x_layer_part_fan_speed = 0
+; flush_into_infill = 0
+; flush_into_objects = 0
+; flush_into_support = 1
+; flush_multiplier = 1
+; flush_multiplier_fast = 1.2
+; flush_volumes_matrix = 0,280,280,280,280,0,280,280,280,280,0,280,280,280,280,0
+; flush_volumes_vector = 140,140,140,140,140,140,140,140
+; full_fan_speed_layer = 0
+; fuzzy_skin = none
+; fuzzy_skin_first_layer = 0
+; fuzzy_skin_mode = displacement
+; fuzzy_skin_noise_type = classic
+; fuzzy_skin_octaves = 4
+; fuzzy_skin_persistence = 0.5
+; fuzzy_skin_point_distance = 0.8
+; fuzzy_skin_scale = 1
+; fuzzy_skin_thickness = 0.3
+; gap_infill_speed = 300
+; gcode_add_line_number = 0
+; gcode_flavor = klipper
+; grab_length = 0
+; group_algo_with_time = 0
+; has_filament_switcher = 0
+; has_scarf_joint_seam = 0
+; head_wrap_detect_zone = 
+; hole_coef_1 = 0
+; hole_coef_2 = -0.025
+; hole_coef_3 = 0.28
+; hole_limit_max = 0.25
+; hole_limit_min = 0.08
+; hot_plate_temp = 60
+; hot_plate_temp_initial_layer = 60
+; hotend_cooling_rate = 2
+; hotend_heating_rate = 2
+; impact_strength_z = 0
+; independent_support_layer_height = 1
+; infill_combination = 0
+; infill_direction = 45
+; infill_instead_top_bottom_surfaces = 0
+; infill_jerk = 9
+; infill_lock_depth = 1
+; infill_rotate_step = 0
+; infill_shift_step = 0.4
+; infill_wall_overlap = 15%
+; inherits_group = ;;
+; initial_layer_acceleration = 500
+; initial_layer_flow_ratio = 1
+; initial_layer_infill_speed = 105
+; initial_layer_jerk = 9
+; initial_layer_line_width = 0.5
+; initial_layer_print_height = 0.2
+; initial_layer_speed = 50
+; initial_layer_travel_acceleration = 6000
+; inner_wall_acceleration = 0
+; inner_wall_jerk = 9
+; inner_wall_line_width = 0.42
+; inner_wall_speed = 300
+; interface_shells = 0
+; interlocking_beam = 0
+; interlocking_beam_layer_count = 2
+; interlocking_beam_width = 0.8
+; interlocking_boundary_avoidance = 2
+; interlocking_depth = 2
+; interlocking_orientation = 22.5
+; internal_bridge_support_thickness = 0.8
+; internal_solid_infill_line_width = 0.42
+; internal_solid_infill_pattern = zig-zag
+; internal_solid_infill_speed = 300
+; ironing_direction = 45
+; ironing_fan_speed = -1
+; ironing_flow = 10%
+; ironing_inset = 0
+; ironing_pattern = zig-zag
+; ironing_spacing = 0.15
+; ironing_speed = 30
+; ironing_type = no ironing
+; is_infill_first = 0
+; is_support_3mf = 1
+; is_support_mqtt = 1
+; is_support_multi_box = 1
+; is_support_polar_cooler = 1
+; is_support_timelapse = 1
+; layer_change_gcode = {if timelapse_type == 1} ; timelapse with wipe tower\nG92 E0\nG1 E-[retraction_length] F1800\n{if layer_z + 0.4 > max_print_height}\nG2 Z{max_print_height} I0.86 J0.86 P1 F20000 ; spiral lift a little\n{else}\nG2 Z{layer_z + 0.4} I0.86 J0.86 P1 F20000 ; spiral lift a little\n{endif}\nG1 Y235 F20000\nG1 X97 F20000\n{if layer_z <=25}\nG1 Z25\n{endif}\nG1 Y254 F2000\nG92 E0\nM400\nTIMELAPSE_TAKE_FRAME\nG1 E[retraction_length] F300\nG1 X85 F2000\nG1 X97 F2000\nG1 Y220 F2000\n{if layer_z <=25}\nG1 Z[layer_z]\n{endif}\n{elsif timelapse_type == 0} ; timelapse without wipe tower\nTIMELAPSE_TAKE_FRAME\n{endif}\nG92 E0\nSET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
+; layer_height = 0.16
+; line_width = 0.42
+; locked_skeleton_infill_pattern = zigzag
+; locked_skin_infill_pattern = crosszag
+; long_retractions_when_cut = 0
+; long_retractions_when_ec = 0
+; machine_bed_mass_Y = 0
+; machine_end_gcode = SET_PRINT_MAIN_STATUS MAIN_STATUS=print_end\nDISABLE_BOX_HEATER\nM141 S0\nM140 S0\nBUFFER_MONITORING ENABLE=0\nDISABLE_ALL_SENSOR\nG1 E-3 F1800\n{if max_layer_z + 3 > max_print_height}\nG0 Z{max_print_height} F600\n{else}\nG0 Z{max_layer_z + 3} F600\n{endif}\nUNLOAD_FILAMENT T=[current_extruder]\nG0 Y270 F12000\nG0 X90 Y270 F12000\n{if max_layer_z < max_print_height / 2}G1 Z{max_print_height / 2 + 10} F600{else}G1 Z{min(max_print_height, max_layer_z + 3)}{endif}\nM104 S0\nPRINT_END
+; machine_hotend_change_time = 0
+; machine_load_filament_time = 35
+; machine_max_acceleration_e = 5000
+; machine_max_acceleration_extruding = 20000,20000
+; machine_max_acceleration_retracting = 5000,5000
+; machine_max_acceleration_travel = 9000,9000
+; machine_max_acceleration_x = 20000
+; machine_max_acceleration_y = 20000
+; machine_max_acceleration_z = 500
+; machine_max_force_Y = 0
+; machine_max_jerk_e = 4
+; machine_max_jerk_x = 9
+; machine_max_jerk_y = 9
+; machine_max_jerk_z = 4
+; machine_max_printed_mass = 0
+; machine_max_speed_e = 30
+; machine_max_speed_x = 600
+; machine_max_speed_y = 600
+; machine_max_speed_z = 20
+; machine_min_extruding_rate = 0,0
+; machine_min_travel_rate = 0,0
+; machine_pause_gcode = PAUSE
+; machine_prepare_compensation_time = 260
+; machine_start_gcode = PRINT_START BED=[bed_temperature_initial_layer_single] HOTEND=[nozzle_temperature_initial_layer] CHAMBER=[chamber_temperatures] EXTRUDER=[initial_no_support_extruder]\nSET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]\nM83\nT[initial_tool]\nM140 S[bed_temperature_initial_layer_single]\nM104 S[nozzle_temperature_initial_layer]\nM141 S[chamber_temperatures]\nG4 P3000\nG1 X108 Y1 F30000\nG0 Z[initial_layer_print_height] F600\nG0 X128 E8 F{outer_wall_volumetric_speed/(24/20) * 60}\nG0 X133 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5)/4 * 60}\nG0 X138 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5) * 60}\nG0 X143 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5)/4 * 60}\nG0 X148 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5) * 60}\nG0 X153 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5)/4  * 60}\nG1 X154 Z-0.1\nG1 X158\nG1 Z1 F600\nG1 X108 Y2.5 F30000\nG0 Z[initial_layer_print_height] F600\nG0 X128 E10 F{outer_wall_volumetric_speed/(24/20) * 60}\nG0 X133 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5)/4 * 60}\nG0 X138 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5) * 60}\nG0 X143 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5)/4 * 60}\nG0 X148 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5) * 60}\nG0 X153 E.3742 F{outer_wall_volumetric_speed/(0.3*0.5)/4 * 60}\nG1 X154 Z-0.1\nG1 X158\nG1 Z1 F600
+; machine_switch_extruder_time = 0
+; machine_unload_filament_time = 35
+; master_extruder_id = 1
+; max_bridge_length = 10
+; max_layer_height = 0.28
+; max_resonance_avoidance_speed = 120
+; max_travel_detour_distance = 0
+; min_bead_width = 85%
+; min_feature_size = 25%
+; min_layer_height = 0.08
+; min_resonance_avoidance_speed = 70
+; minimum_sparse_infill_area = 15
+; mmu_segmented_region_interlocking_depth = 0
+; mmu_segmented_region_max_width = 0
+; monotonic_travel_into_wall = 0%
+; no_slow_down_for_cooling_on_outwalls = 0
+; nozzle_diameter = 0.4
+; nozzle_flush_dataset = 0
+; nozzle_height = 4
+; nozzle_temperature = 220
+; nozzle_temperature_initial_layer = 220
+; nozzle_temperature_range_high = 240
+; nozzle_temperature_range_low = 190
+; nozzle_type = hardened_steel
+; nozzle_volume = 125
+; nozzle_volume_type = Standard
+; only_one_wall_first_layer = 0
+; ooze_prevention = 0
+; other_layers_print_sequence = 0
+; other_layers_print_sequence_nums = 0
+; outer_wall_acceleration = 5000
+; outer_wall_jerk = 9
+; outer_wall_line_width = 0.42
+; outer_wall_speed = 200
+; overhang_1_4_speed = 60
+; overhang_2_4_speed = 30
+; overhang_3_4_speed = 10
+; overhang_4_4_speed = 10
+; overhang_fan_speed = 100
+; overhang_fan_threshold = 50%
+; overhang_threshold_participating_cooling = 95%
+; overhang_totally_speed = 10
+; override_filament_scarf_seam_setting = 0
+; override_process_overhang_speed = 0
+; physical_extruder_map = 0
+; post_process = 
+; pre_start_fan_time = 0
+; precise_outer_wall = 0
+; precise_z_height = 0
+; pressure_advance = 0.034
+; prime_tower_brim_width = 3
+; prime_tower_enable_framework = 0
+; prime_tower_extra_rib_length = 0
+; prime_tower_fillet_wall = 1
+; prime_tower_flat_ironing = 0
+; prime_tower_infill_gap = 150%
+; prime_tower_lift_height = -1
+; prime_tower_lift_speed = 90
+; prime_tower_max_speed = 90
+; prime_tower_rib_wall = 1
+; prime_tower_rib_width = 8
+; prime_tower_skip_points = 1
+; prime_tower_width = 35
+; prime_volume_mode = Default
+; print_compatible_printers = "Q2 0.4 nozzle"
+; print_extruder_id = 1
+; print_extruder_variant = "Direct Drive Standard"
+; print_flow_ratio = 1
+; print_in_clockwise = 0
+; print_sequence = by layer
+; print_settings_id = FS05 classic fixed-width reference
+; printable_area = 0x0,270x0,270x270,0x270
+; printable_height = 256
+; printer_extruder_id = 1
+; printer_extruder_variant = "Direct Drive Standard"
+; printer_model = Q2
+; printer_notes = 
+; printer_settings_id = Q2 0.4 nozzle
+; printer_structure = corexy
+; printer_technology = FFF
+; printer_variant = 0.4
+; printing_by_object_gcode = 
+; process_notes = 
+; raft_contact_distance = 0.1
+; raft_expansion = 1.5
+; raft_first_layer_density = 90%
+; raft_first_layer_expansion = -1
+; raft_layers = 0
+; reduce_crossing_wall = 0
+; reduce_fan_stop_start_freq = 1
+; reduce_infill_retraction_mode = Disabled
+; required_nozzle_HRC = 0
+; resolution = 0.012
+; resonance_avoidance = 1
+; retract_before_wipe = 0%
+; retract_length_toolchange = 2
+; retract_lift_above = 0
+; retract_lift_below = 255
+; retract_restart_extra = 0
+; retract_restart_extra_toolchange = 0
+; retract_when_changing_layer = 1
+; retraction_distances_when_cut = 18
+; retraction_distances_when_ec = 10
+; retraction_length = 0.8
+; retraction_minimum_travel = 1
+; retraction_speed = 30
+; role_base_wipe_speed = 1
+; scan_first_layer = 0
+; scarf_angle_threshold = 155
+; seal = 1
+; seam_gap = 15%
+; seam_placement_away_from_overhangs = 0
+; seam_position = aligned
+; seam_slope_conditional = 1
+; seam_slope_entire_loop = 0
+; seam_slope_gap = 0
+; seam_slope_inner_walls = 1
+; seam_slope_min_length = 10
+; seam_slope_start_height = 10%
+; seam_slope_steps = 10
+; seam_slope_type = none
+; silent_mode = 0
+; single_extruder_multi_material = 1
+; skeleton_infill_density = 15%
+; skeleton_infill_line_width = 0.22
+; skin_infill_density = 15%
+; skin_infill_depth = 2
+; skin_infill_line_width = 0.22
+; skirt_distance = 2
+; skirt_height = 1
+; skirt_loops = 0
+; skirt_per_object = 1
+; slice_closing_radius = 0.049
+; slicing_mode = regular
+; slow_down_for_layer_cooling = 1
+; slow_down_layer_time = 8
+; slow_down_min_speed = 20
+; slowdown_end_acc = 10000
+; slowdown_end_height = 400
+; slowdown_end_speed = 500
+; slowdown_start_acc = 10000
+; slowdown_start_height = 0
+; slowdown_start_speed = 500
+; small_perimeter_speed = 50%
+; small_perimeter_threshold = 4
+; smooth_coefficient = 90
+; smooth_speed_discontinuity_area = 1
+; solid_infill_filament = 0
+; sparse_infill_acceleration = 100%
+; sparse_infill_anchor = 400%
+; sparse_infill_anchor_max = 20
+; sparse_infill_density = 0%
+; sparse_infill_filament = 0
+; sparse_infill_lattice_angle_1 = -45
+; sparse_infill_lattice_angle_2 = 45
+; sparse_infill_line_width = 0.45
+; sparse_infill_pattern = grid
+; sparse_infill_speed = 330
+; spiral_mode = 0
+; spiral_mode_max_xy_smoothing = 200%
+; spiral_mode_smooth = 0
+; standby_temperature_delta = -5
+; start_end_points = 30x-3,54x245
+; supertack_plate_temp = 45
+; supertack_plate_temp_initial_layer = 45
+; support_air_filtration = 1
+; support_angle = 0
+; support_base_pattern = default
+; support_base_pattern_spacing = 2.5
+; support_bottom_interface_spacing = 0.5
+; support_bottom_z_distance = 0.16
+; support_box_temp_control = 1
+; support_chamber_temp_control = 1
+; support_cooling_filter = 0
+; support_critical_regions_only = 0
+; support_expansion = 0
+; support_fast_purge_mode = 0
+; support_filament = 0
+; support_interface_bottom_layers = 2
+; support_interface_filament = 0
+; support_interface_loop_pattern = 0
+; support_interface_not_for_body = 1
+; support_interface_pattern = auto
+; support_interface_spacing = 0.5
+; support_interface_speed = 80
+; support_interface_top_layers = 2
+; support_ironing_direction = 0
+; support_ironing_flow = 10%
+; support_ironing_inset = 0
+; support_ironing_pattern = zig-zag
+; support_ironing_spacing = 0.15
+; support_ironing_speed = 30
+; support_line_width = 0.42
+; support_multi_bed_types = 1
+; support_object_first_layer_gap = 0.2
+; support_object_skip_flush = 0
+; support_object_xy_distance = 0.35
+; support_on_build_plate_only = 0
+; support_remove_small_overhang = 1
+; support_speed = 150
+; support_style = default
+; support_threshold_angle = 25
+; support_top_z_distance = 0.16
+; support_type = tree(auto)
+; symmetric_infill_y_axis = 0
+; temperature_vitrification = 45
+; template_custom_gcode = 
+; textured_plate_temp = 60
+; textured_plate_temp_initial_layer = 60
+; thick_bridges = 0
+; thumbnail_size = 50x50
+; time_lapse_gcode = 
+; timelapse_type = 0
+; top_area_threshold = 200%
+; top_color_penetration_layers = 6
+; top_one_wall_type = all top
+; top_shell_layers = 0
+; top_shell_thickness = 0
+; top_solid_infill_flow_ratio = 1
+; top_surface_acceleration = 2000
+; top_surface_density = 100%
+; top_surface_jerk = 9
+; top_surface_line_width = 0.42
+; top_surface_pattern = monotonicline
+; top_surface_speed = 200
+; top_z_overrides_xy_distance = 0
+; travel_acceleration = 10000
+; travel_jerk = 9
+; travel_short_distance_acceleration = 250
+; travel_speed = 500
+; travel_speed_z = 0
+; tree_support_branch_angle = 45
+; tree_support_branch_diameter = 2
+; tree_support_branch_diameter_angle = 5
+; tree_support_branch_distance = 5
+; tree_support_wall_count = -1
+; use_firmware_retraction = 0
+; use_relative_e_distances = 1
+; vertical_shell_speed = 80%
+; volumetric_speed_coefficients = ""
+; wall_distribution_count = 1
+; wall_filament = 0
+; wall_generator = classic
+; wall_loops = 2
+; wall_sequence = inner wall/outer wall
+; wall_transition_angle = 10
+; wall_transition_filter_deviation = 25%
+; wall_transition_length = 100%
+; wipe = 1
+; wipe_distance = 2
+; wipe_speed = 80%
+; wipe_tower_no_sparse_layers = 0
+; wipe_tower_rotation_angle = 0
+; wipe_tower_x = 15
+; wipe_tower_y = 220
+; wrapping_detection_gcode = 
+; wrapping_detection_layers = 20
+; wrapping_exclude_area = 
+; xy_contour_compensation = 0
+; xy_hole_compensation = 0
+; z_direction_outwall_speed_continuous = 0
+; z_hop = 0.4
+; z_hop_types = Auto Lift
+; first_layer_bed_temperature = 45
+; first_layer_temperature = 220
+
+; CONFIG_BLOCK_END
+

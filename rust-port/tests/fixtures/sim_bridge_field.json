@@ -1,0 +1,372 @@
+{
+  "summary": {
+    "verdict": "fail",
+    "hotspots": 4,
+    "fail": 2,
+    "warn": 2,
+    "by_kind": {
+      "dangling_strand": 1,
+      "floating": 1,
+      "hot_substrate": 2
+    },
+    "elements": 820,
+    "model_bead_m": 0.41,
+    "bridge_spans": 5,
+    "max_bridge_sag_mm": 0.021,
+    "longest_bridge_mm": 5.0,
+    "max_substrate_c": 165.1,
+    "min_weld_healing": 1.0,
+    "median_weld_healing": 1.0,
+    "support_contact_patches": 0,
+    "support_contact_area_mm2": 0,
+    "min_layer_revisit_s": 1.12,
+    "simulated_print_s": 14.5,
+    "slicer_estimate_s": null,
+    "time_ratio_to_slicer": null
+  },
+  "coverage": {
+    "commanded_mm": 14.725,
+    "placed_mm": 14.725,
+    "unplaced_mm": 0.0,
+    "arc_rejected_mm": 0.0,
+    "placed_share": 1.0,
+    "issue_count": 0
+  },
+  "extrusion": {
+    "pressure_advance_s": [
+      0.034
+    ],
+    "pressure_advance_source": [
+      "model default (vendor profile)"
+    ],
+    "melt_path_compliance_m3_pa": [
+      3.4351854731933204e-16
+    ],
+    "compliance_source": [
+      "derived: vendor PA 0.034 s exact at 8 mm3/s, 220 degC on the 0.4 mm nozzle"
+    ],
+    "delivered_over_commanded": 0.9577,
+    "ooze_mm3": 1.426,
+    "strings": 26,
+    "blobs": 0,
+    "carried_short_piece_mm3": 0.0,
+    "surge_beyond_land_mm3": 0.0,
+    "surge_beads": 0,
+    "max_nozzle_pressure_mpa": 0.585,
+    "melt_c_range": [
+      219.8,
+      220.0
+    ],
+    "nozzle_mm": 0.4,
+    "dynamics": true,
+    "flow_ratio_p05_p50_p95": [
+      0.877,
+      0.987,
+      0.999
+    ]
+  },
+  "dimensions": {
+    "scope": "whole_plate",
+    "shrink_percent": 0.346,
+    "printed_size_mm": [
+      21.0,
+      69.78,
+      2.2
+    ],
+    "predicted_size_mm": [
+      20.93,
+      69.53,
+      2.19
+    ],
+    "model": "isotropic alpha (Tg - room); warp after Armillotta et al. 2018",
+    "field_warp": {
+      "model": "eigenstrain alpha (Tg - T_substrate at vitrification) from the thermal field; free plate curvature per column; lift = kappa L^2 / 8 over the footprint diagonal (no adhesion, no creep)",
+      "cell_mm": 2.0,
+      "parts": [
+        {
+          "footprint_box_mm": [
+            [
+              20.0,
+              20.0
+            ],
+            [
+              24.0,
+              24.0
+            ]
+          ],
+          "cells": 4,
+          "kappa_mean_per_m": -0.069,
+          "free_corner_lift_mm": -0.0,
+          "diagonal_mm": 5.7,
+          "highest_kappa_cells_mm": [
+            [
+              23.0,
+              23.0,
+              -0.0467
+            ],
+            [
+              21.0,
+              23.0,
+              -0.0601
+            ],
+            [
+              23.0,
+              21.0,
+              -0.0741
+            ],
+            [
+              21.0,
+              21.0,
+              -0.077
+            ]
+          ],
+          "adhesion": {
+            "status": "material_modulus_missing",
+            "energy_ratio": null
+          }
+        },
+        {
+          "footprint_box_mm": [
+            [
+              28.0,
+              20.0
+            ],
+            [
+              32.0,
+              24.0
+            ]
+          ],
+          "cells": 4,
+          "kappa_mean_per_m": -0.0667,
+          "free_corner_lift_mm": -0.0,
+          "diagonal_mm": 5.7,
+          "highest_kappa_cells_mm": [
+            [
+              31.0,
+              21.0,
+              -0.0279
+            ],
+            [
+              31.0,
+              23.0,
+              -0.0488
+            ],
+            [
+              29.0,
+              23.0,
+              -0.0542
+            ],
+            [
+              29.0,
+              21.0,
+              -0.097
+            ]
+          ],
+          "adhesion": {
+            "status": "material_modulus_missing",
+            "energy_ratio": null
+          }
+        }
+      ],
+      "columns": [
+        [
+          21.0,
+          21.0,
+          -0.07705,
+          2.2
+        ],
+        [
+          21.0,
+          23.0,
+          -0.0601,
+          2.2
+        ],
+        [
+          23.0,
+          21.0,
+          -0.0741,
+          2.0
+        ],
+        [
+          23.0,
+          23.0,
+          -0.04672,
+          2.0
+        ],
+        [
+          29.0,
+          21.0,
+          -0.09698,
+          2.0
+        ],
+        [
+          29.0,
+          23.0,
+          -0.05423,
+          2.0
+        ],
+        [
+          31.0,
+          21.0,
+          -0.02795,
+          2.0
+        ],
+        [
+          31.0,
+          23.0,
+          -0.04879,
+          2.0
+        ]
+      ]
+    },
+    "base_diagonal_mm": 11.23,
+    "warp_mm": 0.008
+  },
+  "geometry_feedback": {
+    "enabled": true,
+    "settled_contact_queries": 0,
+    "nozzle_contacts": [],
+    "scope": "Viscous sag of completed strands feeds later support/contact queries. No full solid contact solver."
+  },
+  "field_warp_implicit_enthalpy": {
+    "model": "eigenstrain alpha (Tg - T_substrate at vitrification) from the thermal field; free plate curvature per column; lift = kappa L^2 / 8 over the footprint diagonal (no adhesion, no creep)",
+    "cell_mm": 2.0,
+    "parts": [
+      {
+        "footprint_box_mm": [
+          [
+            20.0,
+            20.0
+          ],
+          [
+            24.0,
+            24.0
+          ]
+        ],
+        "cells": 4,
+        "kappa_mean_per_m": -0.0066,
+        "free_corner_lift_mm": -0.0,
+        "diagonal_mm": 5.7,
+        "highest_kappa_cells_mm": [
+          [
+            23.0,
+            21.0,
+            -0.0049
+          ],
+          [
+            23.0,
+            23.0,
+            -0.0052
+          ],
+          [
+            21.0,
+            23.0,
+            -0.0063
+          ],
+          [
+            21.0,
+            21.0,
+            -0.0079
+          ]
+        ],
+        "adhesion": {
+          "status": "material_modulus_missing",
+          "energy_ratio": null
+        }
+      },
+      {
+        "footprint_box_mm": [
+          [
+            28.0,
+            20.0
+          ],
+          [
+            32.0,
+            24.0
+          ]
+        ],
+        "cells": 4,
+        "kappa_mean_per_m": -0.0065,
+        "free_corner_lift_mm": -0.0,
+        "diagonal_mm": 5.7,
+        "highest_kappa_cells_mm": [
+          [
+            29.0,
+            23.0,
+            -0.005
+          ],
+          [
+            31.0,
+            23.0,
+            -0.0056
+          ],
+          [
+            31.0,
+            21.0,
+            -0.0059
+          ],
+          [
+            29.0,
+            21.0,
+            -0.0079
+          ]
+        ],
+        "adhesion": {
+          "status": "material_modulus_missing",
+          "energy_ratio": null
+        }
+      }
+    ],
+    "columns": [
+      [
+        21.0,
+        21.0,
+        -0.0079,
+        2.2
+      ],
+      [
+        21.0,
+        23.0,
+        -0.00626,
+        2.2
+      ],
+      [
+        23.0,
+        21.0,
+        -0.00487,
+        2.0
+      ],
+      [
+        23.0,
+        23.0,
+        -0.00516,
+        2.0
+      ],
+      [
+        29.0,
+        21.0,
+        -0.00788,
+        2.0
+      ],
+      [
+        29.0,
+        23.0,
+        -0.005,
+        2.0
+      ],
+      [
+        31.0,
+        21.0,
+        -0.00586,
+        2.0
+      ],
+      [
+        31.0,
+        23.0,
+        -0.00564,
+        2.0
+      ]
+    ]
+  },
+  "field_warp_implicit_enthalpy_method": "Regression snapshot after nonlinear enthalpy balance and substrate sampling at the actual upper-cell vitrification crossing. Legacy Python dimensions remain above. Numerical correctness is tested independently in physics_thermal_mechanics_release; warp remains an uncalibrated L0 estimate."
+}

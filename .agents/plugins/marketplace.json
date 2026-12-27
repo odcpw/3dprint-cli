@@ -1,0 +1,19 @@
+{
+  "name": "3dprint-local",
+  "interface": {
+    "displayName": "3D print pipeline"
+  },
+  "plugins": [
+    {
+      "name": "3dprint-pipeline",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Engineering"
+    }
+  ]
+}

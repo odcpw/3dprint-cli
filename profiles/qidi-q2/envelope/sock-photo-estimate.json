@@ -1,0 +1,48 @@
+{
+  "schema": "3dp/photo-dimension-estimate/1",
+  "status": "inferred_not_measured",
+  "source_photo": "https://qidi3d.com/cdn/shop/files/Q2Bimetalhotend_17bbc8d0-aa32-4157-aa2b-eecae2b85d12.png?v=1757296833&width=1080",
+  "source_dimension": "https://wiki.qidi3d.com/2026-9-18-3.png",
+  "source_dimension_page": "https://wiki.qidi3d.com/en/FAQ/How-to-distinguish-Q2/MAX4/PLUS5-hot-end",
+  "reference_height_mm": 52.9,
+  "reference_cad_height_mm": 53.0,
+  "measurement_frame": "1280x720 browser screenshot; image displayed at x=280..1000, y=0..720",
+  "approximate_landmarks_pixels": {
+    "heatsink_top_y": 160,
+    "nozzle_tip_y": 585,
+    "lowest_sock_edge_y": 564,
+    "sock_outer_width_x": [
+      590,
+      716
+    ],
+    "nozzle_shoulder_width_x": [
+      632,
+      674
+    ]
+  },
+  "calculation": {
+    "pixels_per_mm": 8.034026465028356,
+    "sock_bottom_above_tip_mm": 2.613882352941176,
+    "visible_sock_width_mm": 15.683294117647058,
+    "visible_metal_shoulder_width_mm": 5.227764705882352
+  },
+  "planning_estimate": {
+    "bottom_above_tip_mm": 2.6,
+    "bottom_range_mm": [
+      2.0,
+      3.2
+    ],
+    "outer_radius_bound_mm": 10.0,
+    "opening_radius_used_mm": 0.0,
+    "effective_bottom_with_assembly_and_axial_allowances_mm": 1.45
+  },
+  "interpretation": [
+    "Front-on overall height provides image scale; independent CAD agrees to 0.1 mm.",
+    "Lowest black edge about 21 displayed pixels above the tip, approximately 2.6 mm.",
+    "Visible sock body about 15.7 mm wide. Use 20 mm diameter as a deliberately enlarged planning footprint, not a manufacturer tolerance.",
+    "Visible metal below opening is about 5.2 mm wide; actual opening is occluded and not reliably measurable. Fill it for conservative checking instead of claiming a measured aperture.",
+    "2.0 to 3.2 mm is a broad engineering uncertainty range for perspective, manual pixel selection, edge interpretation and seating; not a statistical confidence interval.",
+    "Additional 0.5 mm assembly and 0.05 mm axial allowance below the 2.0 mm lower estimate yields 1.45 mm effective plane.",
+    "This inference is authorized for planning by the user and must remain distinguishable from measured or dimensioned sock geometry."
+  ]
+}

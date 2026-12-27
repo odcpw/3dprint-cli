@@ -1,0 +1,161 @@
+{
+  "schema": "3dp/print-authorisation/1",
+  "created_utc": "2026-09-21T09:30:00Z",
+  "gcode": {
+    "path": "assets/plate_1.gcode",
+    "sha256": "b3c84bbdb4bcd4f96c01c4dcc530a7f85ffd90e7e4ad7264943ca56a4301188c"
+  },
+  "source_model": {
+    "path": "assets/base.stl",
+    "sha256": "422d07615ddb97c983e127d89494692dc3683a4d70d550e194d439f8f420f9df"
+  },
+  "bundle": {
+    "path": "slice-bundle.json",
+    "sha256": "27d43c1bf4111ea58b180aa750a5628b73de5f8e95fbff1db62c6ff0acb86a19"
+  },
+  "printer_filename": "pi5-shelf-case-0001-base.gcode",
+  "remote": {
+    "filename": "gcodes/pi5-shelf-case-0001-base.gcode",
+    "root": "gcodes",
+    "size_bytes": 437,
+    "modified": "2026-09-21T09:29:41Z"
+  },
+  "printer": {
+    "id": "q2",
+    "address": "100.x.y.z:7125",
+    "klippy_state": "ready",
+    "print_stats_state": "standby",
+    "software_version": "v0.12.0"
+  },
+  "print_start": {
+    "bed_c": 60,
+    "hotend_c": 220,
+    "chamber_c": 0,
+    "extruder": 0,
+    "source": "print_start",
+    "chamber_source": "explicit",
+    "raw": "PRINT_START BED=60 HOTEND=220 CHAMBER=0 EXTRUDER=0",
+    "line_number": 10,
+    "conflicts": []
+  },
+  "material": [
+    {
+      "tool": 0,
+      "name": "Generic PLA white",
+      "type": "PLA",
+      "box_slot": null,
+      "grams": 41.2
+    }
+  ],
+  "estimate": {
+    "print_time_s": 9240,
+    "filament_g": 41.2,
+    "filament_m": 13.8,
+    "tool_changes": 0,
+    "source": "kernel/slice-q2.sh summary"
+  },
+  "footprint": {
+    "min_mm": [
+      92.0,
+      100.0
+    ],
+    "max_mm": [
+      192.0,
+      170.0
+    ],
+    "height_mm": 30.0
+  },
+  "preconditions": {
+    "klippy_ready": true,
+    "printer_idle": true,
+    "remote_metadata_parsed": true
+  },
+  "gate": {
+    "path": "assets/gate.txt",
+    "sha256": "b45d01a2708572d9c784a7a1fe1a030a6f2bb70dadafaa72826ec0002673e48a",
+    "rendered_utc": "2026-09-21T09:29:55Z"
+  },
+  "confirmation": {
+    "by": "the operator",
+    "response": "--yes",
+    "utc": "2026-09-21T09:31:12Z"
+  },
+  "warnings": null,
+  "input_profiles": [
+    {
+      "path": "assets/machine.json",
+      "role": "machine",
+      "sha256": "18e881318164d1004ed2297dddc9e3442007a792ff8e5cd9d1791258ce0c8c2a"
+    },
+    {
+      "path": "assets/process.json",
+      "role": "process",
+      "sha256": "2b0479c562f4597588727afea78e716b1ecb481f56aa3d2f7e4723c861dfa71a"
+    },
+    {
+      "path": "assets/filament.json",
+      "role": "filament",
+      "sha256": "475a2ded624c02621acf1bc190f423eca0936962e5709c93a4c10a039a026763",
+      "material": {
+        "name": "Generic PLA white",
+        "type": "PLA"
+      }
+    }
+  ],
+  "temperature_schedule": [
+    {
+      "line": 8,
+      "heater": "bed",
+      "target_c": 60,
+      "tool": null
+    },
+    {
+      "line": 9,
+      "heater": "hotend",
+      "target_c": 220,
+      "tool": null
+    },
+    {
+      "line": 10,
+      "heater": "bed",
+      "target_c": 60,
+      "tool": null
+    },
+    {
+      "line": 10,
+      "heater": "hotend",
+      "target_c": 220,
+      "tool": 0
+    },
+    {
+      "line": 10,
+      "heater": "chamber",
+      "target_c": 0,
+      "tool": null
+    },
+    {
+      "line": 11,
+      "heater": "bed",
+      "target_c": 60,
+      "tool": null
+    },
+    {
+      "line": 12,
+      "heater": "hotend",
+      "target_c": 220,
+      "tool": null
+    },
+    {
+      "line": 21,
+      "heater": "bed",
+      "target_c": 0,
+      "tool": null
+    },
+    {
+      "line": 22,
+      "heater": "hotend",
+      "target_c": 0,
+      "tool": null
+    }
+  ]
+}

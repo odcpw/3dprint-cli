@@ -1,0 +1,104 @@
+{
+  "schema": "fslicer/wall-reference-capture/1",
+  "physical_evidence": false,
+  "timing_scope": "functional capture, no speed comparison",
+  "pins": [
+    {
+      "bytes": 21047392,
+      "path": "<checkout>/assets/fslicer/artifacts/runtime-v2/3dp-baseline",
+      "sha256": "08a78ed3c688b61207341f793ba36dd3b69cb8ff72e168e24322970b8d87067e"
+    },
+    {
+      "bytes": 3318024,
+      "path": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/gcode-summary",
+      "sha256": "b515b585d5b5948f6cf557f8471bc8496a4a7abac17738aca50a5d1ac5370ba2"
+    },
+    {
+      "bytes": 6614,
+      "path": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/slice-q2.sh",
+      "sha256": "a5bb3f7ad7a3d185f21f2949135c2f2fa950fee2533e5213da175d3b6b8c0371"
+    },
+    {
+      "bytes": 6965,
+      "path": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/slice-q2-prusa.sh",
+      "sha256": "03ff49b1c434cf47a345fbe8c22ff3895c1317083931b058b64e06d91709a0d8"
+    },
+    {
+      "bytes": 3080,
+      "path": "<checkout>/<local-machine-profile>",
+      "sha256": "c060983b26ce8bfd51cc73590db7cd7ba44caf337813ace8768f453d057cce99"
+    },
+    {
+      "bytes": 4524,
+      "path": "<checkout>/profiles/thresholds-default.toml",
+      "sha256": "50dfa59cdad1e29c09255cfca0f5b2ae5eeac049d98a064323215a2c824107d2"
+    },
+    {
+      "bytes": 372,
+      "path": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+      "sha256": "6f4ffe89c13b2b5242a8838c447fdeb20b8fd4016bd85af82de719dcce041681"
+    },
+    {
+      "bytes": 130431480,
+      "path": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio_v02.07.02.60_Ubuntu24.AppImage",
+      "sha256": "d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8"
+    },
+    {
+      "bytes": 292,
+      "path": "/home/user/.local/opt/qidi-studio/2.07.02.60/squashfs-root/AppRun",
+      "sha256": "2e5c54a8b92247f1b0eca07cfc1530580c70cee06ce0b05cefe8ae8cd2819249"
+    },
+    {
+      "bytes": 159117024,
+      "path": "/home/user/.local/opt/qidi-studio/2.07.02.60/squashfs-root/bin/qidi-studio",
+      "sha256": "538d28f433a8604c9c73e1e3ef52813de6681a0f088790080bd7983c4e187765"
+    },
+    {
+      "bytes": 9755,
+      "path": "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+      "sha256": "ca0a7633d4c8a606e94f769751996d9c0e788ab4945124ba15a77bfec77f8f37"
+    },
+    {
+      "bytes": 6965,
+      "path": "<checkout>/profiles/qidi-q2/process-0.16-optimal.json",
+      "sha256": "6eb86dbfe027b1bfbb78f2227ad308748ced6850fcf3fb6f1fd69ab67a5fe7db"
+    },
+    {
+      "bytes": 4879,
+      "path": "<checkout>/profiles/qidi-q2/filament-generic-pla.json",
+      "sha256": "5ffce880a0febc4c6628a848f7fd580a28f76727adeb302119607215e3c91bc9"
+    }
+  ],
+  "attempts": [
+    {
+      "case": "collapse",
+      "argv": [
+        "<checkout>/assets/fslicer/artifacts/runtime-v2/3dp-baseline",
+        "slice",
+        "--project",
+        "<projects>/fslicer-wall-collapse-control-20260927",
+        "--model",
+        "<projects>/fslicer-wall-collapse-control-20260927/cad/collapse.3mf",
+        "--label",
+        "classic-reference",
+        "--route",
+        "qidi",
+        "--process",
+        "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+        "--filaments",
+        "<checkout>/profiles/qidi-q2/filament-generic-pla.json",
+        "--machine",
+        "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+        "--preserve-assembly",
+        "--kernel-dir",
+        "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel"
+      ],
+      "source_sha256": "cacffa7f13f3824b37ff5ef43d5bbf0cee36c7e9a1258547714dcec1f663de91",
+      "process_sha256": "e2d1eb74e459616e7aa2c21386c9cbb1a25fc9810e4b8b32016a282c41f43ee3",
+      "source": "<projects>/fslicer-wall-collapse-control-20260927/cad/collapse.3mf",
+      "project": "<projects>/fslicer-wall-collapse-control-20260927",
+      "exit_code": 0,
+      "elapsed_s": 0.21423199601122178
+    }
+  ]
+}

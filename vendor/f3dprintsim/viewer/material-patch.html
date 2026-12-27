@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Supported material layer</title><link rel="stylesheet" href="material-patch.css"></head>
+<body>
+<header><div><p class="eyebrow">OFFLINE PHYSICS EXPERIMENT</p><h1 id="title">Supported material layer</h1><p id="scope-line" class="scope-line">Supported layer · recorded thermal state · periodic edges</p></div><a id="limits-link" href="#limits">Model limits ↗</a></header>
+<main>
+  <div class="source-context" id="source-card" hidden><p id="source-context"></p><p id="transfer-note"></p></div>
+  <section class="viewport" aria-label="Three-dimensional solver heightfield">
+    <canvas id="scene" aria-label="Material height in true millimetres; drag to orbit, scroll to zoom"></canvas>
+    <div class="view-controls" aria-label="Camera and annotation controls"><button data-view="orbit" type="button">Orbit</button><button data-view="top" type="button">Top</button><button data-view="side" type="button">Side</button><button id="annotations" type="button" aria-pressed="true" aria-controls="geometry-label temperature-legend">Hide annotations</button></div>
+    <div id="geometry-label" class="geometry-label"><strong id="dimensions">Loading recorded domain…</strong><span>True XYZ scale · no vertical exaggeration</span><span>Neutral cut faces · depth temperatures below</span><span>Grey surround: ideal bed boundary</span></div>
+    <div id="temperature-legend" class="legend"><span id="colour-label">Temperature · °C</span><div class="temperature-gradient"></div><div class="scale"><span id="temp-low">—</span><span id="temp-mid">—</span><span id="temp-high">—</span></div></div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <aside aria-label="Recorded state">
+    <p class="eyebrow">RECORDED SOLVER STATE</p>
+    <div class="time-readout"><span id="time">0.00</span><span>s</span></div>
+    <p id="elapsed" class="profile-copy"></p>
+    <label class="colour-choice">Colour top geometry by<select id="colour-field"><option value="surface">Top surface temperature</option><option value="mean">Column mean temperature</option><option value="bottom">Bed-side surface temperature</option></select></label>
+    <dl class="state-metrics"><div><dt>Material volume</dt><dd id="volume">—</dd></div><div><dt>Max height change</dt><dd id="displacement">—</dd></div><div><dt>Surface relief</dt><dd id="relief">—</dd></div><div><dt>Top surface range</dt><dd id="surface-temperature">—</dd></div><div><dt>Column mean range</dt><dd id="temperature">—</dd></div><div><dt>Bed-side surface range</dt><dd id="bottom-temperature">—</dd></div><div><dt>Mass relative error</dt><dd id="mass-error">—</dd></div><div><dt>Bed heat</dt><dd id="bed-heat">—</dd></div><div><dt>Air convection heat</dt><dd id="convection-heat">—</dd></div><div><dt>Radiation heat</dt><dd id="radiation-heat">—</dd></div><div><dt>Total boundary heat</dt><dd id="boundary-heat">—</dd></div><div><dt>Energy residual</dt><dd id="energy-error">—</dd></div></dl>
+    <p class="heat-note">Heat is cumulative in joules; positive enters material. Column mean is enthalpy-equivalent.</p>
+    <p id="conditions" class="conditions"></p>
+    <p class="interpolation" id="interpolation">Loading solver frames…</p>
+    <p id="scope-note" class="scope-note">A supported-layer diagnostic. This geometry is the calculated heightfield, not a prediction of a cube or a physical Q2 print.</p>
+  </aside>
+  <section class="transport" aria-label="Playback controls"><button id="play" type="button" disabled>Play</button><label class="timeline">Simulation time<input id="scrub" type="range" min="0" max="1" step="any" value="0" disabled></label><label>Speed<select id="speed"><option value="1">1×</option><option value="10" selected>10×</option><option value="50">50×</option><option value="100">100×</option></select></label><span id="duration">— s recorded</span></section>
+  <section class="profile-panel" aria-label="Selected material column depth profile">
+    <div><p class="eyebrow">PHYSICAL DEPTH PROFILE</p><h2>Inspect a material column</h2><div class="cell-controls"><label>X index<input id="cell-x" type="number" min="0" step="1" value="0"></label><label>Y index<input id="cell-y" type="number" min="0" step="1" value="0"></label></div><p id="profile-caption" class="profile-copy"></p><dl class="profile-metrics"><div><dt>Top surface</dt><dd id="profile-top">—</dd></div><div><dt>Column mean</dt><dd id="profile-mean">—</dd></div><div><dt>Bed-side surface</dt><dd id="profile-bottom">—</dd></div></dl></div>
+    <div><svg id="depth-profile" viewBox="0 0 560 235" role="img" aria-label="Temperature against physical height above the bed"></svg><p id="profile-note" class="profile-copy">Points are resolved layer centres; endpoints are surface boundary solutions. Chart height is in physical millimetres.</p></div>
+  </section>
+  <details id="limits"><summary>Model limits, parameters and sources</summary><div class="details-body"><p id="reconstruction-note">Playback linearly interpolates recorded height and temperature arrays. The browser does not calculate flow or heat transfer. Samples lie at cell centres; periodic interpolation reconstructs the surface at cell edges. The mesh covers one physical domain only.</p><ul id="scope"></ul><h2>Run parameters</h2><pre id="parameters"></pre><h2>Sources</h2><ul id="sources"></ul><p><a href="run.json">Open original run data, summary and source hashes</a></p></div></details>
+</main><script src="material-patch.js"></script>
+</body></html>

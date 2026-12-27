@@ -1,0 +1,47 @@
+[package]
+name = "threedp-rs"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+model-render = ["dep:wgpu"]
+
+[dependencies]
+f3dprintsim = { path = "../vendor/f3dprintsim" }
+manifold-rust = "=0.13.1"
+wgpu = { version = "=30.0.1", optional = true, default-features = false, features = ["std", "parking_lot", "wgsl", "vulkan", "gles", "metal", "dx12"] }
+base64 = "0.23.1"
+chrono = "0.4.45"
+clap = { version = "4.6.7", features = ["derive"] }
+clipper2-rust = { version = "=1.1.0", path = "vendor/clipper2-rust" }
+ctrlc = { version = "3", features = ["termination"] }
+flate2 = "1.1.10"
+fs2 = "0.4"
+hostname = "0.4.2"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+png = "0.18.1"
+quick-xml = "0.38.4"
+regex = "1.13.1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+robust = "=1.2.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.151", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.11.0"
+toml = "1.1.6"
+tungstenite = { version = "0.27", features = ["rustls-tls-webpki-roots"] }
+uuid = { version = "1.26.1", features = ["v4"] }
+zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
+rayon = "1.12.0"
+i_overlay = "9.0.0"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.189"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[dev-dependencies]
+uuid = { version = "1.26.1", features = ["v4"] }
+
+[build-dependencies]
+sha2 = "0.11.0"

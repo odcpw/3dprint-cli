@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual preprint · f3dprintsim</title>
+  <link rel="stylesheet" href="preprint.css">
+</head>
+<body>
+  <header><div><p class="eyebrow">F3DPRINTSIM / QIDI Q2</p><h1>Virtual preprint</h1></div>
+    <div class="qualification">Calculated surface <span>Physical match not yet validated</span></div>
+  </header>
+  <main>
+    <section class="stage" aria-label="Three-dimensional predicted print">
+      <canvas id="canvas" aria-label="Predicted deposited surface. Drag to orbit, scroll or pinch to zoom, shift-drag to pan; click a bead to inspect."></canvas>
+      <nav class="camera-tools" aria-label="View controls">
+        <button id="iso">Perspective</button><button id="top">Top</button><button id="side">Side</button>
+        <button id="bed">Whole bed</button><button id="hide" aria-pressed="false">Hide panel</button>
+      </nav>
+      <div class="hud"><strong id="surface-label">Loading calculated surface…</strong>
+        <span id="size"></span><span id="picked" hidden></span><span id="legend">Drag to orbit · scroll to zoom · click a bead</span>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <aside id="panel">
+      <section id="playback" hidden><p class="eyebrow">WATCH THE ACTUAL G-CODE</p>
+        <label for="mode">View<select id="mode"><option value="playback">Deposition playback</option><option value="final">Final surface inspection</option></select></label>
+        <div class="transport"><button id="play">Play</button><button id="restart">Restart</button><select id="speed" aria-label="Playback speed"><option value="0.05">0.05×</option><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option></select></div>
+        <label class="cut-label" for="timeline">Simulation time <output id="play-time">0 s</output></label>
+        <input id="timeline" type="range" min="0" max="1" step="0.01" value="0">
+        <form id="seek-form" class="transport"><label for="seek-time">Go to time</label><input id="seek-time" type="number" min="0" step="0.01" placeholder="seconds" aria-label="Go to simulation time in seconds"><button type="submit">Go</button></form>
+        <form id="line-form" class="transport"><label for="seek-line">Source line</label><input id="seek-line" type="number" min="1" step="1" placeholder="G-code line" aria-label="Replay G-code source line"><button type="submit">Inspect</button></form>
+        <p id="play-state" class="small"></p><p id="sample-state" class="small"></p>
+        <div class="transport"><button id="first-material">First model bead</button><button id="print-end">Print end</button></div>
+        <div class="play-options"><label><input id="thermal-colour" type="checkbox" checked> Temperature</label><label><input id="show-head" type="checkbox" checked> Head locator</label></div>
+        <p id="playback-timing" class="small"></p>
+        <p id="line-status" class="small" role="status"></p>
+        <details><summary>What this playback resolves</summary><p id="playback-scope"></p></details>
+      </section>
+      <section><p class="eyebrow">INSPECT THE RESULT</p>
+        <h2 id="filename">Reading prediction…</h2>
+        <p class="intro">The surface comes from calculated material deposition, cooling and deformation.</p>
+        <p class="small">Reduced bead geometry. Bulk remelting/collapse, warping and ironing-induced surface flow are not resolved.</p>
+        <div class="controls">
+          <label>Surface colouring<select id="colour"><option value="material">Filament</option><option value="risk">Model risk</option></select></label>
+          <label>Supports<select id="supports"><option value="keep">As deposited</option><option value="removed" disabled>After modelled removal</option></select></label>
+        </div>
+        <label class="cut-label" for="cut">Cutaway height <output id="cut-value">Full object</output></label>
+        <input id="cut" type="range" min="0" max="1" step="0.01" value="1" disabled>
+        <p class="small">Cut the displayed state. Choose Final surface inspection for final cooling, coalescence and deformation.</p>
+      </section>
+      <section><p class="eyebrow">FOLLOW THE MATERIAL</p>
+        <label for="target">Inspect a calculated span</label>
+        <select id="target"><option value="">Choose a bridge or overhang…</option></select>
+        <p id="target-note" class="small">Ranked by calculated deformation. Selecting a span cuts to its layer and brings it into view.</p>
+        <div id="span-detail" hidden>
+          <svg id="contact-profile" viewBox="0 0 280 92" role="group" aria-label="Support contact along the selected strand"></svg>
+          <p class="small">Along the highlighted strand, in mm. Teal meets the support threshold; amber is partial contact; red has no contact. This is the contact fraction at deposition.</p>
+          <dl id="span-facts"></dl>
+          <button id="clear-target">Clear span highlight</button>
+        </div>
+      </section>
+      <section><p class="eyebrow">SURFACE PROBE</p><h2 id="probe-title">Click a deposited bead</h2>
+        <p id="probe-help" class="small">Inspect the nearest retained bead’s calculated dimensions and deposition conditions.</p>
+        <dl id="probe"></dl><button id="replay-bead" hidden>Replay this bead</button>
+      </section>
+      <section><p class="eyebrow">CHECK NUMERICAL REFINEMENT</p>
+        <form id="compare-form"><label for="reference">Another local prediction folder</label>
+          <div class="compare-input"><input id="reference" type="text" placeholder="../another-prediction/" autocomplete="off"><button type="submit">Compare</button></div>
+        </form>
+        <p id="comparison-note" class="small">Compare the same G-code and material profile at different numerical settings.</p>
+        <div id="comparison"></div>
+      </section>
+      <section><p class="eyebrow">THIS PREDICTION</p><dl id="facts"></dl>
+        <details><summary>Assumptions and unresolved inputs</summary><div id="assumptions"></div></details>
+        <details><summary>Physical effects and evidence</summary><div id="physics"></div></details>
+        <details><summary>Sources and reproducibility</summary><div id="sources"></div></details>
+      </section>
+    </aside>
+  </main>
+  <footer>Offline Rust calculation · Three.js inspection · 1 scene unit = 1 mm <a href="simulation.json">Prediction data</a></footer>
+  <script src="preprint-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "schema": "fslicer/retained-deposition-inputs/1",
+  "source_commit": "334ddb223ac8f9da2989a508e4e40dc390ffc338",
+  "evidence_class": "retained real donor output from constructed software geometry; not physical measurements",
+  "captures": [
+    {
+      "route": "prusa",
+      "file": "prusa-designed-pins.gcode",
+      "source": {
+        "bytes": 130645,
+        "path": "<checkout>/assets/fslicer/artifacts/pins-05/designed-pins--prusa--00/project/print/0001-designed-pins/plate_1.gcode",
+        "sha256": "adb3da46244f55fee59a8b6bb85b5c474ea6682faec04ac0ed33c0f185c2eea1"
+      },
+      "source_profile": {
+        "bytes": 15410,
+        "path": "<checkout>/assets/fslicer/artifacts/pins-05/designed-pins--prusa--00/effective-settings.json",
+        "sha256": "6888af5d0007dc84762039496976367e6b5634297b3b3213cc7ed42039c65cd6"
+      },
+      "emitted_name_mapping": {
+        "designed_pins": "designed_pins",
+        "model": "model"
+      },
+      "sha256": "adb3da46244f55fee59a8b6bb85b5c474ea6682faec04ac0ed33c0f185c2eea1",
+      "bytes": 130645,
+      "lines": 5749
+    },
+    {
+      "route": "qidi",
+      "file": "qidi-designed-pins.gcode",
+      "source": {
+        "bytes": 146312,
+        "path": "<checkout>/assets/fslicer/artifacts/pins-05/designed-pins--qidi--00/project/print/0001-designed-pins/plate_1.gcode",
+        "sha256": "0d65e5a60c4376349fac905f164869e17187c6a51dc9f597b6562e8dcc77f699"
+      },
+      "source_profile": {
+        "bytes": 31729,
+        "path": "<checkout>/assets/fslicer/artifacts/pins-05/designed-pins--qidi--00/effective-settings.json",
+        "sha256": "6b42be8b29ed452f59a41333f03a2de704fbc7d86b61ecc4a119eed3865e30e5"
+      },
+      "emitted_name_mapping": {
+        "designed_pins_id_1_copy_0": "designed_pins",
+        "model_id_0_copy_0": "model"
+      },
+      "sha256": "0d65e5a60c4376349fac905f164869e17187c6a51dc9f597b6562e8dcc77f699",
+      "bytes": 146312,
+      "lines": 6012
+    }
+  ],
+  "geometry_declaration_sha256": "b4f845283386ad06add2a9b022b2f0c2e55d05c6434936c1917900baa671bdc2"
+}

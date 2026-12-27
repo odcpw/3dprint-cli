@@ -1,0 +1,11 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION((''),'2;1');
+FILE_NAME('base.step','2026-09-20T11:04:00',(''),(''),'build123d','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
+ENDSEC;
+DATA;
+/* Example fixture only: not a real solid. The contract under test is the
+   cad-part record, not this file's contents. */
+ENDSEC;
+END-ISO-10303-21;

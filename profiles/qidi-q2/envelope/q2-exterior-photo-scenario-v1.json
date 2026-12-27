@@ -1,0 +1,226 @@
+{
+  "schema": "3dp/tool-envelope/1",
+  "id": "qidi-q2-exterior-photo-scenario-v1",
+  "units": "mm",
+  "frame": {
+    "origin": "nozzle_tip",
+    "z": "positive upward from contact plane",
+    "xy": "radial envelopes; invariant under toolhead yaw"
+  },
+  "ready_for_print_clearance": false,
+  "representation": "piecewise coaxial solids and annular bands; no internals required",
+  "nozzle": {
+    "fitted_bore_diameter_mm": 0.6,
+    "reference_bore_diameter_mm": 0.4
+  },
+  "allowances": {
+    "xy_mm": 0.2,
+    "z_mm": 0.05,
+    "assembly_z_mm": 0.5,
+    "status": "engineering allowances, not measured tolerances; consumers must apply them explicitly"
+  },
+  "components": [
+    {
+      "id": "nozzle",
+      "status": "nominal_cad",
+      "bands": [
+        [
+          0,
+          1.809872027564996,
+          0.6815001935853964,
+          1.8883805782312315
+        ],
+        [
+          1.809872027564996,
+          1.8272968417413331,
+          1.9563,
+          1.9563
+        ],
+        [
+          1.8272968417413331,
+          4.498296841741325,
+          5,
+          5
+        ]
+      ],
+      "source": "Q2 Hotend.step",
+      "note": "Analytic cone; conservative filled shoulder radius 5 mm. CAD bore is 0.4 mm; external family geometry is a nominal proxy for fitted 0.6 mm nozzle, not a bore measurement."
+    },
+    {
+      "id": "hotend_body",
+      "status": "nominal_cad",
+      "bands": [
+        [
+          4.497296841741325,
+          53.00099923706055,
+          22.389613331267363,
+          22.389613331267363
+        ]
+      ],
+      "source": "Q2 Hotend.step",
+      "note": "Circumscribed cylinder of registered bounds, yaw-independent and deliberately conservative; includes empty space. Nominal assembly inferred from mating features."
+    },
+    {
+      "id": "cooling_duct",
+      "status": "nominal_cad",
+      "bands": [
+        [
+          4.423998718115233,
+          34.926000625463864,
+          60.762560667385856,
+          60.762560667385856
+        ]
+      ],
+      "source": "Q2 Cooling Fan Housing.STEP",
+      "note": "Circumscribed cylinder of registered bounds, yaw-independent and deliberately conservative; includes empty space. Nominal assembly inferred from mating features."
+    },
+    {
+      "id": "hotend_fan_housing",
+      "status": "nominal_cad",
+      "bands": [
+        [
+          7.728999237060539,
+          42.92599988555907,
+          57.22686915897389,
+          57.22686915897389
+        ]
+      ],
+      "source": "Q2 Hotend Fan Housing.STEP",
+      "note": "Circumscribed cylinder of registered bounds, yaw-independent and deliberately conservative; includes empty space. Nominal assembly inferred from mating features."
+    },
+    {
+      "id": "side_bottom_shell",
+      "status": "nominal_cad",
+      "bands": [
+        [
+          25.423999999999996,
+          122.926,
+          41.986979559195866,
+          41.986979559195866
+        ]
+      ],
+      "source": "Q2 Toolhead Sides&Bottom.STEP",
+      "note": "Circumscribed cylinder of registered bounds, yaw-independent and deliberately conservative; includes empty space. Nominal assembly inferred from mating features."
+    },
+    {
+      "id": "carriage",
+      "status": "nominal_cad",
+      "bands": [
+        [
+          26.923999999999996,
+          123.426,
+          32.363053335355566,
+          32.363053335355566
+        ]
+      ],
+      "source": "Q2 Toolhead Carriage.STEP",
+      "note": "Circumscribed cylinder of registered bounds, yaw-independent and deliberately conservative; includes empty space. Nominal assembly inferred from mating features."
+    },
+    {
+      "id": "silicone_sock",
+      "status": "photo_estimate",
+      "bands": [
+        [
+          2.0,
+          29.0,
+          10.0,
+          10.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "representation": "annular band [bottom_z, top_z, outer_r_bottom, outer_r_top, hole_r_bottom, hole_r_top]",
+      "note": "Sock opening filled intentionally. Lower planning height, enlarged footprint. Apply separate allowances once.",
+      "estimate_source": "sock-photo-estimate.json"
+    },
+    {
+      "id": "remaining_front_back_extruder_covers",
+      "status": "unresolved",
+      "bands": [],
+      "note": "Source parts exist but have not been registered and included. Do not claim full head coverage."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Q2 Cooling Fan Housing.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Cooling%20Fan%20Housing.STEP",
+      "github_blob_sha": "d8f8961fa82ed66d009c77306f613e224186b018",
+      "sha256": "2ba2df45121203fcc855011684c0e26dc33b4a818c61207cddeaff5b82464de7",
+      "bytes": 1461602
+    },
+    {
+      "name": "Q2 Extruder Back.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Extruder%20Back.STEP",
+      "github_blob_sha": "ee56c82b91c8497530c6e0217382789e43f16864",
+      "sha256": "3302a230149d3024b62082e44f66f83b8470613df7cf6287a8c81df7d8c28600",
+      "bytes": 310210
+    },
+    {
+      "name": "Q2 Extruder Front.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Extruder%20Front.STEP",
+      "github_blob_sha": "5600a74f7c485a4472e0f38a00d327d8cf12eb8b",
+      "sha256": "f03de7c25626feaadda28ab41c23c3fd53e301be050f0d1bc24cb06ad330ca1f",
+      "bytes": 389130
+    },
+    {
+      "name": "Q2 Hotend Fan Housing.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Hotend%20Fan%20Housing.STEP",
+      "github_blob_sha": "18f014bc95eeb868a015e242301ad48bd2a18683",
+      "sha256": "b7bda05393c3198399d342c3f16b74efc238aad65c05b24c3fc8b961e8e1391b",
+      "bytes": 214453
+    },
+    {
+      "name": "Q2 Hotend.step",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Hotend.step",
+      "github_blob_sha": "23067a8f2c53db89521533ca3ccb7ae4ea5989ee",
+      "sha256": "1f7e1f074360ca44a56298ae66b87ec156868affbc677ad551c0426731a8aed8",
+      "bytes": 349186
+    },
+    {
+      "name": "Q2 Toolhead Back.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Toolhead%20Back.STEP",
+      "github_blob_sha": "546ae7dc5301277bd3d3b84e6dfe89643ffb65e1",
+      "sha256": "cc3624cafd7ef639d5dac22a30a4f8cdd249abffe7196afc3af31e7bd9405696",
+      "bytes": 398006
+    },
+    {
+      "name": "Q2 Toolhead Carriage.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Toolhead%20Carriage.STEP",
+      "github_blob_sha": "f578d1546df05b6e6804a0c1d455ef2e2e2dae25",
+      "sha256": "4a6fafb70d6898e0a66aee36eb1effe0a9009add197f594af8a495e91e3012eb",
+      "bytes": 944984
+    },
+    {
+      "name": "Q2 Toolhead Front.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Toolhead%20Front.STEP",
+      "github_blob_sha": "eae9d8b3fc842d5545697ed9a1f4c680418b0799",
+      "sha256": "38a6bf1af42779b30667e721212bc6906df2fa7fbb3983010355707681a4e796",
+      "bytes": 1364905
+    },
+    {
+      "name": "Q2 Toolhead Sides&Bottom.STEP",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/Q2%20Toolhead%20Sides%26Bottom.STEP",
+      "github_blob_sha": "c1c8fde083f6a953694d4faa6271c2df9b9dc3e1",
+      "sha256": "ec7f402cbd61d80e541a8386e91779fa85fcbf8476fe0a4e0673c12e2629cb7a",
+      "bytes": 897421
+    },
+    {
+      "name": "README.md",
+      "url": "https://raw.githubusercontent.com/qidi-community/q2-cad/main/README.md",
+      "github_blob_sha": "bff17ebed14eff31c219f35ad4ec276de0267ff6",
+      "sha256": "c8645f4dcff6abf289429bd74b6e7fed7bdb47b3653b2f1473fb20dfd717f575",
+      "bytes": 194
+    }
+  ],
+  "registration_evidence": "registration.json",
+  "reference_urls": [
+    "https://wiki.qidi3d.com/en/Q2/Replace-nozzle",
+    "https://us.qidi3d.com/products/q2-hotend-silicone-sock-protector-5pcs"
+  ],
+  "limits": [
+    "Sock is photo-estimated; remaining cover registration is still incomplete. No hardware measurement or full-head certificate.",
+    "Lowest-plane simplification must enclose any silicone rim or downward lip.",
+    "This profile is not a toolpath planner or calibrated printer model."
+  ],
+  "evidence": "Conditional planning profile with photo-estimated sock; baseline CAD profile retained."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "3dp/printability/1",
+  "ok": true,
+  "build_volume": "270 270 256",
+  "support_angle": 45.0,
+  "nozzle": 0.4,
+  "findings": [
+    {
+      "kind": "bed_fit",
+      "severity": "info",
+      "message": "fits within the build volume"
+    }
+  ],
+  "note": "Example fixture standing in for the build123d-mcp analyze_printability report."
+}

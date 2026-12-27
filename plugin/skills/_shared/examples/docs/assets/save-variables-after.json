@@ -1,0 +1,13 @@
+{
+  "_source": "moonraker_objects_query {\"objects\": {\"save_variables\": null}}, read back after the SAVE_VARIABLE command and before any print gate was rendered",
+  "status": {
+    "save_variables": {
+      "variables": {
+        "enable_box": 1,
+        "box_count": 1,
+        "value_t0": "slot5",
+        "value_t1": "slot1"
+      }
+    }
+  }
+}

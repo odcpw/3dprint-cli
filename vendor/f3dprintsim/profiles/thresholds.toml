@@ -1,0 +1,55 @@
+[simulate]
+nozzle_contact_tolerance_mm = 0.03
+# `3dp simulate` risk thresholds. Predictions are uncalibrated until a coupon fit exists (L-33),
+# so a finding here is "look at this region", not "this will fail".
+# An element counts as unsupported when less than this fraction of its footprint rests on material.
+support_fraction_min = 0.25
+# Material deeper below a bead's bottom than this is not support (covers slicer top-Z gaps).
+support_gap_window_mm = 0.35
+# Predicted midspan sag of a two-ended unsupported span.
+bridge_sag_warn_mm = 0.25
+bridge_sag_fail_mm = 1.0
+# Free length of a strand anchored at one end only.
+dangling_warn_mm = 1.0
+dangling_fail_mm = 3.0
+# Unsupported fraction of a partially supported model bead (overhang).
+overhang_warn_unsupported = 0.6
+overhang_fail_unsupported = 0.85
+# Total length of model beads with no anchor at all.
+floating_fail_mm = 0.5
+# Substrate softer than Tg + this margin when the next bead lands on it (detail starts to round) ...
+substrate_soft_margin_c = 10.0
+# ... and reported as a failure above Tg + this margin (the layer below is a soft rubber).
+# This fail margin is for the lumped chain. Private historical observations are not included.
+# For the two-way field the flag is capped at warn until field-specific calibration exists.
+substrate_soft_fail_margin_c = 30.0
+# Interlayer healing degree below which a weld is reported as weak. --thermal lumped ignores reheating
+# by later beads (a lower bound); the field includes it but converges only at a plan cell of about a
+# third of the line. Either way, compare regions rather than read it absolutely.
+weld_warn_healing = 0.3
+# Volumetric flow above the filament max volumetric speed times this factor (the 10 % covers the
+# stadium cross-section approximation). Compared with the commanded flow of each move (filament
+# commanded x filament area / move time), never with the modelled delivered flow.
+flow_warn_factor = 1.1
+# Share of the file's deposited filament the parser must place as segments before a simulation may
+# report a verdict; below it `3dp simulate run` refuses unless --allow-partial-parse is given.
+parse_coverage_min = 0.999
+# Support release (physics.release): bond of a contact patch over the strength of the model feature it
+# holds. At 1 the feature is predicted to break before the support lets go; uncalibrated, so warn early.
+removal_risk_warn = 0.5
+removal_risk_fail = 1.0
+
+[simulate_learning]
+max_parameters = 8
+max_cases = 32
+max_iterations = 8
+max_evaluations = 180
+min_fit_families = 2
+min_validation_families = 2
+max_validation_weighted_rmse = 2.0
+max_validation_regression = 0.0
+max_feature_standardized_error = 3.0
+
+# `3dp model feedback`: located findings of an offline QIDI slice mapped to named features.
+# Screening evidence, not printability. Line-width multiples use the slice's own
+# outer_wall_line_width; support gaps come from the slice's own configuration.

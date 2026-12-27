@@ -1,0 +1,80 @@
+# FModeller fragile-feature screening profile (data, not code).
+# Every value is a declared screening assumption. None of them is a validated printer or
+# material rule; a candidate is a proposal for the agent and user, not a decision.
+schema = "3dp/model-fragile-profile/1"
+
+# Wall below which a region is reported regardless of shape. 1.2 mm is the declared design
+# assumption used for FDM figurine walls with a 0.4 mm nozzle (three perimeters of ~0.4 mm).
+# Override per run with --min-wall-mm; the reply records which origin was used.
+min_wall_mm = 1.2
+
+[wall]
+# Longest inward probe. Walls longer than this are "at least max_probe_mm".
+max_probe_mm = 12.0
+# Central inward ray plus a ring of rays at this half-angle.
+cone_half_angle_deg = 20.0
+ring_rays = 6
+# A face needs this fraction of valid rays (exit or censored) for a measured value.
+min_valid_fraction = 0.5
+# A valid ray agrees with the face median when |len - median| <= agreement_relative * median.
+agreement_relative = 0.25
+# A first hit with |cos(ray, hit normal)| below this is grazing and invalid.
+grazing_cos = 0.02
+# An exit counts as the opposite wall only when its surface normal is within this angle of the
+# inward direction; exits through a side face near a convex edge are oblique (no length).
+max_exit_angle_deg = 60.0
+# Deterministic aggregate ray budget: faces beyond floor(max_rays / 7) in bit-reversed order
+# are interpolated from measured neighbours and reported as such.
+max_rays = 16000000
+max_node_visits_per_ray = 200000
+max_elapsed_ms = 240000
+threads = 4
+
+[regions]
+# Thickness ladder: connected regions thinner than each value are analysed. min_wall_mm is
+# always added. Values above wall.max_probe_mm are refused.
+ladder_mm = [0.8, 1.2, 2.0, 3.0, 4.5, 6.0]
+# A thicker patch with area below this ratio of the largest thin region it borders is a cap,
+# rim or hole (a pin tip, a fin edge) of the region sharing its longest boundary, not a root.
+cap_absorb_area_ratio = 1.0
+# A region covering at least this fraction of its connected part's area is the part's body at
+# that level, not a protrusion, unless the part is not the largest part (then it is reported
+# as a detached thin part).
+body_area_fraction = 0.5
+# A bordering thicker patch is a root (attachment to a thicker body) only when its boundary
+# faces are at least this many times thicker than the region's median; otherwise it continues
+# the same wall and the region is a thin wall area, not a protrusion.
+root_contrast = 1.3
+# A region whose thin faces' area-weighted mean normal has length above this shows one side
+# only (a plate bottom, a shell wall): it is a thin wall area, not a protrusion.
+one_sided_max = 0.7
+
+[candidates]
+# Emission: risk >= min_risk, or robust minimum thickness below min_wall_mm (always reported,
+# however small). risk = slenderness x min(min_wall_mm / p10, thin_ratio_cap) x length factor.
+min_risk = 0.5
+# Ranking terms. The thin ratio min_wall / p10 is capped so near-zero specks cannot dominate;
+# features shorter than full_weight_length_walls x min_wall are ranked down by
+# (length / (full_weight_length_walls x min_wall))^length_factor_exponent (never dropped).
+thin_ratio_cap = 4.0
+full_weight_length_walls = 2.0
+length_factor_exponent = 2.0
+# Reason flag: a p10 wall below this is more likely touching/crossing surfaces than a wall.
+near_zero_wall_mm = 0.05
+# Reason flag only (not a filter): slenderness at or above this is labelled "slender".
+slender_flag = 2.0
+# Nested candidates at different ladder levels are the same feature when the smaller covers at
+# least this fraction of the larger's area; the higher-risk one is kept.
+duplicate_area_fraction = 0.6
+# Upper bound on retained candidates before paging (the ranked list is truncated explicitly).
+max_candidates = 4096
+
+[output]
+# Highlight close-up view size (pixels) and context margin around the candidate bounds.
+image_px = 640
+context_fraction = 0.75
+context_min_mm = 1.0
+
+[limits]
+max_faces = 5000000
+max_graph_bytes = 4294967296

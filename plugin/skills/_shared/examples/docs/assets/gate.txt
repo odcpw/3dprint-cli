@@ -1,0 +1,44 @@
+PRINT CONFIRMATION - QIDI Q2 @ 100.x.y.z:7125
+  Job file      : pi5-shelf-case-0001-base.gcode  (437 B, sha256 b3c84bbdb4bcd4f9)
+  Source model  : assets/base.stl  bbox 100x70x30 mm
+  Sliced by     : QIDI Studio 02.07.02.60  route qidi_studio  binds /home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage
+  Printer state : klippy=ready  print_stats=standby
+  Temps now     : nozzle 24/0 C   bed 23/0 C   chamber 24/0 C
+  Job setpoints : PRINT_START BED=60 HOTEND=220 CHAMBER=0 EXTRUDER=0   (chamber source explicit)
+  Material      : T0 Generic PLA white (PLA) via direct feed
+  Profile machine  assets/machine.json  SHA-256 18e881318164d1004ed2297dddc9e3442007a792ff8e5cd9d1791258ce0c8c2a
+  Profile process  assets/process.json  SHA-256 2b0479c562f4597588727afea78e716b1ecb481f56aa3d2f7e4723c861dfa71a
+  Profile filament  assets/filament.json  SHA-256 475a2ded624c02621acf1bc190f423eca0936962e5709c93a4c10a039a026763
+  Line 8  bed 60 C
+  Line 9  hotend 220 C
+  Line 10  bed 60 C
+  Line 10  hotend 220 C T0
+  Line 10  chamber 0 C
+  Line 11  bed 60 C
+  Line 12  hotend 220 C
+  Line 21  bed 0 C
+  Line 22  hotend 0 C
+  Estimate      : 02:34  |  filament 41.20 g  |  layers 2  |  tool changes 0, single material  (time and mass read from this file's own header comment, footprint integrated from its extruding moves, all checked against the bundle)
+  Bed footprint : 100.0x70.0 mm at 92.0,100.0  (within 270x270 mm, clear of the 11x16 mm excluded corner at 0,0)
+  Top layer Z   : 0.2 mm of toolpath against a source height of 30 mm
+  [ok  ] klippy_ready: klippy_state ready; moonraker_printer_info must have reported ready
+  [ok  ] printer_idle: print_stats=standby, virtual_sdcard.is_active=False; the precondition needs both, and an unrecorded field is unknown rather than idle
+  [ok  ] remote_metadata_parsed: moonraker_files_metadata reported 'pi5-shelf-case-0001-base.gcode'
+  [ok  ] temperature_source_is_print_start: source print_start; PRINT_START owns homing, Z_TILT_ADJUST, the bed mesh and every wait, and a file without it skips all of them
+  [ok  ] chamber_setpoint_explicit: chamber_source explicit; a macro default is an assumption, not a setpoint the slicer wrote
+  [ok  ] bed_within_working_ceiling: bed 60 C against the 110 C working ceiling
+  [ok  ] bed_within_vendor_spec: bed 60 C against the 120 C vendor spec
+  [ok  ] hotend_within_vendor_spec: hotend 220 C against the 370 C vendor spec
+  [ok  ] no_heating_conflicts: none
+  [ok  ] warnings_reviewed: the bundle carries no unreviewed slicer warning
+  [ok  ] single_material_or_box_declared: single-material job, no Box mapping declared
+  [ok  ] file_arrived_intact: remote size 437 against local 437 bytes
+  [ok  ] printer_filename_matches: the printer reports 'pi5-shelf-case-0001-base.gcode' and this block is for 'pi5-shelf-case-0001-base.gcode'; the start tool is called with the second one, so a mismatch would start a different job from the one described above
+  [ok  ] painted_input: no painted input was discarded
+  [ok  ] bed_fit: source-mesh extents [100.0, 70.0, 30.0] mm
+  [ok  ] zero_filament: 41.2 g
+  note          : bed_c also set by an M-code at line 8, before PRINT_START; PRINT_START already heats and homes
+  note          : hotend_c also set by an M-code at line 9, before PRINT_START; PRINT_START already heats and homes
+  note          : top toolpath Z 0.2 mm and source height 30 mm differ by more than 1 mm; the bundle records mesh extents, not printed extents, so read this rather than assume it
+Proceed? This starts a physical print and cannot be undone. Reply with --yes.
+Review SHA-256  d392bdc85ed1fe806c7a2311899c82885c8834d2bb1a92b09ed38c77f266b6a8

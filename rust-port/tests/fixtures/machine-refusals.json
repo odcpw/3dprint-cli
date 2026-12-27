@@ -1,0 +1,16 @@
+{
+  "absent": {
+    "code": "environment_unavailable",
+    "exit_code": 3,
+    "message": "No interpreter for 'absent' on fixture: {profile} declares it at /nonexistent/one/python, /nonexistent/two/python and none of those exist here.",
+    "hint": "Install it, then declare it as [interpreters.absent] paths = [\"\u2026\"] in {profile}. Nothing in 3dp reads an engine path from anywhere else.",
+    "field": "interpreters.absent"
+  },
+  "mesh": {
+    "code": "environment_unavailable",
+    "exit_code": 3,
+    "message": "{profile} declares no interpreter named 'mesh' \u2014 the worker profile declares it at /opt/mesh/bin/python.",
+    "hint": "Run this on worker, which the repo says has it, or install it here and add its path to [interpreters.mesh] in {profile}.",
+    "field": "interpreters.mesh"
+  }
+}

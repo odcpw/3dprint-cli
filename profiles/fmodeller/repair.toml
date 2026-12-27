@@ -1,0 +1,59 @@
+# FModeller `model repair`: defaults for located local repair windows and their patch gates.
+# Read by rust-port/src/modeller/repair_run.rs; see docs/fmodeller/REPAIRING.md.
+# A request may override every [defaults] value explicitly; the reply names each value's origin.
+schema = "3dp/fmodeller-repair/1"
+
+[defaults]
+# Rings of faces (exact-position adjacency) around each defect face that are removed and
+# replaced by the patch.
+halo_rings = 2
+# Rings of unchanged context faces the Blender script also sees (they must come back unchanged).
+context_rings = 1
+# Longest permitted new patch edge, millimetres. The script's lattice spacing is the median edge
+# length of the window's seam, never above 0.85 x this; it refines until no new edge exceeds
+# 0.9 x this. A seam edge much longer than this cannot be spanned and the gate refuses.
+max_edge_length_mm = 1.0
+# Largest permitted two-sided distance between a patch and the faces it replaced, millimetres.
+max_deviation_mm = 0.2
+# Treat contact/unresolved intersection pairs (inconclusive findings) as defects to repair.
+include_inconclusive = true
+# Extra rings a window may grow when its seam is not one simple loop (pinched or ring-shaped).
+max_extra_rings = 3
+# Trial rounds before publishing: patch all windows, run the full FM04 check on the candidate,
+# and widen windows whose patch meets geometry it did not replace. The edit then publishes the
+# last plan only if its own full recheck is clear.
+recheck_rounds = 3
+
+[bounds]
+# Located findings the planning check must return in full; more refuses as unlocated.
+max_findings = 20000
+max_windows = 1024
+max_window_faces = 20000
+
+[check]
+# FM04 planning check and the edit's mandatory recheck of the whole result.
+max_elapsed_ms = 400000
+max_bytes = 8589934592
+intersection_max_elapsed_ms = 300000
+intersection_max_bytes = 4294967296
+max_candidate_tests = 2000000000
+max_node_visits = 2000000000
+
+[edit]
+max_bytes = 8589934592
+max_work_steps = 20000000000
+max_elapsed_ms = 1500000
+
+[guidance]
+# What a refusal tells the agent (REPAIRING.md, "Choosing max_deviation_mm").
+# Protected features and openings within this distance of a window are reported with their
+# distance (window vertices to feature triangles).
+nearest_search_mm = 10.0
+# A window closer than this to a protected feature: a larger max_deviation_mm changes the surface
+# right next to it, so the refusal says to ask the user first (or to revise that feature).
+near_protected_mm = 2.0
+# Above this the patch no longer follows the old surface (more than one 0.42 mm line width):
+# raising max_deviation_mm further is not a reasonable repair tolerance.
+max_reasonable_deviation_mm = 0.4
+# A suggested max_deviation_mm is the largest required value rounded up to this step.
+deviation_step_mm = 0.05

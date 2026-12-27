@@ -1,0 +1,972 @@
+{
+  "lines": [
+    ";FEATURE:Outer wall",
+    "T0",
+    "G90",
+    "M83",
+    ";LINE_WIDTH:0.42",
+    ";LAYER_HEIGHT:0.2",
+    "G1 X0 Y0 Z0.2 F1200",
+    "G1 X10 E0.4",
+    "G1 E-0.8 F1800",
+    "G1 X12 F6000",
+    "G1 E0.8",
+    ";LAYER_CHANGE",
+    ";Z_HEIGHT:0.4",
+    "G1 Z0.4",
+    "G1 X12 Y10 E0.4 F1500",
+    "G3 X10 Y12 I-2 J0 E0.2",
+    "G4 P500",
+    "M106 S255",
+    "SET_PRESSURE_ADVANCE ADVANCE=0.05",
+    "G1 X0 E0.4",
+    "EXCLUDE_OBJECT_START NAME=foo",
+    "G1 Y0 E0.4",
+    "EXCLUDE_OBJECT_END",
+    "M220 S50",
+    "G1 X5 E0.2 F1800"
+  ],
+  "moves": [
+    {
+      "kind": "extrude",
+      "line": 8,
+      "start": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "end": [
+        10.0,
+        0.0,
+        0.2
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 0,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": null,
+      "extrusion_mm": 0.4,
+      "e_cmd_mm": 0.4,
+      "feed_mm_s": 20.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extruder",
+      "line": 9,
+      "tool": 0,
+      "role": "Outer wall",
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": null,
+      "e_cmd_mm": -0.8,
+      "feed_mm_s": 30.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "travel",
+      "line": 10,
+      "start": [
+        10.0,
+        0.0,
+        0.2
+      ],
+      "end": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": null,
+      "e_cmd_mm": 0.0,
+      "feed_mm_s": 100.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null,
+      "layer_z": 0.2,
+      "retracted": true,
+      "z_hop_mm": 0.0,
+      "lift": false,
+      "wipe": false,
+      "length_mm": 2.0
+    },
+    {
+      "kind": "extruder",
+      "line": 11,
+      "tool": 0,
+      "role": "Outer wall",
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": null,
+      "e_cmd_mm": 0.8,
+      "feed_mm_s": 100.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "travel",
+      "line": 14,
+      "start": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "end": [
+        12.0,
+        0.0,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "e_cmd_mm": 0.0,
+      "feed_mm_s": 100.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null,
+      "layer_z": 0.4,
+      "retracted": false,
+      "z_hop_mm": 0.0,
+      "lift": false,
+      "wipe": false,
+      "length_mm": 0.2
+    },
+    {
+      "kind": "extrude",
+      "line": 15,
+      "start": [
+        12.0,
+        0.0,
+        0.4
+      ],
+      "end": [
+        12.0,
+        10.0,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.4,
+      "e_cmd_mm": 0.4,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        12.0,
+        10.0,
+        0.4
+      ],
+      "end": [
+        11.96157056080646,
+        10.390180644032256,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.024999999999999963,
+      "e_cmd_mm": 0.024999999999999963,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        11.96157056080646,
+        10.390180644032256,
+        0.4
+      ],
+      "end": [
+        11.847759065022574,
+        10.76536686473018,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.025000000000000012,
+      "e_cmd_mm": 0.025000000000000012,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        11.847759065022574,
+        10.76536686473018,
+        0.4
+      ],
+      "end": [
+        11.66293922460509,
+        11.111140466039204,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.025000000000000046,
+      "e_cmd_mm": 0.025000000000000046,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        11.66293922460509,
+        11.111140466039204,
+        0.4
+      ],
+      "end": [
+        11.414213562373096,
+        11.414213562373096,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.024999999999999984,
+      "e_cmd_mm": 0.024999999999999984,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        11.414213562373096,
+        11.414213562373096,
+        0.4
+      ],
+      "end": [
+        11.111140466039204,
+        11.66293922460509,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.024999999999999984,
+      "e_cmd_mm": 0.024999999999999984,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        11.111140466039204,
+        11.66293922460509,
+        0.4
+      ],
+      "end": [
+        10.76536686473018,
+        11.847759065022574,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.025000000000000046,
+      "e_cmd_mm": 0.025000000000000046,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        10.76536686473018,
+        11.847759065022574,
+        0.4
+      ],
+      "end": [
+        10.390180644032256,
+        11.96157056080646,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.025000000000000012,
+      "e_cmd_mm": 0.025000000000000012,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "extrude",
+      "line": 16,
+      "start": [
+        10.390180644032256,
+        11.96157056080646,
+        0.4
+      ],
+      "end": [
+        10.0,
+        12.0,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.024999999999999963,
+      "e_cmd_mm": 0.024999999999999963,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        0.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": null
+    },
+    {
+      "kind": "dwell",
+      "line": 17,
+      "seconds": 0.5
+    },
+    {
+      "kind": "extrude",
+      "line": 20,
+      "start": [
+        10.0,
+        12.0,
+        0.4
+      ],
+      "end": [
+        0.0,
+        12.0,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.4,
+      "e_cmd_mm": 0.4,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        1.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": 0.05
+    },
+    {
+      "kind": "extrude",
+      "line": 22,
+      "start": [
+        0.0,
+        12.0,
+        0.4
+      ],
+      "end": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.4000000000000001,
+      "e_cmd_mm": 0.4000000000000001,
+      "feed_mm_s": 25.0,
+      "accel_mm_s2": null,
+      "fan": [
+        1.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": 0.05,
+      "object_name": "foo"
+    },
+    {
+      "kind": "extrude",
+      "line": 25,
+      "start": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "end": [
+        5.0,
+        0.0,
+        0.4
+      ],
+      "tool": 0,
+      "role": "Outer wall",
+      "layer": 1,
+      "width_mm": 0.42,
+      "height_mm": 0.2,
+      "comment_z": 0.4,
+      "extrusion_mm": 0.2,
+      "e_cmd_mm": 0.2,
+      "feed_mm_s": 15.0,
+      "accel_mm_s2": null,
+      "fan": [
+        1.0,
+        0.0
+      ],
+      "nozzle_c": null,
+      "bed_c": null,
+      "chamber_c": null,
+      "pressure_advance": 0.05,
+      "object_name": "unlabelled"
+    }
+  ],
+  "coverage": {
+    "commanded_mm": 1.9999999999999998,
+    "placed_mm": 1.9999999999999998,
+    "unplaced_mm": 0.0,
+    "arc_rejected_mm": 0.0
+  },
+  "issues": [],
+  "role_counts": {
+    "Outer wall": 13
+  },
+  "retractions": 1,
+  "timed": [
+    {
+      "line": 8,
+      "kind": "extrude",
+      "started_s": 0.0,
+      "duration_s": 0.5040000000000001,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "phases": [
+        [
+          0.004,
+          0.0,
+          20.0,
+          0.04
+        ],
+        [
+          0.4960000000000001,
+          20.0,
+          20.0,
+          9.920000000000002
+        ],
+        [
+          0.004,
+          20.0,
+          0.0,
+          0.04
+        ]
+      ]
+    },
+    {
+      "line": 9,
+      "kind": "extruder",
+      "started_s": 0.5040000000000001,
+      "duration_s": 0.02666666666666667,
+      "direction": null,
+      "phases": null
+    },
+    {
+      "line": 10,
+      "kind": "travel",
+      "started_s": 0.5306666666666667,
+      "duration_s": 0.042426406871192854,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "phases": [
+        [
+          0.01414213562373095,
+          0.0,
+          70.71067811865476,
+          0.5
+        ],
+        [
+          0.01414213562373095,
+          70.71067811865476,
+          70.71067811865476,
+          1.0
+        ],
+        [
+          0.01414213562373095,
+          70.71067811865476,
+          0.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "line": 11,
+      "kind": "extruder",
+      "started_s": 0.5730930735378595,
+      "duration_s": 0.008,
+      "direction": null,
+      "phases": null
+    },
+    {
+      "line": 14,
+      "kind": "travel",
+      "started_s": 0.5810930735378596,
+      "duration_s": 0.011961599923357238,
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "phases": [
+        [
+          0.004613025037868319,
+          0.0,
+          23.065125189341593,
+          0.05320000000000001
+        ],
+        [
+          0.004335549847620599,
+          23.065125189341593,
+          23.065125189341593,
+          0.09999999999999998
+        ],
+        [
+          0.0030130250378683186,
+          23.065125189341593,
+          8.000000000000002,
+          0.04680000000000001
+        ]
+      ]
+    },
+    {
+      "line": 15,
+      "kind": "extrude",
+      "started_s": 0.5930546734612168,
+      "duration_s": 0.401156,
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "phases": [
+        [
+          0.0034,
+          8.000000000000002,
+          25.0,
+          0.0561
+        ],
+        [
+          0.397756,
+          25.0,
+          25.0,
+          9.9439
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 0.9942106734612168,
+      "duration_s": 0.015682742452729673,
+      "direction": [
+        -0.09801714032956085,
+        0.9951847266721969,
+        0.0
+      ],
+      "phases": [
+        [
+          0.015682742452729673,
+          25.0,
+          25.0,
+          0.3920685613182418
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.0098934159139465,
+      "duration_s": 0.0156827424527297,
+      "direction": [
+        -0.29028467725446117,
+        0.9569403357322093,
+        0.0
+      ],
+      "phases": [
+        [
+          0.0156827424527297,
+          25.0,
+          25.0,
+          0.3920685613182425
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.0255761583666763,
+      "duration_s": 0.015682742452729725,
+      "direction": [
+        -0.47139673682599953,
+        0.8819212643483539,
+        0.0
+      ],
+      "phases": [
+        [
+          0.015682742452729725,
+          25.0,
+          25.0,
+          0.39206856131824314
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.041258900819406,
+      "duration_s": 0.015682742452729687,
+      "direction": [
+        -0.6343932841636423,
+        0.7730104533627397,
+        0.0
+      ],
+      "phases": [
+        [
+          0.015682742452729687,
+          25.0,
+          25.0,
+          0.39206856131824214
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.0569416432721357,
+      "duration_s": 0.015682742452729687,
+      "direction": [
+        -0.7730104533627397,
+        0.6343932841636423,
+        0.0
+      ],
+      "phases": [
+        [
+          0.015682742452729687,
+          25.0,
+          25.0,
+          0.39206856131824214
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.0726243857248654,
+      "duration_s": 0.015682742452729725,
+      "direction": [
+        -0.8819212643483539,
+        0.47139673682599953,
+        0.0
+      ],
+      "phases": [
+        [
+          0.015682742452729725,
+          25.0,
+          25.0,
+          0.39206856131824314
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.0883071281775951,
+      "duration_s": 0.0156827424527297,
+      "direction": [
+        -0.9569403357322093,
+        0.29028467725446117,
+        0.0
+      ],
+      "phases": [
+        [
+          0.0156827424527297,
+          25.0,
+          25.0,
+          0.3920685613182425
+        ]
+      ]
+    },
+    {
+      "line": 16,
+      "kind": "extrude",
+      "started_s": 1.1039898706303248,
+      "duration_s": 0.01818274245272967,
+      "direction": [
+        -0.9951847266721969,
+        0.09801714032956085,
+        0.0
+      ],
+      "phases": [
+        [
+          0.013182742452729672,
+          25.0,
+          25.0,
+          0.3295685613182418
+        ],
+        [
+          0.005,
+          25.0,
+          0.0,
+          0.0625
+        ]
+      ]
+    },
+    {
+      "line": 17,
+      "kind": "dwell",
+      "started_s": 1.1221726130830545,
+      "duration_s": 0.5,
+      "direction": null,
+      "phases": null
+    },
+    {
+      "line": 20,
+      "kind": "extrude",
+      "started_s": 1.6221726130830545,
+      "duration_s": 0.403656,
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "phases": [
+        [
+          0.005,
+          0.0,
+          25.0,
+          0.0625
+        ],
+        [
+          0.395256,
+          25.0,
+          25.0,
+          9.8814
+        ],
+        [
+          0.0034,
+          25.0,
+          8.000000000000002,
+          0.0561
+        ]
+      ]
+    },
+    {
+      "line": 22,
+      "kind": "extrude",
+      "started_s": 2.0258286130830543,
+      "duration_s": 0.4823119999999999,
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "phases": [
+        [
+          0.0034,
+          8.000000000000002,
+          25.0,
+          0.0561
+        ],
+        [
+          0.47551199999999993,
+          25.0,
+          25.0,
+          11.887799999999999
+        ],
+        [
+          0.0034,
+          25.0,
+          8.000000000000002,
+          0.0561
+        ]
+      ]
+    },
+    {
+      "line": 25,
+      "kind": "extrude",
+      "started_s": 2.508140613083054,
+      "duration_s": 0.33516,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "phases": [
+        [
+          0.0013999999999999998,
+          8.000000000000002,
+          15.0,
+          0.016099999999999996
+        ],
+        [
+          0.33076,
+          15.0,
+          15.0,
+          4.9614
+        ],
+        [
+          0.003,
+          15.0,
+          0.0,
+          0.0225
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "3dp/measurement/1",
+  "id": "coupon-2026-09-22-1",
+  "taken_utc": "2026-09-22T14:02:11Z",
+  "stage": "after-removal",
+  "ambient_c": 21.5,
+  "part": {
+    "design_id": "coupon-plate",
+    "cad_rev": "v3",
+    "cad_part": {
+      "path": "cad-part.json",
+      "sha256": "d2b55b98b855e242d9bdac9f13ca736659344afaea0d5d2ebed94929d0879b83"
+    },
+    "params": {
+      "bar_len": 100.0,
+      "cube": 20.0
+    }
+  },
+  "print": {
+    "material": {
+      "type": "PLA",
+      "vendor": "Generic",
+      "colour": "white",
+      "dried": false
+    },
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "calibration_ref": "calibration.toml#2026-09-22",
+    "orientation": "flat, long bar along X",
+    "bed_position_mm": [
+      135.0,
+      135.0
+    ],
+    "authorisation": {
+      "path": "print-authorisation.json",
+      "sha256": "29782468212d68222b9ad87501fed480ccfa7a8df7577ccddd18dfaf4a38806d"
+    },
+    "gcode_sha256": "b3c84bbdb4bcd4f96c01c4dcc530a7f85ffd90e7e4ad7264943ca56a4301188c"
+  },
+  "instrument": {
+    "tool": "digital_caliper",
+    "resolution_mm": 0.01,
+    "zeroed": true
+  },
+  "readback": {
+    "path": "assets/coupon-2026-09-22-1.request.toml",
+    "sha256": "9e99d717a7743f0454e4b19c017cb69ff39a8dda05d11f0decb9a6e2ed9ceea2",
+    "confirmed_utc": "2026-09-22T14:20:05Z"
+  },
+  "features": [
+    {
+      "id": "outer_x_20",
+      "kind": "outer",
+      "axis": "X",
+      "nominal_mm": 20.0,
+      "measured_mm": [
+        20.14,
+        20.15,
+        20.13
+      ],
+      "z_mm": 10.0,
+      "confidence": "measured"
+    },
+    {
+      "id": "outer_x_100",
+      "kind": "outer",
+      "axis": "X",
+      "nominal_mm": 100.0,
+      "measured_mm": [
+        100.3,
+        100.31,
+        100.29
+      ],
+      "z_mm": 2.5,
+      "confidence": "measured"
+    },
+    {
+      "id": "hole_a",
+      "kind": "hole",
+      "axis": "XY",
+      "nominal_mm": 8.0,
+      "measured_mm": [
+        7.72,
+        7.73
+      ],
+      "z_mm": 2.5,
+      "through": true,
+      "confidence": "measured"
+    },
+    {
+      "id": "hole_b",
+      "kind": "hole",
+      "axis": "XY",
+      "nominal_mm": 16.0,
+      "measured_mm": [
+        15.7,
+        15.71
+      ],
+      "z_mm": 2.5,
+      "through": true,
+      "confidence": "measured"
+    },
+    {
+      "id": "elephant_foot",
+      "kind": "derived",
+      "axis": "X",
+      "nominal_mm": 20.0,
+      "measured_mm": [
+        20.38
+      ],
+      "confidence": "derived",
+      "derivation": "20.38 at z=0.4 minus 20.14 at z=10 gives 0.24 mm of flare"
+    }
+  ],
+  "defects": [
+    {
+      "code": "stringing",
+      "severity": "minor",
+      "location": "between towers"
+    }
+  ],
+  "notes": "Seam on the -X face; not measured across it."
+}

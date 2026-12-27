@@ -1,0 +1,569 @@
+{
+  "source_directory": "/tmp/fs06-foundation-39d059df-f040-4412-9c4d-20b96e2f66b3/attempts/0002-slice-native",
+  "current": [
+    {
+      "path": {
+        "id": "fill:model:38:internal_solid:f63257088a5e83da22c692df4ad9f50500f5a11a3b4554f41c9ee8490e7145bf:0",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:38",
+          "top_z_mm": 6.12,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            100.57731,
+            100.57731,
+            6.12
+          ],
+          [
+            103.79,
+            100.57731,
+            6.12
+          ],
+          [
+            103.79,
+            107.42269,
+            6.12
+          ],
+          [
+            100.57731,
+            107.42269,
+            6.12
+          ],
+          [
+            100.57731,
+            100.57731,
+            6.12
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.42,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.648273756228135,
+        "memberships": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "path_sha256": "257cd86d071af86e3854a74b199e315139f6b4d6668a73e754c77d2721b516bb",
+      "reported_root_kind": "unsupported",
+      "reported_code": "insufficient_proved_local_width_overlap"
+    },
+    {
+      "path": {
+        "id": "fill:model:38:internal_solid:f63257088a5e83da22c692df4ad9f50500f5a11a3b4554f41c9ee8490e7145bf:1",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:38",
+          "top_z_mm": 6.12,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            100.77873,
+            100.99348,
+            6.12
+          ],
+          [
+            103.58858,
+            100.99348,
+            6.12
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.44666814692820417,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.09654644599999991,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "40f9388d8a056be80be96a3a53cfbd94a8a60386b61d10370aaab393aa5747d5",
+      "reported_root_kind": "unsupported",
+      "reported_code": "insufficient_proved_local_width_overlap"
+    },
+    {
+      "path": {
+        "id": "fill:model:38:internal_solid:f63257088a5e83da22c692df4ad9f50500f5a11a3b4554f41c9ee8490e7145bf:15",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:38",
+          "top_z_mm": 6.12,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            100.77873,
+            107.00651,
+            6.12
+          ],
+          [
+            103.58858,
+            107.00651,
+            6.12
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4466781469282042,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.09654869387999991,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "d0412d80ffb7770127ec1e1a58eefc72e43bce353380ebd9711c143c38aa4ed2",
+      "reported_root_kind": "unsupported",
+      "reported_code": "insufficient_proved_local_width_overlap"
+    }
+  ],
+  "prior": [
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:0",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            100.56494,
+            100.56494,
+            6.04
+          ],
+          [
+            101.28865,
+            100.57731,
+            6.04
+          ],
+          [
+            102.71135,
+            100.57731,
+            6.04
+          ],
+          [
+            103.43506,
+            100.56494,
+            6.04
+          ],
+          [
+            103.42269,
+            101.28865,
+            6.04
+          ],
+          [
+            103.42269,
+            106.71135,
+            6.04
+          ],
+          [
+            103.43506,
+            107.43506,
+            6.04
+          ],
+          [
+            102.71135,
+            107.42269,
+            6.04
+          ],
+          [
+            101.28865,
+            107.42269,
+            6.04
+          ],
+          [
+            100.56494,
+            107.43506,
+            6.04
+          ],
+          [
+            100.57731,
+            106.71135,
+            6.04
+          ],
+          [
+            100.57731,
+            101.28865,
+            6.04
+          ],
+          [
+            100.56494,
+            100.56494,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.42,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.6278158817318475,
+        "memberships": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "path_sha256": "4b3c46fee62b3dadcf0c43172a9dcd233032ec61d8c7235f307bc7e2a201876f",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:1",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            100.98227,
+            100.77873,
+            6.04
+          ],
+          [
+            100.98227,
+            107.22127,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4242581469282041,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.20981548868800026,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "62f3388da47a74ad161bd0977ae681d83894a1b3e3d776b2c5150b1655eb2930",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:2",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            101.38936,
+            100.77873,
+            6.04
+          ],
+          [
+            101.38936,
+            107.22127,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4242581469282041,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.20981548868800026,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "eef0c88bd83da7925f90f77e188aa9519761200a0bf886f132e9bb1a89e23eef",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:3",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            101.79645,
+            100.77873,
+            6.04
+          ],
+          [
+            101.79645,
+            107.22127,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4242581469282041,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.20981548868800026,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "f0bd4b173590335d0122616d05f3da9a052842e141f66e89214fb4e61185a24d",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:4",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            102.20354,
+            100.77873,
+            6.04
+          ],
+          [
+            102.20354,
+            107.22127,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4242581469282041,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.20981548868800026,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "9ca7189bc422d79c246ded1aaa875431663ff7a093570710c699197df53551e7",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:5",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            102.61063,
+            100.77873,
+            6.04
+          ],
+          [
+            102.61063,
+            107.22127,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4242581469282041,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.20981548868800026,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "48d348e697c3d0ec5f91c577479862ab028cbfd5833158aa2ba9cc7c637b1c00",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "fill:model:37:internal_solid:c37e7124ec976210c30f7da49384f3fa70a50a762c409858cd55bbe9a8845f83:6",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            103.01772,
+            100.77873,
+            6.04
+          ],
+          [
+            103.01772,
+            107.22127,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.4242581469282041,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.20981548868800026,
+        "memberships": [
+          []
+        ]
+      },
+      "path_sha256": "434eff90f52b580f1bb2316e6192fa720343c87ad218cb9f8431ac46b05d4edd",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    },
+    {
+      "path": {
+        "id": "wall:model:37:0:0",
+        "object_id": "model",
+        "material_id": "example-polymer",
+        "tool": 0,
+        "role": "model",
+        "stratum": {
+          "id": "layer:37",
+          "top_z_mm": 6.04,
+          "height_mm": 0.08
+        },
+        "points": [
+          [
+            100.21,
+            100.21,
+            6.04
+          ],
+          [
+            103.79,
+            100.21,
+            6.04
+          ],
+          [
+            103.79,
+            107.79,
+            6.04
+          ],
+          [
+            100.21,
+            107.79,
+            6.04
+          ],
+          [
+            100.21,
+            100.21,
+            6.04
+          ]
+        ],
+        "bead": {
+          "width_mm": 0.42,
+          "height_mm": 0.08,
+          "cross_section": {
+            "kind": "rounded_rectangle"
+          }
+        },
+        "desired_volume_mm3": 0.7192965568450003,
+        "memberships": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "path_sha256": "4ef2c82b640ead9b6e827c37d8ddf1ed983d407002d76f757c18f4051c34cf76",
+      "reported_root_kind": "prior_model_deposition",
+      "reported_code": null
+    }
+  ],
+  "scope": "Exact wave80 failed current paths and actual previously rooted paths; software regression for continuous geometry proof, not independent rooting or physical evidence.",
+  "resources": {
+    "memory_bytes": 536870912,
+    "wall_time_seconds": 60,
+    "max_candidates": 1,
+    "max_input_bytes": 1048576
+  },
+  "accuracy": {
+    "quantum_mm": 1e-05,
+    "max_coordinate_ticks": 1000000000,
+    "max_boundary_error_mm": 0.005
+  },
+  "required_fraction": 0.5,
+  "source_sha256": "b9aba20b6524d8af676b43633f9c78b01b1c3678814f76710337f216140dbdf0",
+  "artifact_sha256": {
+    "foundation.json": "c08f7af9b89b347794fd9d7e26dc79b7ef796f34fcb78c1bf2b68b46810bd457",
+    "intent.json": "457e2d40f185b1f3723dfff6d86db8c1527b6053781602f606e56a3982853d83",
+    "sections.json": "e8b8f1cb568a3c7c12250fb01da3d0904119e64497c05c4da79eddc9c201db1f",
+    "frozen-plan.json": "ef5ee9b009c4fc9d752d01e0a10812934c510c40a64d6187e416b21d0e0addb7"
+  }
+}

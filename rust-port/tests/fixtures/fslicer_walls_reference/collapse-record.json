@@ -1,0 +1,90 @@
+{
+  "schema": "3dp/1",
+  "command": "slice",
+  "ok": false,
+  "created_utc": "2026-09-27T02:26:36Z",
+  "route": "qidi_studio",
+  "project": "<projects>/fslicer-wall-collapse-v2-20260927",
+  "label": "classic-reference",
+  "attempt": "0001-classic-reference",
+  "model": {
+    "path": "<projects>/fslicer-wall-collapse-v2-20260927/cad/collapse.3mf",
+    "sha256": "eef51d84900cf85f12a88051257422ff6ac4c346b57cbbee26f9a955ea978939"
+  },
+  "kernel": {
+    "script": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/slice-q2.sh",
+    "argv": [
+      "<projects>/fslicer-wall-collapse-v2-20260927/cad/collapse.3mf",
+      "<projects>/fslicer-wall-collapse-v2-20260927/print/0001-classic-reference",
+      "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+      "<checkout>/profiles/qidi-q2/filament-generic-pla.json"
+    ],
+    "env": {
+      "QIDI_STUDIO": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+      "MACHINE": "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+      "ARRANGE": "0",
+      "ENSURE_ON_BED": "0"
+    },
+    "exit_code": 4,
+    "execution": {
+      "argv": [
+        "/usr/bin/env",
+        "QIDI_STUDIO=/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+        "MACHINE=<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+        "ARRANGE=0",
+        "ENSURE_ON_BED=0",
+        "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/slice-q2.sh",
+        "<projects>/fslicer-wall-collapse-v2-20260927/cad/collapse.3mf",
+        "<projects>/fslicer-wall-collapse-v2-20260927/print/0001-classic-reference",
+        "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+        "<checkout>/profiles/qidi-q2/filament-generic-pla.json"
+      ],
+      "exit_code": 4,
+      "log": "<projects>/fslicer-wall-collapse-v2-20260927/print/.kernel-runs/0001-classic-reference-2beac7e60d394b7eae79a72f78387bae.log",
+      "seconds": 0.101,
+      "limits": {
+        "memory_gib": 4.0,
+        "timeout_s": 300,
+        "swap": false
+      },
+      "timed_out": false
+    },
+    "execution_record": {
+      "path": "<projects>/fslicer-wall-collapse-v2-20260927/print/.kernel-runs/0001-classic-reference-2beac7e60d394b7eae79a72f78387bae-execution.json",
+      "sha256": "f2742956b2f3134f74498ce987adf5ebc65099772ba01755440e2841b923fd30"
+    },
+    "execution_log": {
+      "path": "<projects>/fslicer-wall-collapse-v2-20260927/print/.kernel-runs/0001-classic-reference-2beac7e60d394b7eae79a72f78387bae.log",
+      "sha256": "7b90c4b93cafda292f219824dbb616bf5b6fc8c5e63967cec7b41c51cf6eafce"
+    }
+  },
+  "recorder": {
+    "argv": [
+      "slice",
+      "--project",
+      "<projects>/fslicer-wall-collapse-v2-20260927",
+      "--model",
+      "<projects>/fslicer-wall-collapse-v2-20260927/cad/collapse.3mf",
+      "--label",
+      "classic-reference",
+      "--route",
+      "qidi",
+      "--process",
+      "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+      "--filaments",
+      "<checkout>/profiles/qidi-q2/filament-generic-pla.json",
+      "--machine",
+      "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+      "--preserve-assembly",
+      "--kernel-dir",
+      "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel"
+    ],
+    "kernel_dir": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel",
+    "validate_doc": null
+  },
+  "failed_gate": null,
+  "kernel_error": {
+    "code": "slicer_failed",
+    "message": "Slicer exited 156; see <projects>/fslicer-wall-collapse-v2-20260927/print/0001-classic-reference/slicer.log"
+  }
+}

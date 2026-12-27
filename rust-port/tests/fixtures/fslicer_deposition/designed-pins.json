@@ -1,0 +1,74 @@
+{
+  "build_order": [
+    1,
+    2
+  ],
+  "contact": {
+    "model_object_id": 1,
+    "model_underside_z_mm": 6.04,
+    "pin_object_id": 2,
+    "pin_top_z_mm": 5.8,
+    "source_air_gap_mm": 0.24,
+    "xy_overlap_mm": [
+      [
+        112,
+        102
+      ],
+      [
+        114,
+        106
+      ]
+    ]
+  },
+  "generator": {
+    "bytes": 3126,
+    "path": "<checkout>/assets/fslicer/pin_fixture.py",
+    "sha256": "31301bddcfb491b27c118b328198b3456c44e6a135102d416d5baf54146437ca"
+  },
+  "input": {
+    "bytes": 1135,
+    "path": "<checkout>/assets/fslicer/fixtures/designed-pins.3mf",
+    "sha256": "b9aba20b6524d8af676b43633f9c78b01b1c3678814f76710337f216140dbdf0"
+  },
+  "kind": "constructed_software_fixture",
+  "objects": [
+    {
+      "bounds_mm": [
+        [
+          100,
+          100,
+          0
+        ],
+        [
+          116,
+          108,
+          8.04
+        ]
+      ],
+      "intended_role": "model",
+      "name": "model",
+      "object_id": 1
+    },
+    {
+      "bounds_mm": [
+        [
+          112,
+          102,
+          0
+        ],
+        [
+          114,
+          106,
+          5.8
+        ]
+      ],
+      "intended_role": "sacrificial_pin",
+      "name": "designed_pins",
+      "object_id": 2
+    }
+  ],
+  "physical_claim": false,
+  "schema": "fslicer/designed-pin-fixture/1",
+  "slice_requirement": "generated supports disabled; no automatic arrangement or independent XY translations; inspect actual output slabs, not nominal source clearance",
+  "transforms": "identity for both; both rooted at Z=0"
+}

@@ -1,0 +1,43 @@
+{
+  "success": {
+    "schema": "3dp/1",
+    "contract_version": "1.1",
+    "command": "example",
+    "ok": true,
+    "value": 7,
+    "meta": {
+      "tool_version": "0.1.0",
+      "utc": "2023-11-14T22:13:20Z",
+      "deterministic": true,
+      "run_id": "5903206b071c"
+    }
+  },
+  "failure": {
+    "schema": "3dp/1",
+    "contract_version": "1.1",
+    "command": "example",
+    "ok": false,
+    "value": 7,
+    "error": {
+      "code": "invalid_arguments",
+      "message": "bad input",
+      "field": "--value",
+      "hint": "fix it"
+    },
+    "recovery": [
+      {
+        "argv": [
+          "<checkout>/3dp",
+          "capabilities"
+        ],
+        "effect": "Read-only discovery of current evidence and available next actions."
+      }
+    ],
+    "meta": {
+      "tool_version": "0.1.0",
+      "utc": "2023-11-14T22:13:20Z",
+      "deterministic": true,
+      "run_id": "5903206b071c"
+    }
+  }
+}

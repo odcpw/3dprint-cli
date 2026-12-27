@@ -1,0 +1,36 @@
+#!/bin/sh
+# Resolve assets beside this checkout; Cargo handles dependency freshness.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+target=${CARGO_TARGET_DIR:-$root/rust-port/target}
+case "$target" in /*) ;; *) target="$root/rust-port/$target" ;; esac
+binary="$target/release/threedp-rs"
+modeller="$target/release/fmodeller-worker"
+worker="$target/release/fslicer-worker"
+summary="$target/release/gcode-summary"
+stamp="$target/release/.3dp-public-build"
+THREEDP_ROOT=${THREEDP_ROOT:-$root}
+export THREEDP_ROOT
+if [ -x "$binary" ] && [ -x "$modeller" ] && [ -x "$worker" ] && [ -x "$summary" ] && [ -f "$stamp" ] &&
+   [ "$stamp" -nt "$binary" ] && [ "$stamp" -nt "$modeller" ] && [ "$stamp" -nt "$worker" ] &&
+   [ -z "$(find "$root/rust-port/src" "$root/rust-port/spec" "$root/rust-port/assets" "$root/rust-port/vendor" "$root/rust-port/Cargo.toml" "$root/rust-port/Cargo.lock" "$root/rust-port/build.rs" "$root/rust-port/rust-toolchain.toml" "$root/vendor/f3dprintsim" "$root/profiles/fslicer" -type f -newer "$stamp" -print -quit)" ]; then
+    exec "$binary" "$@"
+fi
+cargo_bin=
+if [ -n "${HOME:-}" ] && [ -x "$HOME/.cargo/bin/cargo" ]; then
+    cargo_bin="$HOME/.cargo/bin/cargo"
+elif command -v cargo >/dev/null 2>&1; then
+    cargo_bin=$(command -v cargo)
+fi
+if [ -n "$cargo_bin" ]; then
+    if ! (cd "$root/rust-port" && RCH_CARGO_WRAPPER_BYPASS=1 "$cargo_bin" build --release --locked --quiet --features model-render --bin threedp-rs --bin fmodeller-worker --bin fslicer-worker --bin gcode-summary); then
+        printf '%s\n' '{"schema":"3dp/1","contract_version":"1.1","command":null,"ok":false,"error":{"code":"environment_unavailable","message":"The Rust conductor could not be built; see stderr."},"warnings":[],"recovery":[{"argv":["cargo","build","--release","--locked"],"effect":"Run from rust-port to inspect the build failure."}],"meta":{"tool_version":"0.1.0","deterministic":false}}'
+        exit 3
+    fi
+    touch "$stamp"
+fi
+if [ -x "$binary" ]; then
+    exec "$binary" "$@"
+fi
+printf '%s\n' '{"schema":"3dp/1","contract_version":"1.1","command":null,"ok":false,"error":{"code":"environment_unavailable","message":"Install Rust using rustup, then run this command again."},"warnings":[],"recovery":[{"argv":["cargo","build","--release","--locked"],"effect":"Build the conductor from rust-port after installing Rust."}],"meta":{"tool_version":"0.1.0","deterministic":false}}'
+exit 3

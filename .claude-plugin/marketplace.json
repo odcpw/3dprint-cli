@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "3dprint-local",
+  "owner": {
+    "name": "Project contributors"
+  },
+  "plugins": [
+    {
+      "name": "3dprint-pipeline",
+      "description": "Local skills for 3D printing, mesh preparation and KiCad board handoffs.",
+      "category": "development",
+      "source": "./plugin"
+    }
+  ]
+}

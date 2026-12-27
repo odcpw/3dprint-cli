@@ -1,0 +1,29 @@
+{
+  "schema": "3dp/iteration/1",
+  "seq": 1,
+  "utc": "2026-09-22T15:10:00Z",
+  "design_id": "coupon-plate",
+  "cad_rev": "v3",
+  "measurement": "qa/measurement/coupon-2026-09-22-1.json",
+  "rule": "R4",
+  "verdict": "adjust_slicer",
+  "reason": "Global +0.10 mm offset and +0.20 % scale on X across two nominals; holes are 0.28 mm small. No feature-specific failure.",
+  "changes": [
+    {
+      "target": "slicer",
+      "file": "qa/calibration/q2.pla_generic.n04.toml",
+      "key": "xy_hole_compensation",
+      "from": 0.0,
+      "to": 0.14
+    },
+    {
+      "target": "slicer",
+      "file": "qa/calibration/q2.pla_generic.n04.toml",
+      "key": "xy_contour_compensation",
+      "from": 0.0,
+      "to": -0.1
+    }
+  ],
+  "cad_changed": false,
+  "next_action": "reslice and reprint the coupon plate"
+}

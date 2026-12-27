@@ -1,0 +1,354 @@
+{
+  "schema": "3dp/manufacturing-request/1",
+  "family_id": "opening-example",
+  "source": {
+    "kind": "engineered",
+    "brief": {
+      "path": "brief/brief.md",
+      "sha256": "0612ebe5683aaf04a6b0760e567be57192dc4f13eb9ae9e42e06f791b2a15c14"
+    },
+    "cad": {
+      "path": "cad/opening.cad-part.json",
+      "sha256": "e45743e99a2a8eae628557185c2389b8c4ec28e923d78fcb8ce7f857b2efc950"
+    },
+    "export_index": 0
+  },
+  "finished_target": {
+    "geometry": {
+      "artifact": {
+        "path": "cad/opening.stl",
+        "sha256": "53b23a4da0a0976c1560825480d03e653c1599d6dcfa4141be3d2b6dbab11882"
+      },
+      "units": "mm",
+      "source_to_part": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "part_to_plate": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "acceptance_stage": "after_removal",
+    "assembly_datums": [
+      "bottom-face"
+    ]
+  },
+  "objects": [
+    {
+      "id": "model",
+      "instance_id": "model-1",
+      "role": "finished_model",
+      "geometry": {
+        "artifact": {
+          "path": "cad/opening.stl",
+          "sha256": "53b23a4da0a0976c1560825480d03e653c1599d6dcfa4141be3d2b6dbab11882"
+        },
+        "units": "mm",
+        "source_to_part": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "part_to_plate": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "material_id": "example-polymer",
+      "pin_contacts": []
+    }
+  ],
+  "features": [
+    {
+      "id": "opening",
+      "object_id": "model",
+      "description": "Protected clearance through the centre of the square ring",
+      "lineage": [
+        "design-opening"
+      ],
+      "mapping": {
+        "state": "direct",
+        "geometry": {
+          "artifact": {
+            "path": "cad/opening.stl",
+            "sha256": "53b23a4da0a0976c1560825480d03e653c1599d6dcfa4141be3d2b6dbab11882"
+          },
+          "units": "mm",
+          "source_to_part": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "part_to_plate": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "selector": {
+          "kind": "bounds",
+          "min_mm": [
+            -2.0,
+            -2.0,
+            0.0
+          ],
+          "max_mm": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "opening-dimension",
+      "purpose": "Keep the declared opening clear for its mating part",
+      "class": "hard_geometry",
+      "feature_ids": [
+        "opening"
+      ],
+      "stage": "after_removal",
+      "criterion": {
+        "kind": "dimension",
+        "nominal_mm": 4.0,
+        "minimum_mm": 3.8,
+        "maximum_mm": 4.2
+      },
+      "evidence_method": "Geometric clearance check followed by physical fit observation",
+      "origin": {
+        "document": {
+          "path": "brief/brief.md",
+          "sha256": "0612ebe5683aaf04a6b0760e567be57192dc4f13eb9ae9e42e06f791b2a15c14"
+        },
+        "pointer": "/interfaces/0/dims/clearance",
+        "conversation": "software-example:declared-intent"
+      },
+      "qualification": null
+    },
+    {
+      "id": "clear-opening",
+      "purpose": "Keep the declared opening clear for its mating part",
+      "class": "hard_geometry",
+      "feature_ids": [
+        "opening"
+      ],
+      "stage": "after_removal",
+      "criterion": {
+        "kind": "qualitative",
+        "criterion": "The declared centre opening remains clear."
+      },
+      "evidence_method": "Geometric clearance check followed by physical fit observation",
+      "origin": {
+        "document": {
+          "path": "brief/brief.md",
+          "sha256": "0612ebe5683aaf04a6b0760e567be57192dc4f13eb9ae9e42e06f791b2a15c14"
+        },
+        "pointer": "/requirements/0",
+        "conversation": "software-example:declared-intent"
+      },
+      "qualification": null
+    },
+    {
+      "id": "keep-opening",
+      "purpose": "Keep the declared opening clear for its mating part",
+      "class": "hard_geometry",
+      "feature_ids": [
+        "opening"
+      ],
+      "stage": "after_removal",
+      "criterion": {
+        "kind": "preserve_opening",
+        "minimum_clearance_mm": 3.8
+      },
+      "evidence_method": "Geometric clearance check followed by physical fit observation",
+      "origin": {
+        "document": {
+          "path": "brief/brief.md",
+          "sha256": "0612ebe5683aaf04a6b0760e567be57192dc4f13eb9ae9e42e06f791b2a15c14"
+        },
+        "pointer": "/interfaces/0/dims/clearance",
+        "conversation": "software-example:declared-intent"
+      },
+      "qualification": null
+    }
+  ],
+  "design_freedom": [
+    {
+      "feature_ids": [
+        "opening"
+      ],
+      "parameter": "plate_rotation_z",
+      "minimum": 0.0,
+      "maximum": 360.0,
+      "unit": "degree",
+      "topology_changes_allowed": false,
+      "prohibited_changes": [
+        "close opening"
+      ]
+    }
+  ],
+  "machine": {
+    "id": "example-machine",
+    "profile": {
+      "path": "profile.json",
+      "sha256": "649dbb165d690e5347528421435364a51007354fcec14e6e21fe7ad9a3107017"
+    }
+  },
+  "material": {
+    "id": "example-polymer",
+    "profile": {
+      "path": "profile.json",
+      "sha256": "649dbb165d690e5347528421435364a51007354fcec14e6e21fe7ad9a3107017"
+    }
+  },
+  "process": {
+    "id": "example-process",
+    "profile": {
+      "path": "profile.json",
+      "sha256": "649dbb165d690e5347528421435364a51007354fcec14e6e21fe7ad9a3107017"
+    }
+  },
+  "resources": {
+    "memory_bytes": 67108864,
+    "wall_time_seconds": 60,
+    "max_candidates": 1,
+    "max_input_bytes": 1048576
+  },
+  "slabs": {
+    "origin_z_mm": 0.0,
+    "height_mm": 0.2,
+    "count": 10
+  }
+}

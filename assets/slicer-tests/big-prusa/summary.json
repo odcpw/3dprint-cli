@@ -1,0 +1,35 @@
+{
+  "bbox_mm": [
+    150.0,
+    150.0,
+    4.0
+  ],
+  "filament_cm3": 50.83,
+  "filament_g": 60.99,
+  "filament_mm": 21130.63,
+  "first_command": "PRINT_START",
+  "gcode_bbox_mm": [
+    149.58,
+    149.58,
+    3.84
+  ],
+  "gcode_max_mm": [
+    209.79,
+    209.79,
+    4.04
+  ],
+  "gcode_min_mm": [
+    60.21,
+    60.21,
+    0.2
+  ],
+  "has_print_end": true,
+  "has_print_start": true,
+  "layer_height": 0.16,
+  "painted_triangles": 0,
+  "preamble": [],
+  "preamble_heat": [],
+  "print_time_s": 5258,
+  "triangles": 12,
+  "warning": ""
+}

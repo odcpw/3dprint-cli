@@ -1,0 +1,339 @@
+[
+  {
+    "id": "kinematics",
+    "level": 1,
+    "model": "trapezoidal motion, Klipper junction deviation and minimum_cruise_ratio, M204 clamped to max_accel; unresolved macros retain gaps, explicitly disabled timelapse is a no-op",
+    "equation": "v_j^2 = min(R_jd * jd * a, centripetal limits), jd = scv^2 (sqrt2 - 1) / a; v_peak^2 <= (v_in^2 + v_out^2)/2 + L a (1 - r)",
+    "checks": [
+      "a straight junction keeps the lower cruise speed; a reversal all but stops",
+      "trapezoid time of a long move is L/v + v/a"
+    ],
+    "validation": "Historical timing examples are private. Camera causality was not established; the unconditional frame delay was withdrawn. No current physical timing validation.",
+    "constants": [
+      "machine.square_corner_velocity_mm_s",
+      "machine.default_accel_mm_s2",
+      "machine.minimum_cruise_ratio",
+      "machine.macro_seconds"
+    ],
+    "sources": [
+      "Klipper toolhead.py",
+      "Q2 configfile 2026-09-17",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "none needed; compare with the printer job history duration"
+  },
+  {
+    "id": "melt_flow",
+    "level": 1,
+    "model": "Cross-WLF melt through barrel, lubrication cone and orifice (Rabinowitsch-Mooney)",
+    "equation": "Q = pi R^3 F(tau_w), F(tau) = tau^-3 int_0^tau s^2 gdot(s) ds; dP = sum 2 L tau_w / R",
+    "checks": [
+      "Newtonian capillary pressure matches Hagen-Poiseuille",
+      "power-law capillary matches Rabinowitsch"
+    ],
+    "validation": "isothermal model gives 0.4-1.6 MPa at 2-20 mm3/s, ~10x below measured nozzle pressures (research 02 \u00a71)",
+    "constants": [
+      "material.viscosity",
+      "material.shear",
+      "nozzle"
+    ],
+    "sources": [
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "width after a speed step (PA tower) constrains the product C * P/Q, not P alone"
+  },
+  {
+    "id": "extrusion_lag",
+    "level": 1,
+    "model": "compliant melt path + pressure advance, one state per tool; standalone planned input uses symmetric triangular smoothing of filament position across moves. Streaming consumers retain the legacy law until they supply a complete motor plan",
+    "equation": "dV/dt = A_f (e_rate + PA de_rate/dt) - Q(V / C, T); C = PA_vendor / (P/Q)|ref",
+    "checks": [
+      "pressure advance tuned to the secant resistance holds a steady line within 2 %",
+      "without pressure advance a line starts thin and ends fat"
+    ],
+    "validation": "form matches Tronvoll 2019 (PA falls with flow); optional delayed storage has a volume-conservation check, no Q2 transient fit",
+    "constants": [
+      "extrusion.pressure_advance_default_s",
+      "extrusion.pressure_advance_reference_flow_mm3_s"
+    ],
+    "sources": [
+      "Klipper kinematics/extruder.c",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "seam gap/bump length and corner bulge width on a single-wall cylinder"
+  },
+  {
+    "id": "melting",
+    "level": 0,
+    "model": "filament heating as plug flow in a tube with a convective wall (Graetz series, Robin wall), mixing-cup exit",
+    "equation": "theta_mean = sum 4 Bi^2 / (l^2 (l^2 + Bi^2)) exp(-l^2 / Pe), l J1(l) = Bi J0(l), Pe = Q / (pi L alpha)",
+    "checks": [],
+    "validation": "Corrected 2026-10-20: the legacy Bi fit used Zhang 2022 Table 2 CFD mean temperatures as skin values, not measured IR data. No independent experimental validation follows. Q2 heated length and wall contact remain unmeasured transfer assumptions (L0).",
+    "constants": [
+      "hotend.heated_length_mm",
+      "hotend.wall_h_w_m2k",
+      "hotend.crystallinity"
+    ],
+    "sources": [
+      "Zhang et al. 2022 doi:10.1089/3dp.2020.0339",
+      "Mackay et al. 2017",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "gloss/matte change and under-extrusion onset on a flow-rate tower"
+  },
+  {
+    "id": "ooze_and_strings",
+    "level": 0,
+    "model": "melt that leaves the nozzle during travels and stops, from the same pressure state",
+    "equation": "V_ooze = int Q(V/C, T) dt over non-extruding moves; string where the travel crosses air",
+    "checks": [
+      "after a retraction a travel oozes nothing"
+    ],
+    "validation": "no quantitative PLA stringing data found (research 02 \u00a74)",
+    "constants": [
+      "appearance.string_min_diameter_mm"
+    ],
+    "sources": [
+      "Hergel & Lefebvre 2014",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "string count and thickness on a two-tower stringing test"
+  },
+  {
+    "id": "thermal_field",
+    "level": 1,
+    "model": "two-way conduction through the growing part (finite-volume columns, element birth), reheating by later beads, c_p(T) and k(T) with the glass step, flat-plate convection at edge and face scales, radiation, bed",
+    "equation": "rho c_p(T) dT/dt = div(k grad T); -k dT/dn = h (T - T_air) + eps sigma (T^4 - T_air^4); enthalpy conserved",
+    "checks": [
+      "field: erf contact of two half-spaces",
+      "field: energy balance"
+    ],
+    "validation": "unit tests (tests/test_thermal_field.py): independent explicit enthalpy solution across Tg, Biot eigenmode, exact two-body exchange. Seppala & Migler 2016 ABS wall: with fan and enclosure unknown, no single air speed matches peak, time above Tg and cooling rate together; LP-1/LP-2 reheating bounds hold (partial). No PLA IR data compared; the Q2 fan speed is unmeasured. Welds converge only at a plan cell of about a third of the line width",
+    "constants": [
+      "machine.part_fan_air_speed_m_s",
+      "material.thermal",
+      "machine.bed_contact_w_m2k"
+    ],
+    "sources": [
+      "Carslaw & Jaeger; Osswald 2e eq. 9.110",
+      "Seppala & Migler 2016 doi:10.1016/j.addma.2016.06.007",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "rounding of the top of a thin pin at several layer times; IR of a wall"
+  },
+  {
+    "id": "surface_heat",
+    "level": 0,
+    "model": "lumped surface layer per cell with open-side loss and a bed-temperature body sink",
+    "equation": "dtheta/dt = -(h_top (1 + n_open delta / cell) + k / delta) / (rho c delta) (theta - theta_eq)",
+    "checks": [
+      "a 0.5 s layer time accumulates more heat than a 25 s one"
+    ],
+    "validation": "no comparison with IR thermography yet (Seppala & Migler 2016 is the reference data)",
+    "constants": [
+      "machine.top_surface_h_fan_w_m2k",
+      "machine.surface_depth_mm"
+    ],
+    "sources": [
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "rounding of the top of a thin pin at several layer times"
+  },
+  {
+    "id": "strand_cooling",
+    "level": 1,
+    "model": "lumped strand: forced + natural convection of a cylinder, contact conduction",
+    "equation": "theta(t) = theta_inf + b e^(-mu t) + c e^(-lambda t) (closed form)",
+    "checks": [
+      "cooling closed form matches RK4 within 0.01 K",
+      "strand convection at 4 m/s on a 0.4 mm strand lies in 200-800 W/m2K"
+    ],
+    "validation": "Costa et al. 2017 measured 52-62 W/m2K at 0.3-0.5 m/s; Churchill-Bernstein agrees (research 03 \u00a71)",
+    "constants": [
+      "machine.part_fan_air_speed_m_s",
+      "machine.contact_conductance_w_m2k"
+    ],
+    "sources": [
+      "Costa, Duarte & Covas 2017",
+      "Churchill & Bernstein 1977"
+    ],
+    "photo": "bridge sag ladder (through sag)"
+  },
+  {
+    "id": "bridge_sag",
+    "level": 1,
+    "model": "viscous beam and taut viscous string in parallel over the growing suspended length",
+    "equation": "delta = min(rho g J / (72 d^2), (3 rho g J / 128)^(1/3)), J = int l^4 / eta dt",
+    "checks": [
+      "isothermal span sag matches the viscous-beam closed form within 3 %",
+      "a long isothermal span follows the taut viscous string within 3 %",
+      "bridges sag more without the part fan"
+    ],
+    "validation": "Teichman & Mahadevan 2003 forms; Ao 2024: 25 mm bridges sag 0.96-3.37 mm (research 03 \u00a76)",
+    "constants": [
+      "calibration.compliance_scale"
+    ],
+    "sources": [
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "lowest point of each bridge of the coupon ladder, scaled by layer count"
+  },
+  {
+    "id": "welding",
+    "level": 1,
+    "model": "non-isothermal reptation healing over the whole interface history from the thermal field (reheating included)",
+    "equation": "D_h = (pi^2 G_N0 / 12 int dt / eta0(T_face))^(1/4)",
+    "checks": [
+      "isothermal healing matches (t/t_rep)^(1/4) within 3 %"
+    ],
+    "validation": "no weld-strength measurement compared; WLF with D2 = Tg lets interfaces near Tg heal slowly for hours",
+    "constants": [
+      "material.healing.plateau_modulus_pa"
+    ],
+    "sources": [
+      "Yang & Pitchumani 2002",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "layer delamination on a snapped tall thin wall (qualitative)"
+  },
+  {
+    "id": "bead_shape",
+    "level": 1,
+    "model": "squished / starved / free strand sections (slicer stadium, Comminal 2018 regimes)",
+    "equation": "w = (A - pi h^2/4)/h + h when A >= pi h^2/4; round d = sqrt(4A/pi) when free",
+    "checks": [
+      "the stadium profile has exactly the slicer area",
+      "groove between slicer-spaced stadiums is 0.19 h"
+    ],
+    "validation": "stadium groove Ra 6.9 / 18.5 um at 0.2 / 0.4 mm vs Lou 2025 7.8 / 16.9 um (two points)",
+    "constants": [
+      "nozzle"
+    ],
+    "sources": [
+      "PrusaSlicer Flow.cpp",
+      "Comminal et al. 2018",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "top-surface line pitch and visibility under raking light"
+  },
+  {
+    "id": "groove_fill",
+    "level": 0,
+    "model": "squeeze fill of the groove plus Pokluda/Frenkel coalescence of the corner",
+    "equation": "phi = 1 - (1 - xi)(1 - sin theta), d theta/dS = K(theta), S = Gamma / a int dt / eta",
+    "checks": [
+      "the neck angle follows Frenkel theta^2 = S at small S"
+    ],
+    "validation": "coalescence alone reaches 8-20 deg with the fan (research 01 \u00a75): squeeze fill xi dominates and is unmeasured",
+    "constants": [
+      "appearance.squeeze_fill_top",
+      "appearance.squeeze_fill_free",
+      "appearance.squeeze_fill_bottom",
+      "material.surface.surface_tension_n_m"
+    ],
+    "sources": [
+      "Pokluda, Bellehumeur & Vlachopoulos 1997",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "layer-line and top-line contrast under raking light, compared with a render at the same angle"
+  },
+  {
+    "id": "ringing",
+    "level": 1,
+    "model": "toolhead axes as damped oscillators under Klipper-shaped acceleration, with shaper smoothing",
+    "equation": "x_e = sum steps sum_i A_i [da q(s - t_i) - da/w^2 (1 - e^(-zeta w u)(...))] - da q(s)",
+    "checks": [
+      "an unshaped corner rings more than a shaped one"
+    ],
+    "validation": "shaper definitions and residual vibration are Klipper's own (research 03 \u00a74); Q2 frequencies secondary",
+    "constants": [
+      "motion.resonance_x_hz",
+      "motion.resonance_y_hz",
+      "motion.damping_ratio",
+      "motion.input_shaper"
+    ],
+    "sources": [
+      "Singer & Seering 1990",
+      "Klipper shaper_defs.py"
+    ],
+    "photo": "ghost wavelength after a corner at known speed gives the resonance: f = v / lambda"
+  },
+  {
+    "id": "support_release",
+    "level": 0,
+    "model": "bond of each contact patch (healing x touching area, strand reach across the top-Z gap) against the weakest section of the model feature above it (tension and weak-axis bending); skin-tear index; nubs",
+    "equation": "R = sigma_w sum D_h A_touch / min_i sigma_w D_h,i min(A_i, S_i / L_i)",
+    "checks": [],
+    "validation": "No published single-material PLA break-off data is established here. Historical qualitative observations are private and do not validate this model.",
+    "constants": [
+      "material.healing.weld_strength_mpa",
+      "deposition.strand_swell"
+    ],
+    "sources": [
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "count of nubs and scars per contact patch after removal"
+  },
+  {
+    "id": "shrink_and_warp",
+    "level": 0,
+    "model": "isotropic thermal shrink from Tg; per-bead eigenstrain alpha (Tg - T_substrate at vitrification) from the thermal field, free column curvature, whole plate only (Armillotta 2018 estimate kept beside it)",
+    "equation": "kappa = sum v eps (z - zbar) / sum v ((z - zbar)^2 + h^2/12); lift = kappa L^2 / 8 (no adhesion)",
+    "checks": [],
+    "validation": "form only; ~0.14 mm for a 100 x 5 mm plate in a 35 degC chamber (research 02 \u00a76)",
+    "constants": [
+      "material.expansion.cte_per_k"
+    ],
+    "sources": [
+      "Armillotta et al. 2018",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "corner lift of a flat plate against a straight edge"
+  },
+  {
+    "id": "first_layer_gap",
+    "level": 1,
+    "model": "area-preserving bead section under a specified Z offset",
+    "equation": "A=V/L; stadium height is the physical nozzle gap",
+    "checks": [],
+    "validation": "tests/test_sim_learning.py volume conservation and width/gap monotonicity; no physical Q2 validation",
+    "constants": [
+      "deposition.bed_z_offset_mm"
+    ],
+    "sources": [
+      "physics.bead",
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "first-layer width/height from a scaled view or measured production edge"
+  },
+  {
+    "id": "mechanical_load_cases",
+    "level": 1,
+    "model": "deposited-section Euler-Bernoulli beams; optional Maxwell creep",
+    "equation": "delta=F integral m(x)^2/EI(x) dx; J(t)=J0(1+t/tau)",
+    "checks": [],
+    "validation": "independent cantilever/simply-supported solutions and force reversal; no measured part load rating",
+    "constants": [
+      "material.mechanical"
+    ],
+    "sources": [
+      "Allan F. Bower, Applied Mechanics of Solids section 8.7"
+    ],
+    "photo": "known load and measured deflection of a suitable feature on the useful object"
+  },
+  {
+    "id": "deformation_feedback",
+    "level": 0,
+    "model": "settled completed viscous strands change later support reach",
+    "equation": "actual_gap=nominal_gap+settlement(t)",
+    "checks": [],
+    "validation": "research approximation; full mechanical contact and buckling absent",
+    "constants": [
+      "calibration.compliance_scale"
+    ],
+    "sources": [
+      "Private background research is not included in this distribution."
+    ],
+    "photo": "time of sag/contact loss and subsequent deposition outcome"
+  }
+]

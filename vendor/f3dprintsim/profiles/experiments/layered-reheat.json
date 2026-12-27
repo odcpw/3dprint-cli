@@ -1,0 +1,22 @@
+{
+  "nx": 32,
+  "ny": 4,
+  "dx_mm": 0.625,
+  "dy_mm": 5,
+  "duration_s": 600,
+  "sample_s": 10,
+  "max_step_s": 0.05,
+  "bed_c": 220,
+  "ambient_c": 35,
+  "initial_c": 35,
+  "mean_height_mm": 1,
+  "amplitude_mm": 0.05,
+  "wavelength_mm": 20,
+  "gravity_m_s2": 9.80665,
+  "bed_contact_w_m2_k": 250,
+  "convection_w_m2_k": 8,
+  "flow_enabled": true,
+  "thermal_model": "layered",
+  "vertical_cells": 8,
+  "radiant_c": 35
+}

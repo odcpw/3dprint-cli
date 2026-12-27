@@ -1,0 +1,33 @@
+# 3dp/calibration/1 - one record per (printer, material, nozzle, process family).
+# This, not the CAD, is where machine and material compensation lives.
+schema = "3dp/calibration/1"
+printer = "q2"
+material = "pla_generic"
+nozzle_mm = 0.4
+process_family = "0.16"
+updated = "2026-09-22"
+notes = "Starting values replaced by the tolerance coupon result."
+
+[[evidence]]
+path = "measurement.json"
+sha256 = "f3d1ace3a3b8bed54b42c838bd685ec8ae7494ac58ab10829fb03ad7d0b3dd85"
+
+[slicer]   # QIDI Studio / Orca key names; PrusaSlicer has no hole-only key
+route = "qidi_studio"
+filament_flow_ratio = 0.98
+pressure_advance = 0.042
+xy_contour_compensation = -0.1
+xy_hole_compensation = 0.14
+elefant_foot_compensation = 0.15
+filament_shrink = "100.2%"
+
+[klipper]   # persisted in printer.cfg over SSH, never by an MCP tool
+pressure_advance = 0.042
+skew_profile = "q2_xy_2026_09"
+
+[fit_defaults_mm]   # per-side clearances, validated by the tolerance coupon
+press = 0.0
+transition = 0.08
+sliding = 0.2
+free = 0.35
+moving = 0.4

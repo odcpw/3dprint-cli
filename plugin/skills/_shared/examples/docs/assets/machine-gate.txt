@@ -1,0 +1,12 @@
+MACHINE COMMAND (one command only)
+Rendered UTC  "2026-09-22T10:14:30Z"
+Printer       {"address":"100.x.y.z:7125","id":"q2"}
+Purpose       "Tool 0 is the red PLA, which is physically in Box slot 5. Point value_t0 at it before the print gate for a two-material job is rendered."
+Command       SAVE_VARIABLE VARIABLE=value_t0 VALUE='slot5'
+Heating (C)   []
+Movement      []
+Duration (s)  2
+Abort         "Nothing is in motion. To undo, re-issue SAVE_VARIABLE with the previous value (value_t0 was 'slot0'). M112 is neither needed nor appropriate for a variable write."
+End state     "Idle, unheated, save_variables value_t0 = slot5, persisted across reboot."
+Notes         null
+Reply with --yes for this exact command only. This does not authorise a print.

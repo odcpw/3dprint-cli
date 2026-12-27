@@ -1,0 +1,395 @@
+{
+  "schema": "fslicer/wall-reference/1",
+  "physical_evidence": false,
+  "engine": "QIDI Studio 2.07.02.60",
+  "process": {
+    "file": "process.json",
+    "sha256": "e2d1eb74e459616e7aa2c21386c9cbb1a25fc9810e4b8b32016a282c41f43ee3"
+  },
+  "comparison_layer_top_mm": 0.36,
+  "comparison_layer_height_mm": 0.16,
+  "cases": {
+    "concave": {
+      "artifacts": {
+        "model": {
+          "file": "concave.3mf",
+          "sha256": "06e6a90f93482cf5e6b43b4e86241de973b451a85b4faf45d39900fda2fcdcd4"
+        },
+        "gcode": {
+          "file": "concave.gcode",
+          "sha256": "dad8d7d47ac697f824d0b3212f9fda794b00456b556ec4a277395aaf035ceb48"
+        },
+        "raw_result": {
+          "file": "concave-result.json",
+          "sha256": "f8eed6dc0f7bb0d827796742d4906f31253a15b23731d730162fe749e4210266"
+        },
+        "slice_record": {
+          "file": "concave-record.json",
+          "sha256": "8c752976857d7f4f146882fcf3f71b09b71242beb63705395e30801997fb81cf"
+        }
+      },
+      "declared_objects": [
+        {
+          "name": "concave",
+          "polygon_xy_mm": [
+            [
+              100.0,
+              100.0
+            ],
+            [
+              108.0,
+              100.0
+            ],
+            [
+              108.0,
+              102.0
+            ],
+            [
+              102.0,
+              102.0
+            ],
+            [
+              102.0,
+              108.0
+            ],
+            [
+              100.0,
+              108.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 12,
+          "faces": 20
+        }
+      ],
+      "project": "<projects>/fslicer-wall-concave-v2-20260927",
+      "attempt": "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference",
+      "capture_exit": 0
+    },
+    "narrow-neck": {
+      "artifacts": {
+        "model": {
+          "file": "narrow-neck.3mf",
+          "sha256": "6b7c721401b1a704594172a6597081f6a69798183cb9c0945fbc34a12a34bb2d"
+        },
+        "gcode": {
+          "file": "narrow-neck.gcode",
+          "sha256": "23ac513269cd059bcfc9033cfa48ba9b39b9112562241dcb33e77d85f982323f"
+        },
+        "raw_result": {
+          "file": "narrow-neck-result.json",
+          "sha256": "7f8b8affefa4d54f63f7471d70cc63bfd9db9e192caeca3654fb16a0099592f9"
+        },
+        "slice_record": {
+          "file": "narrow-neck-record.json",
+          "sha256": "9e9ed9be0e656b04aba1d2126ce6e5a192041c533d0e3b971272a4b73431f094"
+        }
+      },
+      "declared_objects": [
+        {
+          "name": "narrow-neck",
+          "polygon_xy_mm": [
+            [
+              100.0,
+              100.0
+            ],
+            [
+              104.0,
+              100.0
+            ],
+            [
+              104.0,
+              101.85
+            ],
+            [
+              108.0,
+              101.85
+            ],
+            [
+              108.0,
+              100.0
+            ],
+            [
+              112.0,
+              100.0
+            ],
+            [
+              112.0,
+              104.0
+            ],
+            [
+              108.0,
+              104.0
+            ],
+            [
+              108.0,
+              102.15
+            ],
+            [
+              104.0,
+              102.15
+            ],
+            [
+              104.0,
+              104.0
+            ],
+            [
+              100.0,
+              104.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 24,
+          "faces": 44
+        }
+      ],
+      "project": "<projects>/fslicer-wall-narrow-neck-v2-20260927",
+      "attempt": "<projects>/fslicer-wall-narrow-neck-v2-20260927/print/0001-classic-reference",
+      "capture_exit": 0
+    },
+    "touching": {
+      "artifacts": {
+        "model": {
+          "file": "touching.3mf",
+          "sha256": "45d0de720d1601f5cf840ded36f309e3bd92d4678a3e1c52aaf0d6653a7cbfd0"
+        },
+        "gcode": {
+          "file": "touching.gcode",
+          "sha256": "0940f4950114fc3e0b246be2d85451bc0d7a752f9d1c17f4b0af20504f51fafc"
+        },
+        "raw_result": {
+          "file": "touching-result.json",
+          "sha256": "b591684263cce91f408d5ac03179a911cf4fcdac93ffdb080d1dd1f9d97408a1"
+        },
+        "slice_record": {
+          "file": "touching-record.json",
+          "sha256": "0d893a77478ac7878596a4c5013bc317563b3054c6c2ca20abd4c825e7e4b9e4"
+        }
+      },
+      "declared_objects": [
+        {
+          "name": "touch-a",
+          "polygon_xy_mm": [
+            [
+              100.0,
+              100.0
+            ],
+            [
+              104.0,
+              100.0
+            ],
+            [
+              104.0,
+              104.0
+            ],
+            [
+              100.0,
+              104.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 8,
+          "faces": 12
+        },
+        {
+          "name": "touch-b",
+          "polygon_xy_mm": [
+            [
+              104.0,
+              104.0
+            ],
+            [
+              108.0,
+              104.0
+            ],
+            [
+              108.0,
+              108.0
+            ],
+            [
+              104.0,
+              108.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 8,
+          "faces": 12
+        }
+      ],
+      "project": "<projects>/fslicer-wall-touching-v2-20260927",
+      "attempt": "<projects>/fslicer-wall-touching-v2-20260927/print/0001-classic-reference",
+      "capture_exit": 0
+    },
+    "collapse": {
+      "artifacts": {
+        "model": {
+          "file": "collapse.3mf",
+          "sha256": "eef51d84900cf85f12a88051257422ff6ac4c346b57cbbee26f9a955ea978939"
+        },
+        "raw_result": {
+          "file": "collapse-result.json",
+          "sha256": "0190f54ffabb60272ae79f1a4cf92ac9a34317828fd2679afa6c2bda1cae639c"
+        },
+        "slice_record": {
+          "file": "collapse-record.json",
+          "sha256": "ac6736bbf0fd582ae22598167380ab776dbcc46a98fa66ba14a73dd2fcde854e"
+        },
+        "slicer_log": {
+          "file": "collapse-slicer.log",
+          "sha256": "25214b647fe14558db8a70d29499f1ebd67516f54946f08356f1fcbe3d0006aa"
+        }
+      },
+      "declared_objects": [
+        {
+          "name": "collapse",
+          "polygon_xy_mm": [
+            [
+              100.0,
+              100.0
+            ],
+            [
+              100.3,
+              100.0
+            ],
+            [
+              100.3,
+              103.0
+            ],
+            [
+              100.0,
+              103.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 8,
+          "faces": 12
+        },
+        {
+          "name": "witness-square",
+          "polygon_xy_mm": [
+            [
+              110.0,
+              100.0
+            ],
+            [
+              114.0,
+              100.0
+            ],
+            [
+              114.0,
+              104.0
+            ],
+            [
+              110.0,
+              104.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 8,
+          "faces": 12
+        }
+      ],
+      "project": "<projects>/fslicer-wall-collapse-v2-20260927",
+      "attempt": "<projects>/fslicer-wall-collapse-v2-20260927/print/0001-classic-reference",
+      "capture_exit": 4
+    },
+    "collapse-control": {
+      "artifacts": {
+        "model": {
+          "file": "collapse-control.3mf",
+          "sha256": "cacffa7f13f3824b37ff5ef43d5bbf0cee36c7e9a1258547714dcec1f663de91"
+        },
+        "gcode": {
+          "file": "collapse-control.gcode",
+          "sha256": "2690eac36e039e3ce387f9dd5b4db67337ef95a96a8b00ed3a9b092f577a9c75"
+        },
+        "raw_result": {
+          "file": "collapse-control-result.json",
+          "sha256": "74ef6f042491734c93b4bb7175adac8e4df228215e1cac528d3a10c53a010e47"
+        },
+        "slice_record": {
+          "file": "collapse-control-record.json",
+          "sha256": "ca3b9eae7d721e82742fa246cb433128cc9f468b3ff56154e8cf217f15cc602d"
+        }
+      },
+      "declared_objects": [
+        {
+          "name": "collapse-control",
+          "polygon_xy_mm": [
+            [
+              100.0,
+              100.0
+            ],
+            [
+              100.5,
+              100.0
+            ],
+            [
+              100.5,
+              103.0
+            ],
+            [
+              100.0,
+              103.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 8,
+          "faces": 12
+        },
+        {
+          "name": "witness-square",
+          "polygon_xy_mm": [
+            [
+              110.0,
+              100.0
+            ],
+            [
+              114.0,
+              100.0
+            ],
+            [
+              114.0,
+              104.0
+            ],
+            [
+              110.0,
+              104.0
+            ]
+          ],
+          "z_mm": [
+            0,
+            2
+          ],
+          "vertices": 8,
+          "faces": 12
+        }
+      ],
+      "project": "<projects>/fslicer-wall-collapse-control-20260927",
+      "attempt": "<projects>/fslicer-wall-collapse-control-20260927/print/0001-classic-reference",
+      "capture_exit": 0
+    }
+  },
+  "scope": "Offline native/reference geometry only. Initial 1mm cases retained in research baseline artifacts/wall-reference-20260927 with negative donor main_predication refusals. V2 height2mm avoids that unrelated time-summary failure. QIDI refused 0.30mm strip even with a companion square; 0.50mm control succeeded. No failed or partial capture is accepted as a print package."
+}

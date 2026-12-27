@@ -1,0 +1,18 @@
+{
+  "schema": "3dp/export-check/1",
+  "ok": true,
+  "source_sha256": "422d07615ddb97c983e127d89494692dc3683a4d70d550e194d439f8f420f9df",
+  "gates": {
+    "duplicate_faces": true,
+    "finite": true,
+    "nondegenerate": true,
+    "outward_winding": true,
+    "self_intersections": true,
+    "watertight": true
+  },
+  "intersections": {
+    "complete": true,
+    "status": "clear"
+  },
+  "note": "Example fixture standing in for kernel/mesh/check_export.py output."
+}

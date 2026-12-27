@@ -1,0 +1,5 @@
+# Optional numerical kernels. Install into an isolated mesh Python environment,
+# whose NumPy/SciPy/trimesh/scikit-image dependencies are already provisioned.
+# Only MPL-2.0 core libigl APIs are used; no copyleft submodules.
+libigl==2.6.3
+manifold3d==3.5.3

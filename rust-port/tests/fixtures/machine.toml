@@ -1,0 +1,5 @@
+schema = "3dp/machine/1"
+host = "fixture"
+
+[interpreters.absent]
+paths = ["/nonexistent/one/python", "/nonexistent/two/python"]

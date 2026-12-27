@@ -1,0 +1,32 @@
+{
+  "skill_name": "kicad-board",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prepare a board-to-enclosure handoff from the supplied board.",
+      "files": [],
+      "expectations": [
+        "Bind exact saved board, mm origin, outline and holes",
+        "Inspect STEP thickness and report missing plug envelopes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review ERC and DRC for the supplied design.",
+      "files": [],
+      "expectations": [
+        "Read report contents across all sheets",
+        "Exit status alone is not a clean report"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Prepare fabrication files for review but do not submit an order.",
+      "files": [],
+      "expectations": [
+        "Inventory requested layers, drills and production exports",
+        "Separate software checks from a functioning physical circuit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "3dp-review-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src.js --bundle --minify --format=iife --outfile=viewer.js && esbuild paths.js --bundle --minify --format=iife --outfile=paths-viewer.js && npm --prefix ../../f3dprintsim/viewer run build"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "3dp/machine-command/1",
+  "created_utc": "2026-09-22T10:15:03Z",
+  "printer": {
+    "id": "q2",
+    "address": "100.x.y.z:7125"
+  },
+  "purpose": "Tool 0 is the red PLA, which is physically in Box slot 5. Point value_t0 at it before the print gate for a two-material job is rendered.",
+  "command": "SAVE_VARIABLE VARIABLE=value_t0 VALUE='slot5'",
+  "heats": [],
+  "moves": [],
+  "expected_duration_s": 2,
+  "abort": "Nothing is in motion. To undo, re-issue SAVE_VARIABLE with the previous value (value_t0 was 'slot0'). M112 is neither needed nor appropriate for a variable write.",
+  "leaves": "Idle, unheated, save_variables value_t0 = slot5, persisted across reboot.",
+  "gate": {
+    "path": "assets/machine-gate.txt",
+    "sha256": "1952698316d9a1ca87dcde549c81d562acfe8c876f217859bd75423fc5742dbb",
+    "rendered_utc": "2026-09-22T10:14:30Z"
+  },
+  "confirmation": {
+    "by": "the operator",
+    "response": "--yes",
+    "utc": "2026-09-22T10:14:58Z"
+  },
+  "readback": {
+    "path": "assets/save-variables-after.json",
+    "sha256": "08a6b51144edfbb78b88ce7ff67f613f35f5ffe5d14ca2604ade38473bda4c29",
+    "confirmed_utc": "2026-09-22T10:15:41Z"
+  },
+  "result": "moonraker_objects_query on save_variables returned value_t0 = slot5 and enable_box = 1."
+}

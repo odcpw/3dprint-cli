@@ -1,0 +1,22 @@
+{
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "id": 1,
+      "total_predication": 1800,
+      "main_predication": 900,
+      "filament_change_times": 0,
+      "feature_type_times": {
+        "Flush": 100,
+        "Prime tower": 200
+      },
+      "filaments": [
+        {
+          "id": 1,
+          "total_used_g": 10,
+          "main_used_g": 8
+        }
+      ]
+    }
+  ]
+}

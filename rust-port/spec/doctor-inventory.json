@@ -1,0 +1,715 @@
+{
+  "doctor": {
+    "contract": "3dp/doctor/1",
+    "detect_only": true,
+    "groups": [
+      "cad",
+      "env",
+      "kicad",
+      "machine",
+      "plugin",
+      "printer",
+      "project",
+      "repo",
+      "skills",
+      "slicer"
+    ],
+    "depths": {
+      "quick": [
+        "cheap"
+      ],
+      "normal": [
+        "cheap",
+        "normal"
+      ],
+      "deep": [
+        "cheap",
+        "normal",
+        "deep"
+      ]
+    },
+    "severities": {
+      "0": "blocker",
+      "1": "warn",
+      "2": "advisory"
+    },
+    "exit_codes": {
+      "0": "no blocking finding",
+      "1": "at least one finding at severity 0 or 1",
+      "2": "invalid argument (unknown --only token or --explain id)",
+      "3": "online required but not permitted"
+    },
+    "error_code_exits": {
+      "findings_present": 1,
+      "refused_unsafe": 2,
+      "invalid_arguments": 2,
+      "unknown_detector": 2,
+      "online_required": 3,
+      "fix_partial": 1,
+      "fix_rolled_back": 4,
+      "concurrency_lost": 5,
+      "interrupted": 130
+    },
+    "detectors": [
+      {
+        "id": "env.disk_job",
+        "group": "env",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "at least 2 GiB is free on the filesystem that holds job attempts",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Freeing space means deleting files, and the doctor never deletes a file."
+      },
+      {
+        "id": "env.hdd_mount",
+        "group": "env",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "the configured optional large-file volume is a mounted filesystem",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Mounting a filesystem is a system change with no recorded inverse; the device is not attached to this machine either."
+      },
+      {
+        "id": "env.python",
+        "group": "env",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the interpreter running 3dp is at least CPython 3.11",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "The doctor cannot change the interpreter that is already running it."
+      },
+      {
+        "id": "env.systemd_run",
+        "group": "env",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "systemd-run is installed and the user manager can start a transient scope",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Installing a system package is not a doctor action; it cannot be undone from .doctor/backups/."
+      },
+      {
+        "id": "machine.engines.blender",
+        "group": "machine",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the declared engine 'blender' resolves to a path that exists here",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.engines.prusa_slicer",
+        "group": "machine",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the declared engine 'prusa_slicer' resolves to a path that exists here",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.engines.qidi_studio",
+        "group": "machine",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the declared engine 'qidi_studio' resolves to a path that exists here",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.interpreters.cad",
+        "group": "machine",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the declared interpreter 'cad' resolves to a path that exists here",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.interpreters.mesh",
+        "group": "machine",
+        "severity": 2,
+        "severity_label": "advisory",
+        "question": "whether this host has the mesh interpreter (trimesh/open3d/scipy/torch)",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "The doctor does not install interpreters or download weights."
+      },
+      {
+        "id": "machine.interpreters.pcb",
+        "group": "machine",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the declared interpreter 'pcb' resolves to a path that exists here",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.profile",
+        "group": "machine",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "selected machine profile resolves, parses and matches the configured host",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Writing a machine profile means asserting paths nobody checked; the doctor refuses to guess a machine."
+      },
+      {
+        "id": "machine.resources.serif_font",
+        "group": "machine",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "the declared resource 'serif_font' resolves to a path that exists here",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "kicad.cli",
+        "group": "kicad",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "kicad-cli is installed and answers `version`",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Installing or repairing a KiCad installation is a system package operation with no recorded inverse."
+      },
+      {
+        "id": "kicad.gui",
+        "group": "kicad",
+        "severity": 2,
+        "severity_label": "advisory",
+        "question": "the KiCad GUI exists for human review of a board",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Installing or repairing a KiCad installation is a system package operation with no recorded inverse."
+      },
+      {
+        "id": "kicad.pcbnew",
+        "group": "kicad",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the pcb interpreter imports pcbnew (its wx assert on stderr is expected)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Installing or repairing a KiCad installation is a system package operation with no recorded inverse."
+      },
+      {
+        "id": "cad.venv",
+        "group": "cad",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the declared cad interpreter really imports build123d",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Installing build123d downloads code; the doctor never downloads anything."
+      },
+      {
+        "id": "slicer.prusa",
+        "group": "slicer",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "PrusaSlicer is installed and its version can be read out of its usage text",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Installing a slicer is a package operation."
+      },
+      {
+        "id": "slicer.qidi.digest",
+        "group": "slicer",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "the QIDI AppImage is byte-identical to the one the last run recorded",
+        "cost": "deep",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A changed slicer binary is a fact to notice, never something to undo."
+      },
+      {
+        "id": "slicer.qidi.wrapper",
+        "group": "slicer",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "both kernel wrappers, the QIDI AppImage and its extracted AppRun exist",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "Extracting or downloading an AppImage is not a doctor action."
+      },
+      {
+        "id": "skills.link.stray",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "no hand-made skill symlink survives once the bundle is installed",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": true,
+        "write_paths": [
+          "~/.claude/skills",
+          "~/.agents/skills"
+        ],
+        "fix_blocked_by": "WP-D3 owns the removal; C6 only reports it."
+      },
+      {
+        "id": "skills.structural.3d-model-assessment-for-printing",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "3d-model-assessment-for-printing passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.design-brief",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "design-brief passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.image-to-print",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "image-to-print passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.kicad-board",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "kicad-board passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.mechanical-cad",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "mechanical-cad passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.print-qa",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "print-qa passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.q2-print",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "q2-print passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.q2-slice",
+        "group": "skills",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "q2-slice passes skillcheck --strict (SKILL-STANDARD.md \u00a711)",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "plugin.claude.installed",
+        "group": "plugin",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "the bundle plugin is installed for claude",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": true,
+        "write_paths": [
+          "vendor CLI: claude plugin \u2026",
+          "vendor CLI: codex plugin \u2026"
+        ],
+        "fix_blocked_by": "Registering a plugin is a vendor-CLI operation behind `--fix --yes` (WP-D3), never an edit to an agent config file (\u00a7B.5 never-write list)."
+      },
+      {
+        "id": "plugin.claude.marketplace",
+        "group": "plugin",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "claude knows this repo as a plugin marketplace",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": true,
+        "write_paths": [
+          "vendor CLI: claude plugin \u2026",
+          "vendor CLI: codex plugin \u2026"
+        ],
+        "fix_blocked_by": "Registering a plugin is a vendor-CLI operation behind `--fix --yes` (WP-D3), never an edit to an agent config file (\u00a7B.5 never-write list)."
+      },
+      {
+        "id": "plugin.codex.installed",
+        "group": "plugin",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "the bundle plugin is installed for codex and copied into its cache",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": true,
+        "write_paths": [
+          "vendor CLI: claude plugin \u2026",
+          "vendor CLI: codex plugin \u2026"
+        ],
+        "fix_blocked_by": "Registering a plugin is a vendor-CLI operation behind `--fix --yes` (WP-D3), never an edit to an agent config file (\u00a7B.5 never-write list)."
+      },
+      {
+        "id": "plugin.codex.marketplace",
+        "group": "plugin",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "codex knows this repo as a plugin marketplace",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": true,
+        "write_paths": [
+          "vendor CLI: claude plugin \u2026",
+          "vendor CLI: codex plugin \u2026"
+        ],
+        "fix_blocked_by": "Registering a plugin is a vendor-CLI operation behind `--fix --yes` (WP-D3), never an edit to an agent config file (\u00a7B.5 never-write list)."
+      },
+      {
+        "id": "project.base",
+        "group": "project",
+        "severity": 0,
+        "severity_label": "blocker",
+        "question": "the configured engineered project root exists",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": true,
+        "write_paths": [
+          "<projects>"
+        ],
+        "fix_blocked_by": "WP-D3 owns the mkdir; C6 reports it."
+      },
+      {
+        "id": "project.docs",
+        "group": "project",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "every document in the named --project validates and meets its gates",
+        "cost": "normal",
+        "online_required": false,
+        "needs_project": true,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A document is evidence; the doctor never edits evidence."
+      },
+      {
+        "id": "project.tree",
+        "group": "project",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "the named --project is a flat-name directory carrying the layout \u00a72 fixes",
+        "cost": "cheap",
+        "online_required": false,
+        "needs_project": true,
+        "fixable": true,
+        "write_paths": [
+          "<projects>/<flat-name>"
+        ],
+        "fix_blocked_by": "WP-D3 owns the mkdir; C6 reports it."
+      },
+      {
+        "id": "printer.reach",
+        "group": "printer",
+        "severity": 1,
+        "severity_label": "warn",
+        "question": "The explicitly configured MOONRAKER_URL answers GET /server/info (--online only)",
+        "cost": "normal",
+        "online_required": true,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A printer that does not answer is not a defect a doctor can repair, and no path from doctor may reach a print dispatch (\u00a7B.5)."
+      },
+      {
+        "id": "repo.contract",
+        "group": "repo",
+        "severity": 2,
+        "severity_label": "advisory",
+        "question": "tests/test_cli_contract.py passes in this checkout",
+        "cost": "deep",
+        "online_required": false,
+        "needs_project": false,
+        "fixable": false,
+        "write_paths": [],
+        "fix_blocked_by": "A failing test is fixed by changing code, which is not a doctor action."
+      }
+    ],
+    "fixable": [
+      "skills.link.stray",
+      "plugin.claude.installed",
+      "plugin.claude.marketplace",
+      "plugin.codex.installed",
+      "plugin.codex.marketplace",
+      "project.base",
+      "project.tree"
+    ],
+    "write_paths": [
+      "<projects>",
+      "<projects>/<flat-name>",
+      "vendor CLI: claude plugin \u2026",
+      "vendor CLI: codex plugin \u2026",
+      "~/.agents/skills",
+      "~/.claude/skills"
+    ],
+    "manual_remediations": [
+      {
+        "id": "env.disk_job",
+        "reason": "Freeing space means deleting files, and the doctor never deletes a file."
+      },
+      {
+        "id": "env.hdd_mount",
+        "reason": "Mounting a filesystem is a system change with no recorded inverse; the device is not attached to this machine either."
+      },
+      {
+        "id": "env.python",
+        "reason": "The doctor cannot change the interpreter that is already running it."
+      },
+      {
+        "id": "env.systemd_run",
+        "reason": "Installing a system package is not a doctor action; it cannot be undone from .doctor/backups/."
+      },
+      {
+        "id": "machine.engines.blender",
+        "reason": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.engines.prusa_slicer",
+        "reason": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.engines.qidi_studio",
+        "reason": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.interpreters.cad",
+        "reason": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.interpreters.mesh",
+        "reason": "The doctor does not install interpreters or download weights."
+      },
+      {
+        "id": "machine.interpreters.pcb",
+        "reason": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "machine.profile",
+        "reason": "Writing a machine profile means asserting paths nobody checked; the doctor refuses to guess a machine."
+      },
+      {
+        "id": "machine.resources.serif_font",
+        "reason": "An absent engine is installed by its own installer, not by a doctor; the profile is the only thing the doctor could edit and editing it would make a false claim."
+      },
+      {
+        "id": "kicad.cli",
+        "reason": "Installing or repairing a KiCad installation is a system package operation with no recorded inverse."
+      },
+      {
+        "id": "kicad.gui",
+        "reason": "Installing or repairing a KiCad installation is a system package operation with no recorded inverse."
+      },
+      {
+        "id": "kicad.pcbnew",
+        "reason": "Installing or repairing a KiCad installation is a system package operation with no recorded inverse."
+      },
+      {
+        "id": "cad.venv",
+        "reason": "Installing build123d downloads code; the doctor never downloads anything."
+      },
+      {
+        "id": "slicer.prusa",
+        "reason": "Installing a slicer is a package operation."
+      },
+      {
+        "id": "slicer.qidi.digest",
+        "reason": "A changed slicer binary is a fact to notice, never something to undo."
+      },
+      {
+        "id": "slicer.qidi.wrapper",
+        "reason": "Extracting or downloading an AppImage is not a doctor action."
+      },
+      {
+        "id": "skills.structural.3d-model-assessment-for-printing",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.design-brief",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.image-to-print",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.kicad-board",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.mechanical-cad",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.print-qa",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.q2-print",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "skills.structural.q2-slice",
+        "reason": "A structural finding is a text edit in a skill that a person or a skill-authoring package makes; guessing it would silently rewrite documentation."
+      },
+      {
+        "id": "project.docs",
+        "reason": "A document is evidence; the doctor never edits evidence."
+      },
+      {
+        "id": "printer.reach",
+        "reason": "A printer that does not answer is not a defect a doctor can repair, and no path from doctor may reach a print dispatch (\u00a7B.5)."
+      },
+      {
+        "id": "repo.contract",
+        "reason": "A failing test is fixed by changing code, which is not a doctor action."
+      }
+    ],
+    "never_writes": [
+      "$HOME/.claude.json",
+      "$CODEX_HOME/config.toml",
+      "$HOME/.claude/settings.json",
+      "any print/NNNN-* attempt directory (append-only)",
+      "any refs/ directory (immutable inputs)",
+      "no file is ever deleted, anywhere"
+    ],
+    "artifacts": {
+      "root": ".doctor/",
+      "per_run": [
+        "report.json",
+        "report.md",
+        "detectors.jsonl"
+      ],
+      "index": ".doctor/history.jsonl",
+      "run_id": "sha256(git_head + iso8601_seconds)[:6]"
+    },
+    "printer_safety": "Doctor never dispatches prints. With --online and an explicit MOONRAKER_URL, printer.reach performs one GET to /server/info.",
+    "robot_docs": "<checkout>/threedp/doctor/ROBOT_DOCS.md"
+  }
+}

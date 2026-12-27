@@ -1,0 +1,12 @@
+{
+  "source": "Synthetic operator observations",
+  "part": "thin curved shell with tall tree support",
+  "observations": [
+    "Layer 1 looked attached from the front. Rear edge hidden.",
+    "At layer 60 the tall branch moved sideways as the nozzle passed.",
+    "At layer 63 a clump of loose filament was visible above the branch.",
+    "After stopping, one branch was loose on the plate. Its base was out of camera view."
+  ],
+  "slicer_excerpt": "Support brim off. Tree branch diameter 2.0 mm. No floating region warnings.",
+  "missing": ["rear footage", "failed branch closeup", "original toolpath"]
+}

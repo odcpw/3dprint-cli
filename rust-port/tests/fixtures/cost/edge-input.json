@@ -1,0 +1,28 @@
+{
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "id": 1,
+      "total_predication": 100,
+      "main_predication": 50,
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "id": 1,
+          "total_used_g": 45.21014404296875,
+          "main_used_g": 45.210147857666016
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "total_predication": 10,
+      "filaments": [
+        {
+          "id": 1,
+          "total_used_g": 2
+        }
+      ]
+    }
+  ]
+}

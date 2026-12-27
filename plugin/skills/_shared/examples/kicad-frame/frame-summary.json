@@ -1,0 +1,121 @@
+{
+ "status": "ok",
+ "board": "<projects>/kf-test-board/kf-test-board.kicad_pcb",
+ "pcbnew_version": "10.0.6",
+ "swig_iterator_shim_applied": true,
+ "dry_run": false,
+ "replaced": null,
+ "outline": {
+  "width_mm": 60.0,
+  "height_mm": 40.0,
+  "corner_radius_mm": 3.0,
+  "line_width_mm": 0.1,
+  "segments": 4,
+  "arcs": 4,
+  "closed": true,
+  "top_left": {
+   "sheet_mm": [
+    100.0,
+    100.0
+   ],
+   "origin_mm": [
+    0.0,
+    40.0
+   ]
+  },
+  "bottom_right": {
+   "sheet_mm": [
+    160.0,
+    140.0
+   ],
+   "origin_mm": [
+    60.0,
+    -0.0
+   ]
+  }
+ },
+ "origin": {
+  "mode": "lower-left",
+  "aux_origin": {
+   "sheet_mm": [
+    100.0,
+    140.0
+   ],
+   "origin_mm": [
+    0.0,
+    -0.0
+   ]
+  },
+  "grid_origin_follows_aux": true
+ },
+ "mounting_holes": [
+  {
+   "ref": "MH1",
+   "drill_mm": 3.2,
+   "pad_mm": 3.2,
+   "plating": "NPTH",
+   "sheet_mm": [
+    105.6,
+    105.6
+   ],
+   "origin_mm": [
+    5.6,
+    34.4
+   ]
+  },
+  {
+   "ref": "MH2",
+   "drill_mm": 3.2,
+   "pad_mm": 3.2,
+   "plating": "NPTH",
+   "sheet_mm": [
+    154.4,
+    105.6
+   ],
+   "origin_mm": [
+    54.4,
+    34.4
+   ]
+  },
+  {
+   "ref": "MH3",
+   "drill_mm": 3.2,
+   "pad_mm": 3.2,
+   "plating": "NPTH",
+   "sheet_mm": [
+    154.4,
+    134.4
+   ],
+   "origin_mm": [
+    54.4,
+    5.6
+   ]
+  },
+  {
+   "ref": "MH4",
+   "drill_mm": 3.2,
+   "pad_mm": 3.2,
+   "plating": "NPTH",
+   "sheet_mm": [
+    105.6,
+    134.4
+   ],
+   "origin_mm": [
+    5.6,
+    5.6
+   ]
+  }
+ ],
+ "verified_after_save": {
+  "edge_cuts_items": 8,
+  "aux_origin_sheet_mm": [
+   100.0,
+   140.0
+  ],
+  "board_bbox_mm": {
+   "width": 60.1,
+   "height": 40.1
+  },
+  "footprints": 4
+ }
+}

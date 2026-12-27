@@ -1,0 +1,86 @@
+solid analytic_support
+facet normal 0 0 0
+outer loop
+vertex -4 -4.2 0
+vertex 4 -3.8 0
+vertex 4 -4.2 0
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -4.2 0
+vertex -4 -3.8 0
+vertex 4 -3.8 0
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -4.2 0.36
+vertex 4 -4.2 0.36
+vertex 4 -3.8 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -4.2 0.36
+vertex 4 -3.8 0.36
+vertex -4 -3.8 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -4.2 0
+vertex 4 -4.2 0
+vertex 4 -4.2 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -4.2 0
+vertex 4 -4.2 0.36
+vertex -4 -4.2 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 4 -4.2 0
+vertex 4 -3.8 0
+vertex 4 -3.8 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 4 -4.2 0
+vertex 4 -3.8 0.36
+vertex 4 -4.2 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 4 -3.8 0
+vertex -4 -3.8 0
+vertex -4 -3.8 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex 4 -3.8 0
+vertex -4 -3.8 0.36
+vertex 4 -3.8 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -3.8 0
+vertex -4 -4.2 0
+vertex -4 -4.2 0.36
+endloop
+endfacet
+facet normal 0 0 0
+outer loop
+vertex -4 -3.8 0
+vertex -4 -4.2 0.36
+vertex -4 -3.8 0.36
+endloop
+endfacet
+endsolid analytic_support

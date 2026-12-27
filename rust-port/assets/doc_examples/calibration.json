@@ -1,0 +1,32 @@
+{
+  "schema": "3dp/calibration/1",
+  "printer": "q2",
+  "material": "pla_generic",
+  "nozzle_mm": 0.4,
+  "process_family": "0.16",
+  "updated": "2026-09-22",
+  "evidence": [
+    "qa/measurement/coupon-2026-09-22-1.json"
+  ],
+  "slicer": {
+    "route": "qidi_studio",
+    "filament_flow_ratio": 0.98,
+    "pressure_advance": 0.042,
+    "xy_contour_compensation": -0.1,
+    "xy_hole_compensation": 0.14,
+    "filament_shrink": "100.2%",
+    "elefant_foot_compensation": 0.15
+  },
+  "klipper": {
+    "pressure_advance": 0.042,
+    "skew_profile": "q2_xy_2026_09"
+  },
+  "fit_defaults_mm": {
+    "press": 0.0,
+    "transition": 0.08,
+    "sliding": 0.2,
+    "free": 0.35,
+    "moving": 0.4
+  },
+  "notes": "Starting values replaced by the tolerance coupon result."
+}

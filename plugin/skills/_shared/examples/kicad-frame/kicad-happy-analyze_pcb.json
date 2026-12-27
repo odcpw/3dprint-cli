@@ -1,0 +1,686 @@
+{
+  "analyzer_type": "pcb",
+  "schema_version": "1.4.0",
+  "kicad_version": "10.0",
+  "file_version": "20260206",
+  "statistics": {
+    "footprint_count": 4,
+    "front_side": 4,
+    "back_side": 0,
+    "smd_count": 0,
+    "tht_count": 4,
+    "copper_layers_used": 0,
+    "copper_layer_names": [],
+    "track_segments": 0,
+    "via_count": 0,
+    "zone_count": 0,
+    "total_track_length_mm": 0,
+    "board_width_mm": 60.0,
+    "board_height_mm": 40.0,
+    "board_area_mm2": 2400.0,
+    "net_count": 0,
+    "routing_complete": true,
+    "unrouted_net_count": 0
+  },
+  "layers": [
+    {
+      "number": 0,
+      "name": "F.Cu",
+      "type": "signal",
+      "alias": null
+    },
+    {
+      "number": 2,
+      "name": "B.Cu",
+      "type": "signal",
+      "alias": null
+    },
+    {
+      "number": 9,
+      "name": "F.Adhes",
+      "type": "user",
+      "alias": "F.Adhesive"
+    },
+    {
+      "number": 11,
+      "name": "B.Adhes",
+      "type": "user",
+      "alias": "B.Adhesive"
+    },
+    {
+      "number": 13,
+      "name": "F.Paste",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 15,
+      "name": "B.Paste",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 5,
+      "name": "F.SilkS",
+      "type": "user",
+      "alias": "F.Silkscreen"
+    },
+    {
+      "number": 7,
+      "name": "B.SilkS",
+      "type": "user",
+      "alias": "B.Silkscreen"
+    },
+    {
+      "number": 1,
+      "name": "F.Mask",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 3,
+      "name": "B.Mask",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 17,
+      "name": "Dwgs.User",
+      "type": "user",
+      "alias": "User.Drawings"
+    },
+    {
+      "number": 19,
+      "name": "Cmts.User",
+      "type": "user",
+      "alias": "User.Comments"
+    },
+    {
+      "number": 21,
+      "name": "Eco1.User",
+      "type": "user",
+      "alias": "User.Eco1"
+    },
+    {
+      "number": 23,
+      "name": "Eco2.User",
+      "type": "user",
+      "alias": "User.Eco2"
+    },
+    {
+      "number": 25,
+      "name": "Edge.Cuts",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 27,
+      "name": "Margin",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 31,
+      "name": "F.CrtYd",
+      "type": "user",
+      "alias": "F.Courtyard"
+    },
+    {
+      "number": 29,
+      "name": "B.CrtYd",
+      "type": "user",
+      "alias": "B.Courtyard"
+    },
+    {
+      "number": 35,
+      "name": "F.Fab",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 33,
+      "name": "B.Fab",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 39,
+      "name": "User.1",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 41,
+      "name": "User.2",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 43,
+      "name": "User.3",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 45,
+      "name": "User.4",
+      "type": "user",
+      "alias": null
+    }
+  ],
+  "setup": {
+    "board_thickness_mm": 1.6,
+    "pad_to_mask_clearance": 0.0,
+    "legacy_teardrops": "no",
+    "allow_soldermask_bridges": "no"
+  },
+  "nets": {},
+  "net_name_to_id": {},
+  "board_outline": {
+    "edge_count": 8,
+    "edges": [
+      {
+        "type": "line",
+        "start": [
+          100.0,
+          137.0
+        ],
+        "end": [
+          100.0,
+          103.0
+        ]
+      },
+      {
+        "type": "line",
+        "start": [
+          103.0,
+          100.0
+        ],
+        "end": [
+          157.0,
+          100.0
+        ]
+      },
+      {
+        "type": "line",
+        "start": [
+          157.0,
+          140.0
+        ],
+        "end": [
+          103.0,
+          140.0
+        ]
+      },
+      {
+        "type": "line",
+        "start": [
+          160.0,
+          103.0
+        ],
+        "end": [
+          160.0,
+          137.0
+        ]
+      },
+      {
+        "type": "arc",
+        "start": [
+          100.0,
+          103.0
+        ],
+        "mid": [
+          100.878679,
+          100.878679
+        ],
+        "end": [
+          103.0,
+          100.0
+        ]
+      },
+      {
+        "type": "arc",
+        "start": [
+          103.0,
+          140.0
+        ],
+        "mid": [
+          100.878679,
+          139.12132
+        ],
+        "end": [
+          100.0,
+          137.0
+        ]
+      },
+      {
+        "type": "arc",
+        "start": [
+          157.0,
+          100.0
+        ],
+        "mid": [
+          159.12132,
+          100.878679
+        ],
+        "end": [
+          160.0,
+          103.0
+        ]
+      },
+      {
+        "type": "arc",
+        "start": [
+          160.0,
+          137.0
+        ],
+        "mid": [
+          159.12132,
+          139.12132
+        ],
+        "end": [
+          157.0,
+          140.0
+        ]
+      }
+    ],
+    "bounding_box": {
+      "min_x": 99.99999999999787,
+      "min_y": 99.99999999999866,
+      "max_x": 160.0,
+      "max_y": 140.00000000000006,
+      "width": 60.0,
+      "height": 40.0
+    },
+    "width_mm": 60.0,
+    "height_mm": 40.0
+  },
+  "component_groups": {
+    "MH": {
+      "count": 4,
+      "references": [
+        "MH1",
+        "MH2",
+        "MH3",
+        "MH4"
+      ]
+    }
+  },
+  "footprints": [
+    {
+      "library": "kbf_MountingHole_3.2mm",
+      "reference": "MH3",
+      "value": "kbf_MountingHole_3.2mm",
+      "mpn": "",
+      "x": 154.4,
+      "y": 134.4,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 1,
+      "board_only": true,
+      "exclude_from_bom": true,
+      "exclude_from_pos": true,
+      "courtyard": {
+        "min_x": 154.4,
+        "min_y": 134.4,
+        "max_x": 156.25,
+        "max_y": 134.4
+      },
+      "footprint": "kbf_MountingHole_3.2mm",
+      "pad_nets": {},
+      "connected_nets": []
+    },
+    {
+      "library": "kbf_MountingHole_3.2mm",
+      "reference": "MH4",
+      "value": "kbf_MountingHole_3.2mm",
+      "mpn": "",
+      "x": 105.6,
+      "y": 134.4,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 1,
+      "board_only": true,
+      "exclude_from_bom": true,
+      "exclude_from_pos": true,
+      "courtyard": {
+        "min_x": 105.6,
+        "min_y": 134.4,
+        "max_x": 107.45,
+        "max_y": 134.4
+      },
+      "footprint": "kbf_MountingHole_3.2mm",
+      "pad_nets": {},
+      "connected_nets": []
+    },
+    {
+      "library": "kbf_MountingHole_3.2mm",
+      "reference": "MH1",
+      "value": "kbf_MountingHole_3.2mm",
+      "mpn": "",
+      "x": 105.6,
+      "y": 105.6,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 1,
+      "board_only": true,
+      "exclude_from_bom": true,
+      "exclude_from_pos": true,
+      "courtyard": {
+        "min_x": 105.6,
+        "min_y": 105.6,
+        "max_x": 107.45,
+        "max_y": 105.6
+      },
+      "footprint": "kbf_MountingHole_3.2mm",
+      "pad_nets": {},
+      "connected_nets": []
+    },
+    {
+      "library": "kbf_MountingHole_3.2mm",
+      "reference": "MH2",
+      "value": "kbf_MountingHole_3.2mm",
+      "mpn": "",
+      "x": 154.4,
+      "y": 105.6,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 1,
+      "board_only": true,
+      "exclude_from_bom": true,
+      "exclude_from_pos": true,
+      "courtyard": {
+        "min_x": 154.4,
+        "min_y": 105.6,
+        "max_x": 156.25,
+        "max_y": 105.6
+      },
+      "footprint": "kbf_MountingHole_3.2mm",
+      "pad_nets": {},
+      "connected_nets": []
+    }
+  ],
+  "tracks": {
+    "segment_count": 0,
+    "arc_count": 0,
+    "width_distribution": {},
+    "layer_distribution": {}
+  },
+  "vias": {
+    "count": 0,
+    "size_distribution": {}
+  },
+  "zones": [],
+  "keepout_zones": [],
+  "connectivity": {
+    "total_nets_with_pads": 0,
+    "routed_nets": 0,
+    "unrouted_count": 0,
+    "routing_complete": true
+  },
+  "net_lengths": [],
+  "power_net_routing": [],
+  "power_net_resolution": {
+    "power": [],
+    "ground": [],
+    "source": "heuristic"
+  },
+  "ground_domains": {
+    "domain_count": 0,
+    "domains": [],
+    "multi_domain_components": []
+  },
+  "silkscreen": {
+    "board_text_count": 0,
+    "refs_visible_on_silk": 4,
+    "refs_hidden_on_silk": 0,
+    "documentation_warnings": [
+      {
+        "type": "missing_board_name",
+        "severity": "suggestion",
+        "message": "No board name or project identifier found in silkscreen text. Consider adding the board name for easy identification."
+      },
+      {
+        "type": "missing_revision",
+        "severity": "warning",
+        "message": "No revision marking found in silkscreen. Add a revision label (e.g., 'Rev A', 'V1.0') to track board versions."
+      }
+    ],
+    "fab_notes_completeness": {
+      "checks": {
+        "ipc_class": false,
+        "surface_finish": false,
+        "board_thickness": false,
+        "copper_weight": false,
+        "solder_mask": false,
+        "material": false
+      },
+      "missing": [
+        "ipc class",
+        "surface finish",
+        "board thickness",
+        "copper weight",
+        "solder mask",
+        "material"
+      ],
+      "completeness_pct": 0,
+      "status": "warning"
+    },
+    "silkscreen_completeness": {
+      "checks": {
+        "revision_marking": false,
+        "board_name": false,
+        "ref_designators_visible": true,
+        "connector_labels": true,
+        "polarity_markers": true
+      },
+      "missing": [
+        "revision marking",
+        "board name"
+      ],
+      "completeness_pct": 60,
+      "status": "warning"
+    }
+  },
+  "board_metadata": {
+    "paper": "A4"
+  },
+  "net_classes": [
+    {
+      "name": "Default",
+      "clearance": 0.2,
+      "track_width": 0.2,
+      "via_diameter": 0.6,
+      "via_drill": 0.3,
+      "diff_pair_width": 0.2,
+      "diff_pair_gap": 0.25
+    }
+  ],
+  "project_settings": {
+    "source": "kf-test-board.kicad_pro",
+    "net_classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25
+      }
+    ],
+    "design_rules": {
+      "min_clearance": 0.0,
+      "min_connection": 0.0,
+      "min_copper_edge_clearance": 0.5,
+      "min_groove_width": 0.0,
+      "min_hole_clearance": 0.25,
+      "min_hole_to_hole": 0.25,
+      "min_microvia_diameter": 0.2,
+      "min_microvia_drill": 0.1,
+      "min_resolved_spokes": 2,
+      "min_silk_clearance": 0.0,
+      "min_text_height": 0.8,
+      "min_text_thickness": 0.08,
+      "min_through_hole_diameter": 0.3,
+      "min_track_width": 0.2,
+      "min_via_annular_width": 0.1,
+      "min_via_diameter": 0.5
+    }
+  },
+  "design_rule_compliance": {
+    "compliant": true,
+    "rules_checked": 1,
+    "rules_source": "kf-test-board.kicad_pro"
+  },
+  "dfm_summary": {
+    "dfm_tier": "standard",
+    "metrics": {
+      "min_drill_mm": 3.2,
+      "board_width_mm": 60.0,
+      "board_height_mm": 40.0
+    },
+    "violation_count": 0
+  },
+  "placement_density": {
+    "board_area_cm2": 24.0,
+    "front_density_per_cm2": 0.2
+  },
+  "findings": [
+    {
+      "total_signal_nets": 0,
+      "nets_with_test_points": 0,
+      "coverage_pct": 100,
+      "test_point_count": 0,
+      "detector": "analyze_test_point_coverage",
+      "rule_id": "TE-001",
+      "category": "testability",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Test point coverage: 0/0 nets (100%)",
+      "description": "0 of 0 signal nets have test points (100% coverage).",
+      "components": [],
+      "nets": [],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Testability",
+        "impact": "ICT accessibility",
+        "standard_ref": ""
+      },
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "pcb:TE-001:3697c9eec308"
+    }
+  ],
+  "assessments": [],
+  "trust_summary": {
+    "total_findings": 1,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 1,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 1,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "summary": {
+    "total_findings": 1,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 1
+    }
+  },
+  "inputs": {
+    "source_files": [
+      "<projects>/kf-test-board/kf-test-board.kicad_pcb"
+    ],
+    "source_hashes": {
+      "<projects>/kf-test-board/kf-test-board.kicad_pcb": "f58cf4d8ab639ae08857c6c18e10ae363a5d0f2177daff37351a26653b5392be"
+    },
+    "run_id": "20260914T212543Z-268163",
+    "config_hash": null,
+    "upstream_artifacts": {}
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "design_intent": {
+    "product_class": "prototype",
+    "ipc_class": 2,
+    "target_market": "hobby",
+    "expected_lifetime_years": 5,
+    "operating_temp_range": [
+      -10,
+      70
+    ],
+    "preferred_passive_size": "0603",
+    "test_coverage_target": 0.85,
+    "approved_manufacturers": [],
+    "confidence": 0.3,
+    "detection_signals": [],
+    "source": {
+      "ipc_class": "auto",
+      "product_class": "auto",
+      "target_market": "auto",
+      "expected_lifetime_years": "auto",
+      "operating_temp_range": "auto",
+      "preferred_passive_size": "auto",
+      "test_coverage_target": "auto",
+      "approved_manufacturers": "auto"
+    }
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 1,
+      "by_severity": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "by_category": {
+        "testability": 1
+      },
+      "top_issues": []
+    },
+    "reviewer": {
+      "total_findings": 0,
+      "by_category": {},
+      "top_issues": []
+    },
+    "manager": {
+      "risk_level": "none",
+      "blocker_count": 0,
+      "warning_count": 0,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "pass",
+        "pre_fab": "pass",
+        "bring_up": "pass"
+      },
+      "one_liner": "No errors or warnings \u2014 all stages ready."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20260914T212543Z-268163"
+  }
+}

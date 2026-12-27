@@ -1,0 +1,175 @@
+# Preparation checks; passing these is not a physical safety certification.
+[gates]
+nonmanifold_edges_max = 0
+islands = 1
+height_tolerance_mm = 0.5
+thickness_min_mm = 0.8
+thickness_p1_mm = 1.2
+faces_max = 1500000
+
+[geometry]
+# Relative to input height, before scaling. Weld coincident UV seam vertices.
+weld_relative_tolerance = 0.0000001
+max_removed_face_fraction = 0.05
+max_removed_voxel_fraction = 0.05
+
+[thickness_estimator]
+seed = 7
+samples = 6000
+origin_offset_mm = 0.001
+self_hit_tolerance_mm = 0.0001
+min_exit_normal_dot = 0.05
+min_valid_samples = 32
+min_valid_fraction = 0.95
+targeted_seed_count = 8
+targeted_samples_per_seed = 8
+targeted_radius_mm = 0.5
+
+[intersection_checker]
+leaf_faces = 128
+max_leaf_faces = 2048
+max_processed_factor = 64
+timeout_s = 120
+diagnostic_pairs = 64
+max_faces = 2000000
+degenerate_height_mm = 0.00000001
+
+# Offline model-island foundation check, not a mechanical or removal simulation.
+[model_island_audit]
+# Screen perimeter turns and free ends beyond four extrusion widths.
+# This is a review threshold, not a PLA strength or bridge span rating.
+max_wall_departure_widths = 4.0
+z_tolerance_mm = 0.025
+max_support_gap_mm = 0.30
+max_bead_width_mm = 2.0
+max_bead_height_mm = 0.8
+cell_mm = 1.0
+segment_step_mm = 1.0
+arc_chord_error_mm = 0.01
+max_lines = 5000000
+max_segments = 15000000
+max_layer_segments = 250000
+max_retained_segments = 500000
+# Bound spatial references as well as native line/arc segments. Long straight
+# paths stay whole; only their index cover scales with path length.
+max_cells_per_segment = 4096
+max_index_entries = 2000000
+max_comparisons = 50000000
+max_findings = 200
+timeout_s = 180
+
+[path_view]
+max_segments = 5000000
+max_layer_segments = 250000
+max_output_bytes = 536870912
+max_lines = 5000000
+timeout_s = 180
+
+[scene]
+export_bounds_tolerance_mm = 0.02
+
+[simulate]
+nozzle_contact_tolerance_mm = 0.03
+# `3dp simulate` risk thresholds. Predictions are uncalibrated until a coupon fit exists (L-33),
+# so a finding here is "look at this region", not "this will fail".
+# An element counts as unsupported when less than this fraction of its footprint rests on material.
+support_fraction_min = 0.25
+# Material deeper below a bead's bottom than this is not support (covers slicer top-Z gaps).
+support_gap_window_mm = 0.35
+# Predicted midspan sag of a two-ended unsupported span.
+bridge_sag_warn_mm = 0.25
+bridge_sag_fail_mm = 1.0
+# Free length of a strand anchored at one end only.
+dangling_warn_mm = 1.0
+dangling_fail_mm = 3.0
+# Unsupported fraction of a partially supported model bead (overhang).
+overhang_warn_unsupported = 0.6
+overhang_fail_unsupported = 0.85
+# Total length of model beads with no anchor at all.
+floating_fail_mm = 0.5
+# Substrate softer than Tg + this margin when the next bead lands on it (detail starts to round) ...
+substrate_soft_margin_c = 10.0
+# ... and reported as a failure above Tg + this margin (the layer below is a soft rubber).
+# This fail margin is for the lumped chain. Private historical observations are not included.
+# For the two-way field the flag is capped at warn until field-specific calibration exists.
+substrate_soft_fail_margin_c = 30.0
+# Interlayer healing degree below which a weld is reported as weak. --thermal lumped ignores reheating
+# by later beads (a lower bound); the field includes it but converges only at a plan cell of about a
+# third of the line. Either way, compare regions rather than read it absolutely.
+weld_warn_healing = 0.3
+# Volumetric flow above the filament max volumetric speed times this factor (the 10 % covers the
+# stadium cross-section approximation). Compared with the commanded flow of each move (filament
+# commanded x filament area / move time), never with the modelled delivered flow.
+flow_warn_factor = 1.1
+# Share of the file's deposited filament the parser must place as segments before a simulation may
+# report a verdict; below it `3dp simulate run` refuses unless --allow-partial-parse is given.
+parse_coverage_min = 0.999
+# Support release (physics.release): bond of a contact patch over the strength of the model feature it
+# holds. At 1 the feature is predicted to break before the support lets go; uncalibrated, so warn early.
+removal_risk_warn = 0.5
+removal_risk_fail = 1.0
+
+[simulate_learning]
+max_parameters = 8
+max_cases = 32
+max_iterations = 8
+max_evaluations = 180
+min_fit_families = 2
+min_validation_families = 2
+max_validation_weighted_rmse = 2.0
+max_validation_regression = 0.0
+max_feature_standardized_error = 3.0
+
+# `3dp model feedback`: located findings of an offline QIDI slice mapped to named features.
+# Screening evidence, not printability. Line-width multiples use the slice's own
+# outer_wall_line_width; support gaps come from the slice's own configuration.
+[model_feedback]
+min_wall_line_widths = 2.0
+thin_probe_line_widths = 4.0
+thin_agreement_tolerance_mm = 0.05
+thin_max_samples = 20000
+thin_max_component_queries = 64
+thin_cluster_link_mm = 2.0
+thin_window_line_widths = 1.5
+thin_gcode_absent_coverage = 0.10
+thin_gcode_partial_coverage = 0.50
+thin_gcode_max_abs_normal_z = 0.7
+thin_max_elapsed_s = 240
+# Sub-printable crease/sheet/contact artefacts (measure::artefact): a witnessed FM09 hit
+# thinner than this is reported under thin_artefacts, not as a thin_wall, unless its
+# G-code width is a thin bead. 0.05 mm is 1/8 of the 0.4 mm nozzle, far below the narrowest
+# bead a Q2 process deposits (run-1 creases read 0.0021-0.0028 mm); 0 disables the class.
+thin_artefact_max_mm = 0.05
+thin_artefact_sheet_max_angle_deg = 15.0
+# Deposited-width scan through each probe: half-length in line widths and sample step.
+thin_width_scan_line_widths = 6.0
+thin_width_step_mm = 0.01
+overhang_min_from_vertical_deg = 45.0
+overhang_min_patch_area_mm2 = 0.5
+overhang_bed_exclusion_mm = 0.1
+island_xy_tolerance_line_widths = 0.5
+island_min_area_mm2 = 0.02
+contact_xy_tolerance_mm = 0.1
+contact_z_tolerance_mm = 0.02
+contact_min_area_mm2 = 0.02
+contact_link_layers = 2
+raster_cell_mm = 0.1
+face_index_cell_mm = 1.0
+face_search_radius_mm = 1.5
+mapping_points_per_finding = 64
+placement_proof_layers = 40
+placement_samples_per_layer = 400
+placement_search_mm = 5.0
+placement_p95_line_widths = 0.5
+placement_median_line_widths = 0.25
+placement_extent_line_widths = 1.5
+placement_bed_z_tolerance_mm = 0.01
+max_gcode_bytes = 1073741824
+max_gcode_lines = 5000000
+max_segments = 8000000
+max_layers = 4000
+max_raster_cells = 16000000
+max_index_entries = 40000000
+max_elapsed_s = 600
+max_findings_per_kind = 200
+reply_findings = 24

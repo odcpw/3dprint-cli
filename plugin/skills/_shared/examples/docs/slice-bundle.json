@@ -1,0 +1,52 @@
+{
+  "schema": "3dp/slice-bundle/1",
+  "created_utc": "2026-09-21T09:12:40Z",
+  "route": "qidi_studio",
+  "slicer_sha256": "6f4ffe89c13b2b5242a8838c447fdeb20b8fd4016bd85af82de719dcce041681",
+  "slicer_bundle_binds": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+  "slicer_version": "QIDI Studio 02.07.02.60",
+  "gcode": {
+    "path": "assets/plate_1.gcode",
+    "sha256": "b3c84bbdb4bcd4f96c01c4dcc530a7f85ffd90e7e4ad7264943ca56a4301188c"
+  },
+  "source_model": {
+    "path": "assets/base.stl",
+    "sha256": "422d07615ddb97c983e127d89494692dc3683a4d70d550e194d439f8f420f9df"
+  },
+  "grams": 41.2,
+  "time_s": 9240,
+  "layer_height": 0.16,
+  "bbox_mm": [
+    100.0,
+    70.0,
+    30.0
+  ],
+  "print_start": {
+    "bed": 60,
+    "hotend": 220,
+    "chamber": 0,
+    "source": "print_start"
+  },
+  "notes": "Normalised by 3dp slice from the route's own raw output, which stays in the attempt directory as an input and is never gate evidence on its own. slicer_sha256 is the 372-byte wrapper QIDI_STUDIO points at, which is what slicer_bundle_binds names; the 130 MB asset it execs is d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8 per its own SHA256SUMS. Which of the two becomes canonical is open decision 2 of docs/SKILLS_DESIGN.md §12.",
+  "input_profiles": [
+    {
+      "path": "assets/machine.json",
+      "role": "machine",
+      "sha256": "18e881318164d1004ed2297dddc9e3442007a792ff8e5cd9d1791258ce0c8c2a"
+    },
+    {
+      "path": "assets/process.json",
+      "role": "process",
+      "sha256": "2b0479c562f4597588727afea78e716b1ecb481f56aa3d2f7e4723c861dfa71a"
+    },
+    {
+      "path": "assets/filament.json",
+      "role": "filament",
+      "sha256": "475a2ded624c02621acf1bc190f423eca0936962e5709c93a4c10a039a026763",
+      "material": {
+        "name": "Generic PLA white",
+        "type": "PLA"
+      }
+    }
+  ]
+}

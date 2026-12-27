@@ -1,0 +1,57 @@
+# Intake only. The record is qa/measurement/<id>.json.
+# Rendered by the request step of
+# <checkout>/skills/_shared/references/measurement-entry.md
+# and read back to the operator in its own message before measurement.json was written.
+# This file is not one of the 3dp schemas and is never cited as evidence on its
+# own; it is cited by the measurement's readback {path, sha256, confirmed_utc}.
+id        = "coupon-2026-09-22-1"
+design_id = "coupon-plate"
+cad_rev   = "v3"
+stage     = "after-removal"
+ambient_c = 21.5
+instrument = { tool = "digital_caliper", resolution_mm = 0.01, zeroed = true }
+
+[[feature]]
+id          = "outer_x_20"
+kind        = "outer"
+axis        = "X"
+nominal_mm  = 20.0
+where       = "mid-height"
+measured_mm = [20.14, 20.15, 20.13]
+note        = ""
+
+[[feature]]
+id          = "outer_x_100"
+kind        = "outer"
+axis        = "X"
+nominal_mm  = 100.0
+where       = "mid-height"
+measured_mm = [100.30, 100.31, 100.29]
+note        = ""
+
+[[feature]]
+id          = "hole_a"
+kind        = "hole"
+axis        = "XY"
+nominal_mm  = 8.0
+where       = "mid-depth, twice at 90 degrees"
+measured_mm = [7.72, 7.73]
+note        = ""
+
+[[feature]]
+id          = "hole_b"
+kind        = "hole"
+axis        = "XY"
+nominal_mm  = 16.0
+where       = "mid-depth, twice at 90 degrees"
+measured_mm = [15.70, 15.71]
+note        = ""
+
+[[feature]]
+id          = "elephant_foot"
+kind        = "derived"
+axis        = "X"
+nominal_mm  = 20.0
+where       = "0.3-0.5 mm above the bed, across X"
+measured_mm = [20.38]
+note        = "single reading; derived against outer_x_20 at mid-height"

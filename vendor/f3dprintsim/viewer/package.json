@@ -1,0 +1,12 @@
+{
+  "name": "f3dprintsim-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild project.js --bundle --minify --format=iife --outfile=project-viewer.js && esbuild preprint.js --bundle --minify --format=iife --outfile=preprint-viewer.js",
+    "build:preprint": "esbuild preprint.js --bundle --minify --format=iife --outfile=preprint-viewer.js",
+    "test": "node --test mesh-data.test.js playback-data.test.js material-patch-data.test.js"
+  },
+  "dependencies": { "three": "0.186.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

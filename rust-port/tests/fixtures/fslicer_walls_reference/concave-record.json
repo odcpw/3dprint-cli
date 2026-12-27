@@ -1,0 +1,292 @@
+{
+  "schema": "3dp/1",
+  "command": "slice",
+  "ok": true,
+  "created_utc": "2026-09-27T02:26:36Z",
+  "route": "qidi_studio",
+  "project": "<projects>/fslicer-wall-concave-v2-20260927",
+  "label": "classic-reference",
+  "attempt": "0001-classic-reference",
+  "model": {
+    "path": "<projects>/fslicer-wall-concave-v2-20260927/cad/concave.3mf",
+    "sha256": "06e6a90f93482cf5e6b43b4e86241de973b451a85b4faf45d39900fda2fcdcd4"
+  },
+  "kernel": {
+    "script": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/slice-q2.sh",
+    "argv": [
+      "<projects>/fslicer-wall-concave-v2-20260927/cad/concave.3mf",
+      "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference",
+      "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+      "<checkout>/profiles/qidi-q2/filament-generic-pla.json"
+    ],
+    "env": {
+      "QIDI_STUDIO": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+      "MACHINE": "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+      "ARRANGE": "0",
+      "ENSURE_ON_BED": "0"
+    },
+    "exit_code": 0,
+    "execution": {
+      "argv": [
+        "/usr/bin/env",
+        "QIDI_STUDIO=/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+        "MACHINE=<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+        "ARRANGE=0",
+        "ENSURE_ON_BED=0",
+        "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel/slice-q2.sh",
+        "<projects>/fslicer-wall-concave-v2-20260927/cad/concave.3mf",
+        "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference",
+        "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+        "<checkout>/profiles/qidi-q2/filament-generic-pla.json"
+      ],
+      "exit_code": 0,
+      "log": "<projects>/fslicer-wall-concave-v2-20260927/print/.kernel-runs/0001-classic-reference-239ef7f802bf4fb29542ec11f6870e43.log",
+      "seconds": 0.202,
+      "limits": {
+        "memory_gib": 4.0,
+        "timeout_s": 300,
+        "swap": false
+      },
+      "timed_out": false
+    },
+    "execution_record": {
+      "path": "<projects>/fslicer-wall-concave-v2-20260927/print/.kernel-runs/0001-classic-reference-239ef7f802bf4fb29542ec11f6870e43-execution.json",
+      "sha256": "7b2db267ba5b050b21673513b0ea965ccb553aa31052283f3818658962b2ef04"
+    },
+    "execution_log": {
+      "path": "<projects>/fslicer-wall-concave-v2-20260927/print/.kernel-runs/0001-classic-reference-239ef7f802bf4fb29542ec11f6870e43.log",
+      "sha256": "f6877989744919246e3ffb7f3beb8c9de69389af04c5a3cd9ea98ea21975e0a5"
+    }
+  },
+  "recorder": {
+    "argv": [
+      "slice",
+      "--project",
+      "<projects>/fslicer-wall-concave-v2-20260927",
+      "--model",
+      "<projects>/fslicer-wall-concave-v2-20260927/cad/concave.3mf",
+      "--label",
+      "classic-reference",
+      "--route",
+      "qidi",
+      "--process",
+      "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+      "--filaments",
+      "<checkout>/profiles/qidi-q2/filament-generic-pla.json",
+      "--machine",
+      "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+      "--preserve-assembly",
+      "--kernel-dir",
+      "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel"
+    ],
+    "kernel_dir": "<checkout>/assets/fslicer/artifacts/runtime-v2/kernel",
+    "validate_doc": null
+  },
+  "grams": 0.112,
+  "time_s": 95,
+  "time_basis": "total_estimated",
+  "layer_height": 0.16,
+  "bbox_mm": [
+    8,
+    8,
+    2
+  ],
+  "filaments": [
+    {
+      "id": 1,
+      "used_g": 0.112
+    }
+  ],
+  "filament_changes": 0,
+  "switching_analysis": {
+    "filament_changes": 0,
+    "total_g": 0.112415,
+    "model_and_support_g": 0.112415,
+    "overhead_g": 0.0,
+    "time_s": 95.117867,
+    "preparation_and_flush_tower_s": 79.602806,
+    "flush_s": 35.0,
+    "prime_tower_s": null,
+    "time_basis": "total_estimated",
+    "overhead_percent_of_total": 0.0,
+    "purge_only_g": null,
+    "support_only_g": null,
+    "all_discarded_g": null,
+    "measurement_basis": "QIDI slicer estimates, not measured physical consumption",
+    "material_scope": "main_used_g includes model AND supports. overhead_g = total - main; not purge-only or all discarded material. Support/purge/tower grams are not separately available from this report. Negative remainders within two float32 ULPs are reported as zero; raw estimates are retained.",
+    "time_scope": "Flush and Prime tower are subsets of total time. Total minus main also includes preparation; it is not pure switching time.",
+    "plates": [
+      {
+        "plate_id": 1,
+        "filaments": [
+          {
+            "id": 1,
+            "total_g": 0.112415,
+            "model_and_support_g": 0.112415,
+            "overhead_g": 0.0
+          }
+        ],
+        "filament_changes": 0,
+        "total_g": 0.112415,
+        "model_and_support_g": 0.112415,
+        "overhead_g": 0.0,
+        "time_s": 95.117867,
+        "preparation_and_flush_tower_s": 79.602806,
+        "flush_s": 35.0,
+        "prime_tower_s": null
+      }
+    ]
+  },
+  "triangles": 20,
+  "warning": "",
+  "raw": {
+    "qidi_result": {
+      "path": "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference/result.json",
+      "sha256": "f8eed6dc0f7bb0d827796742d4906f31253a15b23731d730162fe749e4210266"
+    },
+    "threemf": {
+      "path": "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference/concave.3mf",
+      "sha256": "c0d3913b375ee7d7462e281819f2f8b4c530f3cf851c11bd8c2009bbc3930ea1"
+    },
+    "slicer_log": {
+      "path": "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference/slicer.log",
+      "sha256": "989b3d99459a08e135e925b7c87cf002b7f6537ba112e368ba643214ef3b273f"
+    }
+  },
+  "slicer_path": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage",
+  "slicer_sha256": "6f4ffe89c13b2b5242a8838c447fdeb20b8fd4016bd85af82de719dcce041681",
+  "slicer_asset_sha256": "d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8",
+  "slicer_asset": {
+    "file": "QIDIStudio_v02.07.02.60_Ubuntu24.AppImage",
+    "sha256": "d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8",
+    "source": "/home/user/.local/opt/qidi-studio/2.07.02.60/SHA256SUMS",
+    "resolved_path": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio_v02.07.02.60_Ubuntu24.AppImage",
+    "sha256_verified": null
+  },
+  "binds_field": "slicer_sha256",
+  "slicer_bundle_binds": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage (372-byte launcher, not the AppImage; SHA256SUMS asset QIDIStudio_v02.07.02.60_Ubuntu24.AppImage is d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8)",
+  "slicer_version": "QIDIStudio 02.07.02.60",
+  "print_start": {
+    "bed": 45,
+    "hotend": 220,
+    "chamber": 0,
+    "source": "print_start",
+    "chamber_source": "explicit"
+  },
+  "slicer_diagnostics": {
+    "summary_warning": "",
+    "log_available": true,
+    "log_warning_count": 4,
+    "support_warning_count": 0,
+    "log_warnings": [
+      {
+        "line": 4,
+        "message": "cli mode, Current QIDIStudio Version 02.07.02.60",
+        "support_related": false
+      },
+      {
+        "line": 66,
+        "message": "file /home/user/.local/opt/qidi-studio/2.07.02.60/squashfs-root/resources/profiles/QDT/cli_config.json not exist.",
+        "support_related": false
+      },
+      {
+        "line": 71,
+        "message": "no filament colors found in projects",
+        "support_related": false
+      },
+      {
+        "line": 158,
+        "message": "tree support default to organic support",
+        "support_related": false
+      }
+    ],
+    "truncated": false
+  },
+  "process": "<checkout>/assets/fslicer/profiles/wall-reference-qidi.json",
+  "filaments_requested": [
+    "<checkout>/profiles/qidi-q2/filament-generic-pla.json"
+  ],
+  "machine": "<checkout>/profiles/qidi-q2/machine-q2-0.4.json",
+  "gates": [
+    {
+      "id": "painted_input",
+      "ok": true,
+      "detail": "no painted input discarded"
+    },
+    {
+      "id": "bed_fit",
+      "ok": true,
+      "detail": "[8,8,2] against [270,270,256]"
+    },
+    {
+      "id": "zero_filament",
+      "ok": true,
+      "detail": "0.112 g"
+    },
+    {
+      "id": "preheat_before_start",
+      "ok": true,
+      "detail": "source \"print_start\""
+    },
+    {
+      "id": "end_macro_missing",
+      "ok": true,
+      "detail": "PRINT_END present"
+    },
+    {
+      "id": "box_mapping_declared",
+      "ok": true,
+      "detail": "single-tool job"
+    },
+    {
+      "id": "provenance_recorded",
+      "ok": true,
+      "detail": "binds \"slicer_sha256\": \"/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage (372-byte launcher, not the AppImage; SHA256SUMS asset QIDIStudio_v02.07.02.60_Ubuntu24.AppImage is d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8)\""
+    }
+  ],
+  "summary": {
+    "path": "<projects>/fslicer-wall-concave-v2-20260927/print/0001-classic-reference/summary.json",
+    "sha256": "8652b05a3e7c8416cb93f9ade7d1651979cceccd5ebb94af6d1cf3a62b4a4812"
+  },
+  "validation": {
+    "ok": true,
+    "known": true,
+    "exit_code": 0,
+    "document": {
+      "schema": "3dp/slice-bundle/1",
+      "created_utc": "2026-09-27T02:26:36Z",
+      "route": "qidi_studio",
+      "slicer_sha256": "6f4ffe89c13b2b5242a8838c447fdeb20b8fd4016bd85af82de719dcce041681",
+      "slicer_bundle_binds": "/home/user/.local/opt/qidi-studio/2.07.02.60/QIDIStudio.AppImage (372-byte launcher, not the AppImage; SHA256SUMS asset QIDIStudio_v02.07.02.60_Ubuntu24.AppImage is d47d2b2c8dd5f16d48f8a21ba25420fd66adf56b0008ccb5448772534b3cb1e8)",
+      "gcode": {
+        "path": "plate_1.gcode",
+        "sha256": "dad8d7d47ac697f824d0b3212f9fda794b00456b556ec4a277395aaf035ceb48"
+      },
+      "source_model": {
+        "path": "../../cad/concave.3mf",
+        "sha256": "06e6a90f93482cf5e6b43b4e86241de973b451a85b4faf45d39900fda2fcdcd4"
+      },
+      "grams": 0.112,
+      "time_s": 95,
+      "layer_height": 0.16,
+      "time_basis": "total_estimated",
+      "filament_changes": 0,
+      "bbox_mm": [
+        8,
+        8,
+        2
+      ],
+      "print_start": {
+        "bed": 45,
+        "hotend": 220,
+        "chamber": 0,
+        "source": "print_start"
+      },
+      "notes": "Normalised by 3dp slice from the qidi_studio route's raw output, retained in this directory. time_s is total_estimated. chamber_source \"explicit\". Full run record: slice-record.json. bbox_mm is the source-mesh extents from the pre-slice probe: QIDI reported no per-object boxes.",
+      "slicer_version": "QIDIStudio 02.07.02.60"
+    },
+    "gates_unmet": [],
+    "artifacts_unresolved": [],
+    "error": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "modelled": [
+    "print-order timing from commanded feeds, accelerations and Klipper junction speeds; unknown macro durations remain explicit gaps",
+    "nozzle pressure from Cross-WLF melt flow through barrel, cone and orifice; melt-path compliance; Klipper pressure advance",
+    "what actually leaves the nozzle: start and stop lag, corner and seam volume, ooze during travels and stops, strings over air",
+    "filament heating in the hot end as plug flow with a convective wall (Graetz): mixing-cup melt temperature falls with flow",
+    "bead cross-section from the delivered volume: squished, starved or free strand",
+    "corner fill of neighbouring beads from squeeze flow and surface-tension coalescence",
+    "support of each bead by the layers below within a Z window, and side contact in its own layer",
+    "two-way heat conduction through the growing part (thermal field): reheating of every bead by the beads laid on and beside it, c_p(T) and k(T) with the glass step, edge/face convection, radiation, the bed",
+    "lumped strand cooling of free strands (bridges, droop): forced + natural convection of a cylinder",
+    "Cross-WLF zero-shear viscosity; viscous beam and taut-string sag of spans, cantilever droop of free ends",
+    "non-isothermal reptation healing at each interlayer interface over its whole history (reheating included)",
+    "toolhead ringing under the input shaper, and shaper corner smoothing, on outer walls",
+    "support release: bond of each contact (strand reach across the top-Z gap, healing) against the weakest section of the model feature it holds; skin tear; support/wall side clearance; nubs",
+    "thermal shrink from Tg; per-part curl from the eigenstrain each bead locked in at vitrification (whole plate only)",
+    "published/archived Q2 motion limits; timelapse disabled is an explicit no-op session assumption, not a job-duration fit",
+    "first-layer bead section from a specified physical Z offset, with material volume conserved",
+    "optional delayed recoverable extrusion storage; entrance loss as a fitted equivalent nozzle length",
+    "optional directional, depth-decaying forced side convection with geometric jet shielding",
+    "completed viscous strand settlement changes support reach for later layers; geometric nozzle interference",
+    "declared beam load cases from deposited sections, optional measured anisotropic moduli and Maxwell creep",
+    "adhesion driving energy compared with an explicitly supplied interface fracture energy; no inferred adhesion value"
+  ],
+  "not_modelled": [
+    "bulk remelting, large deformation and free-surface flow of reheated supported material; heat transport alone does not predict a molten shape",
+    "sub-cell thermal gradients (a plan cell holds several beads; welds read about 0.04 low at the default cell)",
+    "full airflow CFD, recirculation and measured Q2 jet parameters; optional directional cooling is a reduced model",
+    "pretension from drawing and bridge flow below 1 (the taut-string sag assumes zero initial slack and zero pretension)",
+    "stiffening of a bridge by fusion with its neighbouring strands",
+    "measured Q2 viscoelastic storage and entrance coefficients; die swell of supported beads",
+    "curling of overhang edges, residual stress, anisotropic shrinkage, crystallisation, moisture, pigment effects",
+    "spatial bed roughness/contamination, a measured adhesion law and spatial Z-offset/mesh errors",
+    "stochastic string shapes (strings are placed where predicted, drawn straight with a small sag)",
+    "the pull direction, tool access and load sharing when a support is removed (the weakest axis is assumed)",
+    "coupled crack-growth/contact and thermal stress relaxation during deposition (warp remains a driving estimate)",
+    "direction-dependent bead surfaces (alternate top lines that look different)",
+    "general 3-D fracture/strength, large-deformation contact, support-tree buckling and impact; beam cases require explicit scope"
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "gcode": "G90\nG1 X1 F60\nG1 X2 F60\nG1 X3 F60\n",
+  "events": [
+    {
+      "kind": "run_start",
+      "payload": {
+        "initial_state": {
+          "configfile": {
+            "settings": {
+              "printer": {
+                "max_accel": 4000
+              }
+            }
+          }
+        }
+      },
+      "printer_eventtime_s": null
+    },
+    {
+      "kind": "status_snapshot",
+      "payload": {
+        "print_stats": {
+          "state": "printing",
+          "info": {
+            "current_layer": 1
+          }
+        },
+        "virtual_sdcard": {
+          "file_position": 4
+        },
+        "extruder": {
+          "temperature": 201.23456
+        },
+        "fan": {
+          "speed": 0.2
+        }
+      },
+      "printer_eventtime_s": 100.0
+    },
+    {
+      "kind": "status_delta",
+      "payload": {
+        "print_stats": {
+          "state": "paused"
+        },
+        "virtual_sdcard": {
+          "file_position": 16
+        }
+      },
+      "printer_eventtime_s": 101.0
+    },
+    {
+      "kind": "status_delta",
+      "payload": {
+        "print_stats": {
+          "state": "printing"
+        },
+        "virtual_sdcard": {
+          "file_position": 27
+        },
+        "extruder": {
+          "temperature": 202.5
+        }
+      },
+      "printer_eventtime_s": 104.0
+    },
+    {
+      "kind": "status_delta",
+      "payload": {
+        "print_stats": {
+          "state": "complete"
+        },
+        "virtual_sdcard": {
+          "file_position": 34
+        }
+      },
+      "printer_eventtime_s": 105.0
+    }
+  ],
+  "expected": {
+    "rows": [
+      {
+        "time_s": 0.0,
+        "values": {
+          "nozzle_c": 201.23456,
+          "part_fan": 0.2
+        },
+        "state": "printing",
+        "layer": 1,
+        "session": "session-reference",
+        "seq": 2
+      },
+      {
+        "time_s": 1.0,
+        "values": {
+          "nozzle_c": 201.23456,
+          "part_fan": 0.2
+        },
+        "state": "paused",
+        "layer": 1,
+        "session": "session-reference",
+        "seq": 3
+      },
+      {
+        "time_s": 4.0,
+        "values": {
+          "nozzle_c": 202.5,
+          "part_fan": 0.2
+        },
+        "state": "printing",
+        "layer": 1,
+        "session": "session-reference",
+        "seq": 4
+      },
+      {
+        "time_s": 5.0,
+        "values": {
+          "nozzle_c": 202.5,
+          "part_fan": 0.2
+        },
+        "state": "complete",
+        "layer": 1,
+        "session": "session-reference",
+        "seq": 5
+      }
+    ],
+    "anchors": [
+      {
+        "byte": 4,
+        "time_s": 0.0
+      },
+      {
+        "byte": 16,
+        "time_s": 1.0
+      },
+      {
+        "byte": 27,
+        "time_s": 4.0
+      },
+      {
+        "byte": 34,
+        "time_s": 5.0
+      }
+    ],
+    "pauses": [
+      [
+        1.0,
+        4.0
+      ]
+    ],
+    "gaps": [],
+    "configuration": {
+      "printer": {
+        "max_accel": 4000
+      }
+    },
+    "report": {
+      "schema": "3dp/replay/1",
+      "run": "run-reference",
+      "capture_quality": {},
+      "samples": 4,
+      "progress_anchors": 4,
+      "aligned_moves": 0,
+      "extrapolated_moves": 0,
+      "pauses_s": [
+        [
+          1.0,
+          4.0
+        ]
+      ],
+      "max_alignment_interval_s": 0.0,
+      "gaps": [],
+      "recorded_configuration": {
+        "printer": {
+          "max_accel": 4000
+        }
+      },
+      "basis": "Native eventtime, sampled file bytes and nominal kinematics between anchors; sample-held sensors.",
+      "limitations": [
+        "File position is queued/read progress, not executed or measured position.",
+        "Pause transitions are sample bounded; a pause inside one move is placed at its end.",
+        "Heater temperature is not bead temperature; fan PWM is not measured air speed.",
+        "Replay is retrospective diagnosis, never a before-print validation prediction."
+      ]
+    }
+  }
+}

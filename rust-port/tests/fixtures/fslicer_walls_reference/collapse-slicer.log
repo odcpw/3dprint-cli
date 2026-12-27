@@ -1,0 +1,229 @@
+[2026-09-27 04:26:36.854998] [0x00007c2e019cbcc0] [info]    Platform: Linux
+[2026-09-27 04:26:36.855533] [0x00007c2e019cbcc0] [info]    finished setup params, argc=19
+
+[2026-09-27 04:26:36.855571] [0x00007c2e019cbcc0] [warning] cli mode, Current QIDIStudio Version 02.07.02.60
+[2026-09-27 04:26:36.855575] [0x00007c2e019cbcc0] [info]    Will start to read model file now, file count :1
+
+[2026-09-27 04:26:36.855584] [0x00007c2e019cbcc0] [info]    allow_multicolor_oneplate 1, allow_rotations 1 skip_modified_gcodes 0 avoid_extrusion_cali_region 0 loaded_filament_ids size 0, clone_objects size 0, skip_useless_pick 1, allow_newer_file 0, allow_mix_temp 0
+[2026-09-27 04:26:36.855588] [0x00007c2e019cbcc0] [info]    plate_to_slice=0, normative_check=1, use_first_fila_as_default=0
+[2026-09-27 04:26:36.855593] [0x00007c2e019cbcc0] [info]    read model file:<projects>/fslicer-wall-collapse-v2-20260927/cad/collapse.3mf
+
+[2026-09-27 04:26:36.855609] [0x00007c2e019cbcc0] [info]    model 0x7ffc01b088a0, id 3, backup_path empty, set to 04_26_36#2227483#3
+[2026-09-27 04:26:36.855617] [0x00007c2e019cbcc0] [info]    create /3D/Objects in 04_26_36#2227483#3
+[2026-09-27 04:26:36.855638] [0x00007c2e019cbcc0] [info]    create /Metadata in 04_26_36#2227483#3
+[2026-09-27 04:26:36.855644] [0x00007c2e019cbcc0] [info]    create /lock.txt in 04_26_36#2227483#3
+[2026-09-27 04:26:36.855664] [0x00007c2e019cbcc0] [info]    _load_model_from_file:1734import 3mf IMPORT_STAGE_OPEN, m_load_restore=0
+
+[2026-09-27 04:26:36.855672] [0x00007c2e019cbcc0] [info]    _load_model_from_file:1770import 3mf IMPORT_STAGE_READ_FILES
+
+[2026-09-27 04:26:36.855773] [0x00007c2e019cbcc0] [info]    _load_model_from_file:1927extract 1th file 3dmodel.model, total=3
+[2026-09-27 04:26:36.855777] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2032, 3D/3dmodel.model skipped, already parsed or a directory or not supported
+
+[2026-09-27 04:26:36.855780] [0x00007c2e019cbcc0] [info]    _load_model_from_file:1927extract 2th file [Content_Types].xml, total=3
+[2026-09-27 04:26:36.855783] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2032, [Content_Types].xml skipped, already parsed or a directory or not supported
+
+[2026-09-27 04:26:36.855786] [0x00007c2e019cbcc0] [info]    _load_model_from_file:1927extract 3th file .rels, total=3
+[2026-09-27 04:26:36.855789] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2032, _rels/.rels skipped, already parsed or a directory or not supported
+
+[2026-09-27 04:26:36.855792] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2042, found 3mf from other vendor, split as instance
+[2026-09-27 04:26:36.855795] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2084, process group colors, size 0
+
+[2026-09-27 04:26:36.855797] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2106, begin to assemble objects, size 2
+
+[2026-09-27 04:26:36.855803] [0x00007c2e019cbcc0] [debug]   _generate_volumes_new: line 5094, subobject_id 1, shared_mesh_id 1
+[2026-09-27 04:26:36.855938] [0x00007c2e019cbcc0] [debug]   _generate_volumes_new: line 5094, subobject_id 2, shared_mesh_id 2
+[2026-09-27 04:26:36.855999] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2313import 3mf IMPORT_STAGE_LOADING_PLATES, m_plater_data size 0, m_backup_path 04_26_36#2227483#3
+
+[2026-09-27 04:26:36.856003] [0x00007c2e019cbcc0] [info]    _load_model_from_file:2429import 3mf IMPORT_STAGE_FINISH
+
+[2026-09-27 04:26:36.856020] [0x00007c2e019cbcc0] [info]    object collapse, id :5, from stl or other 3mf
+
+[2026-09-27 04:26:36.856023] [0x00007c2e019cbcc0] [info]    object witness-square, id :9, from stl or other 3mf
+
+[2026-09-27 04:26:36.856027] [0x00007c2e019cbcc0] [info]    run:before load settings, file count=2
+
+[2026-09-27 04:26:36.856034] [0x00007c2e019cbcc0] [info]    operator():load setting file <checkout>/profiles/qidi-q2/machine-q2-0.4.json, with rule 1
+
+[2026-09-27 04:26:36.856234] [0x00007c2e019cbcc0] [info]    no substitutions performed from file <checkout>/profiles/qidi-q2/machine-q2-0.4.json
+
+[2026-09-27 04:26:36.856244] [0x00007c2e019cbcc0] [info]    loaded machine config <checkout>/profiles/qidi-q2/machine-q2-0.4.json, type Q2 0.4 nozzle, name system, inherits Q2 0.4 nozzle, printer_model_id 
+[2026-09-27 04:26:36.856254] [0x00007c2e019cbcc0] [info]    operator():load setting file <checkout>/assets/fslicer/profiles/wall-reference-qidi.json, with rule 1
+
+[2026-09-27 04:26:36.856519] [0x00007c2e019cbcc0] [info]    no substitutions performed from file <checkout>/assets/fslicer/profiles/wall-reference-qidi.json
+
+[2026-09-27 04:26:36.856526] [0x00007c2e019cbcc0] [info]    loaded process config <checkout>/assets/fslicer/profiles/wall-reference-qidi.json, type FS05 classic fixed-width reference, name system, inherits FS05 classic fixed-width reference
+[2026-09-27 04:26:36.856530] [0x00007c2e019cbcc0] [info]    operator():load setting file <checkout>/profiles/qidi-q2/filament-generic-pla.json, with rule 1
+
+[2026-09-27 04:26:36.856726] [0x00007c2e019cbcc0] [info]    no substitutions performed from file <checkout>/profiles/qidi-q2/filament-generic-pla.json
+
+[2026-09-27 04:26:36.856732] [0x00007c2e019cbcc0] [info]    loaded filament 1 from file <checkout>/profiles/qidi-q2/filament-generic-pla.json, type system, name Generic PLA @Qidi Q2 0.4 nozzle, inherits 
+[2026-09-27 04:26:36.856737] [0x00007c2e019cbcc0] [info]    current printer , new printer Q2 0.4 nozzle, current process , new process FS05 classic fixed-width reference
+[2026-09-27 04:26:36.856739] [0x00007c2e019cbcc0] [info]    current printer inherits , new printer inherits Q2 0.4 nozzle, current process inherits , new process inherits FS05 classic fixed-width reference
+[2026-09-27 04:26:36.856742] [0x00007c2e019cbcc0] [info]    index 0, new print compatible printer Q2 0.4 nozzle
+[2026-09-27 04:26:36.856745] [0x00007c2e019cbcc0] [info]    new printer Q2 0.4 nozzle, inherited from Q2 0.4 nozzle, new process FS05 classic fixed-width reference, inherited from FS05 classic fixed-width reference ,compatible 1
+[2026-09-27 04:26:36.856750] [0x00007c2e019cbcc0] [info]    update printer config to newest, different size 0, different_settings: 
+[2026-09-27 04:26:36.856760] [0x00007c2e019cbcc0] [info]    update_full_config: config keys count 91
+[2026-09-27 04:26:36.856798] [0x00007c2e019cbcc0] [info]    load a new printer, update all the keys, different_settings: 
+[2026-09-27 04:26:36.856802] [0x00007c2e019cbcc0] [info]    check printer cli safe params, current_printer_name , new_printer_name Q2 0.4 nozzle, printer_model Q2
+[2026-09-27 04:26:36.856805] [0x00007c2e019cbcc0] [info]    line 3432 , will parse file /home/user/.local/opt/qidi-studio/2.07.02.60/squashfs-root/resources/profiles/QDT/cli_config.json
+[2026-09-27 04:26:36.856808] [0x00007c2e019cbcc0] [warning] file /home/user/.local/opt/qidi-studio/2.07.02.60/squashfs-root/resources/profiles/QDT/cli_config.json not exist.
+[2026-09-27 04:26:36.856812] [0x00007c2e019cbcc0] [info]    update process config to newest, different size 0, different_settings: 
+[2026-09-27 04:26:36.856821] [0x00007c2e019cbcc0] [info]    update_full_config: config keys count 185
+[2026-09-27 04:26:36.856904] [0x00007c2e019cbcc0] [info]    load a new process, update all the keys, different_settings: 
+[2026-09-27 04:26:36.856918] [0x00007c2e019cbcc0] [info]    update filament 1's config to newest, different size 0, name Generic PLA @Qidi Q2 0.4 nozzle, different_settings 
+[2026-09-27 04:26:36.856977] [0x00007c2e019cbcc0] [warning] no filament colors found in projects
+[2026-09-27 04:26:36.856979] [0x00007c2e019cbcc0] [info]    total 1 models, 0 objects
+
+[2026-09-27 04:26:36.857494] [0x00007c2e019cbcc0] [info]    4318, remove_wrapping_detect 0, old value 0
+[2026-09-27 04:26:36.857526] [0x00007c2e019cbcc0] [debug]   set_index: plate_id update from 1970435192 to 0
+[2026-09-27 04:26:36.857529] [0x00007c2e019cbcc0] [debug]   set_index: plate_id update from 28376776 to 1
+[2026-09-27 04:26:36.857537] [0x00007c2e019cbcc0] [info]    translate_old 0, shrink_to_new_bed 0, old bed size {270, 270, 256}
+[2026-09-27 04:26:36.857543] [0x00007c2e019cbcc0] [info]    reset_size:before size: plate_width 0, plate_depth 0, plate_height 0
+[2026-09-27 04:26:36.857545] [0x00007c2e019cbcc0] [info]    reset_size:after size: plate_width 270, plate_depth 270, plate_height 256
+[2026-09-27 04:26:36.857551] [0x00007c2e019cbcc0] [info]    set_pos_and_size: plate_id 0, before, origin {0,0,0}, plate_width 0, plate_depth 0, plate_height 0
+[2026-09-27 04:26:36.857554] [0x00007c2e019cbcc0] [info]    set_pos_and_size: with_instance_move 0, after, origin {0,0,0}, plate_width 270, plate_depth 270, plate_height 256
+[2026-09-27 04:26:36.857558] [0x00007c2e019cbcc0] [info]    update_slice_result_valid_state: plate 0 , update slice result from 0 to 0
+[2026-09-27 04:26:36.857562] [0x00007c2e019cbcc0] [info]    set_pos_and_size: plate_id 1, before, origin {0,0,0}, plate_width 0, plate_depth 0, plate_height 0
+[2026-09-27 04:26:36.857565] [0x00007c2e019cbcc0] [info]    set_pos_and_size: with_instance_move 0, after, origin {324,0,0}, plate_width 270, plate_depth 270, plate_height 256
+[2026-09-27 04:26:36.857568] [0x00007c2e019cbcc0] [info]    update_slice_result_valid_state: plate 0 , update slice result from 0 to 0
+[2026-09-27 04:26:36.857578] [0x00007c2e019cbcc0] [info]    will start transforms, commands count 1
+
+[2026-09-27 04:26:36.857580] [0x00007c2e019cbcc0] [info]    process transform arrange
+
+[2026-09-27 04:26:36.857583] [0x00007c2e019cbcc0] [info]    finished model pre-process commands
+
+[2026-09-27 04:26:36.857585] [0x00007c2e019cbcc0] [debug]   Before process command, no need to orient, object id :5
+
+[2026-09-27 04:26:36.857587] [0x00007c2e019cbcc0] [debug]   Before process command, no need to orient, object id :9
+
+[2026-09-27 04:26:36.857589] [0x00007c2e019cbcc0] [info]    before arrange, need_arrange=0, duplicate_count 0, filament_color_changed 0
+[2026-09-27 04:26:36.857591] [0x00007c2e019cbcc0] [debug]   filament_count: 1
+[2026-09-27 04:26:36.857597] [0x00007c2e019cbcc0] [info]    Need to slice for plate 0, total plate count 1 partplates!
+
+[2026-09-27 04:26:36.857605] [0x00007c2e019cbcc0] [info]    Plate 1: pre_check 1, start
+[2026-09-27 04:26:36.857612] [0x00007c2e019cbcc0] [debug]   BuildVolume printable_area clasified as: Rectangle
+[2026-09-27 04:26:36.857618] [0x00007c2e019cbcc0] [info]    update_print_volume_state, print_volume {0, 0, 0} to {270, 270, 256}, got 2 printable istances
+[2026-09-27 04:26:36.857628] [0x00007c2e019cbcc0] [debug]   volume triangle count 12, total 12
+[2026-09-27 04:26:36.857633] [0x00007c2e019cbcc0] [debug]   volume triangle count 12, total 24
+[2026-09-27 04:26:36.857638] [0x00007c2e019cbcc0] [info]    plate 1: load cached data success, go on.
+[2026-09-27 04:26:36.857845] [0x00007c2e019cbcc0] [info]    apply, Line 1184: enter
+[2026-09-27 04:26:36.857859] [0x00007c2e019cbcc0] [info]    apply, has_scarf_joint_seam:false
+[2026-09-27 04:26:36.857862] [0x00007c2e019cbcc0] [info]    apply, has_scarf_joint_seam:false
+[2026-09-27 04:26:36.858213] [0x00007c2e019cbcc0] [info]    apply, got print_diff 119, object_diff 20, region_diff 35, set status to APPLY_STATUS_CHANGED
+[2026-09-27 04:26:36.858271] [0x00007c2e019cbcc0] [info]    apply 1506: found full_config_diff changed.
+[2026-09-27 04:26:36.858458] [0x00007c2e019cbcc0] [info]    apply 1833: found print object changed.
+[2026-09-27 04:26:36.858466] [0x00007c2e019cbcc0] [info]    apply, got new_changed_keys, size=1
+[2026-09-27 04:26:36.858469] [0x00007c2e019cbcc0] [info]    apply, i=0, key=enable_prime_tower
+[2026-09-27 04:26:36.858519] [0x00007c2e019cbcc0] [info]    apply 2119: finished,  this 0x56946ec22fa0, m_modified_count 1, apply_status 1, m_support_used 0
+[2026-09-27 04:26:36.858534] [0x00007c2e019cbcc0] [info]    set no_check to 0:
+[2026-09-27 04:26:36.858580] [0x00007c2e019cbcc0] [info]    start Print::process for partplate 1
+
+[2026-09-27 04:26:36.858583] [0x00007c2e019cbcc0] [info]    cli callback mgr started:  false
+
+[2026-09-27 04:26:36.858587] [0x00007c2e019cbcc0] [info]    set print's callback to default_status_callback.
+[2026-09-27 04:26:36.858594] [0x00007c2e019cbcc0] [info]    printer_model_string: Q2, is_qdt_vendor_preset 0
+[2026-09-27 04:26:36.859849] [0x00007c2e019cbcc0] [info]    process: this=0x56946ec22fa0, enter, use_cache=0, object size=2
+[2026-09-27 04:26:36.859865] [0x00007c2e019cbcc0] [info]    process: total object counts 2 in current print, need to slice 2
+[2026-09-27 04:26:36.859868] [0x00007c2e019cbcc0] [info]    Starting the slicing process.
+[2026-09-27 04:26:36.859876] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=5, warning_step=-1, message=Slicing mesh, message_type=0
+[2026-09-27 04:26:36.859882] [0x00007c2e019cbcc0] [info]    Slicing volumes...
+[2026-09-27 04:26:36.859890] [0x00007c2e019cbcc0] [debug]   slice_mesh to polygons
+[2026-09-27 04:26:36.860030] [0x00007c2e019cbcc0] [debug]   Slicing volumes - removing top empty layers
+[2026-09-27 04:26:36.860044] [0x00007c2e019cbcc0] [debug]   Slicing volumes - make_slices in parallel - begin
+[2026-09-27 04:26:36.860062] [0x00007c2e019cbcc0] [debug]   Slicing volumes - make_slices in parallel - end
+[2026-09-27 04:26:36.860084] [0x00007c2e019cbcc0] [debug]   Slicing objects - fixing slicing errors in parallel - begin
+[2026-09-27 04:26:36.860092] [0x00007c2e019cbcc0] [debug]   Slicing objects - fixing slicing errors in parallel - end
+[2026-09-27 04:26:36.860132] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=15, warning_step=-1, message=Generating walls, message_type=0
+[2026-09-27 04:26:36.860134] [0x00007c2e019cbcc0] [info]    Generating walls...
+[2026-09-27 04:26:36.860136] [0x00007c2e019cbcc0] [debug]   Generating perimeters in parallel - start
+[2026-09-27 04:26:36.860178] [0x00007c2e019cbcc0] [debug]   Generating perimeters in parallel - end
+[2026-09-27 04:26:36.860182] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=5, warning_step=-1, message=Slicing mesh, message_type=0
+[2026-09-27 04:26:36.860185] [0x00007c2e019cbcc0] [info]    Slicing volumes...
+[2026-09-27 04:26:36.860188] [0x00007c2e019cbcc0] [debug]   slice_mesh to polygons
+[2026-09-27 04:26:36.860342] [0x00007c2e019cbcc0] [debug]   Slicing volumes - removing top empty layers
+[2026-09-27 04:26:36.860351] [0x00007c2e019cbcc0] [debug]   Slicing volumes - make_slices in parallel - begin
+[2026-09-27 04:26:36.860368] [0x00007c2e019cbcc0] [debug]   Slicing volumes - make_slices in parallel - end
+[2026-09-27 04:26:36.860373] [0x00007c2e019cbcc0] [debug]   Slicing objects - fixing slicing errors in parallel - begin
+[2026-09-27 04:26:36.860375] [0x00007c2e019cbcc0] [debug]   Slicing objects - fixing slicing errors in parallel - end
+[2026-09-27 04:26:36.860415] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=15, warning_step=-1, message=Generating walls, message_type=0
+[2026-09-27 04:26:36.860419] [0x00007c2e019cbcc0] [info]    Generating walls...
+[2026-09-27 04:26:36.860421] [0x00007c2e019cbcc0] [debug]   Generating perimeters in parallel - start
+[2026-09-27 04:26:36.860580] [0x00007c2e019cbcc0] [debug]   Generating perimeters in parallel - end
+[2026-09-27 04:26:36.860586] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=25, warning_step=-1, message=Generating infill regions, message_type=0
+[2026-09-27 04:26:36.860588] [0x00007c2e019cbcc0] [info]    Detecting solid surfaces...
+[2026-09-27 04:26:36.860590] [0x00007c2e019cbcc0] [debug]   Detecting solid surfaces for region 0 in parallel - start
+[2026-09-27 04:26:36.860615] [0x00007c2e019cbcc0] [debug]   Detecting solid surfaces for region 0 - clipping in parallel - start
+[2026-09-27 04:26:36.860625] [0x00007c2e019cbcc0] [debug]   Detecting solid surfaces for region 0 - clipping in parallel - end
+[2026-09-27 04:26:36.860627] [0x00007c2e019cbcc0] [info]    Preparing fill surfaces...
+[2026-09-27 04:26:36.860629] [0x00007c2e019cbcc0] [info]    Discovering vertical shells...
+[2026-09-27 04:26:36.860631] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - start : cache top / bottom
+[2026-09-27 04:26:36.860642] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - end : cache top / bottom
+[2026-09-27 04:26:36.860648] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - start : ensure vertical wall thickness
+[2026-09-27 04:26:36.860673] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - end
+[2026-09-27 04:26:36.860676] [0x00007c2e019cbcc0] [info]    Processing external surfaces...
+[2026-09-27 04:26:36.860678] [0x00007c2e019cbcc0] [debug]   Collecting surfaces covered with extrusions in parallel - start
+[2026-09-27 04:26:36.860682] [0x00007c2e019cbcc0] [debug]   Collecting surfaces covered with extrusions in parallel - end
+[2026-09-27 04:26:36.860684] [0x00007c2e019cbcc0] [debug]   Processing external surfaces for region 0 in parallel - start
+[2026-09-27 04:26:36.860694] [0x00007c2e019cbcc0] [debug]   Processing external surfaces for region 0 in parallel - end
+[2026-09-27 04:26:36.860696] [0x00007c2e019cbcc0] [info]    Bridge over infill - Start
+[2026-09-27 04:26:36.860706] [0x00007c2e019cbcc0] [info]    Bridge over infill - Directions and expanded surfaces computed
+[2026-09-27 04:26:36.860711] [0x00007c2e019cbcc0] [info]    Bridge over infill - End
+[2026-09-27 04:26:36.860715] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=35, warning_step=-1, message=Generating infill toolpath, message_type=0
+[2026-09-27 04:26:36.860724] [0x00007c2e019cbcc0] [debug]   Filling layers in parallel - end
+[2026-09-27 04:26:36.860726] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=25, warning_step=-1, message=Generating infill regions, message_type=0
+[2026-09-27 04:26:36.860728] [0x00007c2e019cbcc0] [info]    Detecting solid surfaces...
+[2026-09-27 04:26:36.860730] [0x00007c2e019cbcc0] [debug]   Detecting solid surfaces for region 0 in parallel - start
+[2026-09-27 04:26:36.860746] [0x00007c2e019cbcc0] [debug]   Detecting solid surfaces for region 0 - clipping in parallel - start
+[2026-09-27 04:26:36.860757] [0x00007c2e019cbcc0] [debug]   Detecting solid surfaces for region 0 - clipping in parallel - end
+[2026-09-27 04:26:36.860759] [0x00007c2e019cbcc0] [info]    Preparing fill surfaces...
+[2026-09-27 04:26:36.860761] [0x00007c2e019cbcc0] [info]    Discovering vertical shells...
+[2026-09-27 04:26:36.860763] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - start : cache top / bottom
+[2026-09-27 04:26:36.860769] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - end : cache top / bottom
+[2026-09-27 04:26:36.860770] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - start : ensure vertical wall thickness
+[2026-09-27 04:26:36.860782] [0x00007c2e019cbcc0] [debug]   Discovering vertical shells for region 0 in parallel - end
+[2026-09-27 04:26:36.860786] [0x00007c2e019cbcc0] [info]    Processing external surfaces...
+[2026-09-27 04:26:36.860788] [0x00007c2e019cbcc0] [debug]   Collecting surfaces covered with extrusions in parallel - start
+[2026-09-27 04:26:36.860791] [0x00007c2e019cbcc0] [debug]   Collecting surfaces covered with extrusions in parallel - end
+[2026-09-27 04:26:36.860793] [0x00007c2e019cbcc0] [debug]   Processing external surfaces for region 0 in parallel - start
+[2026-09-27 04:26:36.860804] [0x00007c2e019cbcc0] [debug]   Processing external surfaces for region 0 in parallel - end
+[2026-09-27 04:26:36.860806] [0x00007c2e019cbcc0] [info]    Bridge over infill - Start
+[2026-09-27 04:26:36.860835] [0x00007c2e019cbcc0] [info]    Bridge over infill - Directions and expanded surfaces computed
+[2026-09-27 04:26:36.860841] [0x00007c2e019cbcc0] [info]    Bridge over infill - End
+[2026-09-27 04:26:36.860844] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=35, warning_step=-1, message=Generating infill toolpath, message_type=0
+[2026-09-27 04:26:36.860851] [0x00007c2e019cbcc0] [debug]   Filling layers in parallel - end
+[2026-09-27 04:26:36.860853] [0x00007c2e019cbcc0] [debug]   Ironing in parallel - start
+[2026-09-27 04:26:36.860862] [0x00007c2e019cbcc0] [debug]   Ironing in parallel - end
+[2026-09-27 04:26:36.860865] [0x00007c2e019cbcc0] [debug]   Ironing in parallel - start
+[2026-09-27 04:26:36.860868] [0x00007c2e019cbcc0] [debug]   Ironing in parallel - end
+[2026-09-27 04:26:36.860871] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=50, warning_step=-1, message=Checking support necessity, message_type=0
+[2026-09-27 04:26:36.860875] [0x00007c2e019cbcc0] [warning] tree support default to organic support
+[2026-09-27 04:26:36.860902] [0x00007c2df79fa6c0] [debug]   default_status_callback: percent=50, warning_step=-1, message=Checking support necessity, message_type=0
+[2026-09-27 04:26:36.860945] [0x00007c2df79fa6c0] [warning] tree support default to organic support
+[2026-09-27 04:26:36.861047] [0x00007c2e019cbcc0] [debug]   tree support construct finish
+[2026-09-27 04:26:36.861093] [0x00007c2e019cbcc0] [info]    max_cantilever_dist=0
+[2026-09-27 04:26:36.861108] [0x00007c2e019cbcc0] [info]    is_support_necessary takes 0 secs.
+[2026-09-27 04:26:36.861152] [0x00007c2df79fa6c0] [debug]   tree support construct finish
+[2026-09-27 04:26:36.861243] [0x00007c2df79fa6c0] [info]    max_cantilever_dist=0
+[2026-09-27 04:26:36.861266] [0x00007c2df79fa6c0] [info]    is_support_necessary takes 0 secs.
+[2026-09-27 04:26:36.861276] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=71, warning_step=-1, message=Detect overhangs for auto-lift, message_type=0
+[2026-09-27 04:26:36.861298] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=71, warning_step=-1, message=Detect overhangs for auto-lift, message_type=0
+[2026-09-27 04:26:36.861619] [0x00007c2e019cbcc0] [info]    update_filament_maps_to_config: filament maps changed after pre-slicing.
+[2026-09-27 04:26:36.861761] [0x00007c2e019cbcc0] [info]    update_filament_maps_to_config, Line 2859:  extruder_count 1, extruder_volume_type_count 1
+[2026-09-27 04:26:36.861789] [0x00007c2e019cbcc0] [debug]   default_status_callback: percent=70, warning_step=-1, message=Generating skirt & brim, message_type=0
+[2026-09-27 04:26:36.861864] [0x00007c2e019cbcc0] [error]   found slicing or export error for partplate 1
+
+Errors
+[2026-09-27 04:26:36.861878] [0x00007c2e019cbcc0] [info]    record_exit_reson:491 Slicer_Info_Report: plate_id=1, return_code=-100, error_message=Failed slicing the model. Please verify the slicing of all plates on QIDI Studio before uploading.
+
+[2026-09-27 04:26:36.861930] [0x00007c2e019cbcc0] [info]    record_exit_reson:583, saved config to <projects>/fslicer-wall-collapse-v2-20260927/print/0001-classic-reference/result.json
+
+run found error, return -100, exit...
+[2026-09-27 04:26:36.861936] [0x00007c2e019cbcc0] [info]    cli_callback_mgr_t::stop enter.
+[2026-09-27 04:26:36.861938] [0x00007c2e019cbcc0] [info]    cli_callback_mgr_t::stop not started before, return directly.
+[2026-09-27 04:26:36.861947] [0x00007c2e019cbcc0] [info]    remove_backup_path_if_existmodel 0x56946ebe6b10, id 3 remove backup_path 04_26_36#2227483#3
+[2026-09-27 04:26:36.862042] [0x00007c2e019cbcc0] [info]    update_slice_result_valid_state: plate 0 , update slice result from 0 to 0
+[2026-09-27 04:26:36.862046] [0x00007c2e019cbcc0] [info]    update_slice_result_valid_state: plate 0 , update slice result from 0 to 0
+[2026-09-27 04:26:36.862053] [0x00007c2e019cbcc0] [info]    ~PrintObject: this=0x56946eca39b0, m_shared_object 0
+[2026-09-27 04:26:36.862065] [0x00007c2e019cbcc0] [info]    ~PrintObject: this=0x56946eca47e0, m_shared_object 0
+[2026-09-27 04:26:36.862165] [0x00007c2e019cbcc0] [info]    update_slice_result_valid_state: plate 1 , update slice result from 0 to 0
+[2026-09-27 04:26:36.862171] [0x00007c2e019cbcc0] [info]    update_slice_result_valid_state: plate 1 , update slice result from 0 to 0

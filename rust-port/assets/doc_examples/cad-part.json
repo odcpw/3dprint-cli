@@ -1,0 +1,60 @@
+{
+  "schema": "3dp/cad-part/1",
+  "name": "pi5-shelf-case-base",
+  "created_utc": "2026-09-20T11:04:00Z",
+  "brief": {
+    "path": "brief.md",
+    "sha256": "41c006e0a3f5bb52ab73e13eec1c02dec569d504d1eab2c3fa3ec2c0903e3734"
+  },
+  "source": {
+    "path": "assets/base.py",
+    "sha256": "a685faf5386710197ba0c58580ae5497e96461c63e3fe1cfdc834e198f0e5e44"
+  },
+  "exports": [
+    {
+      "format": "step",
+      "object_name": "base",
+      "file": {
+        "path": "assets/base.step",
+        "sha256": "2fb332a47bed515bfc6ca64e97630a16d826099843d0728acff71af45ff159d2"
+      }
+    },
+    {
+      "format": "stl",
+      "object_name": "base",
+      "file": {
+        "path": "assets/base.stl",
+        "sha256": "422d07615ddb97c983e127d89494692dc3683a4d70d550e194d439f8f420f9df"
+      }
+    }
+  ],
+  "toolchain": {
+    "build123d_mcp": "0.3.84",
+    "build123d": "0.11.1",
+    "bd_warehouse": "0.1.0",
+    "augura": "0.2.0",
+    "source": "mcp_version_tool"
+  },
+  "parameters": {
+    "wall_t": 2.4,
+    "floor_t": 3.0,
+    "board_x": 85.0,
+    "board_y": 56.0
+  },
+  "objects": [
+    "base"
+  ],
+  "checks": {
+    "validate_passed": true,
+    "export_check": {
+      "path": "assets/export-check.json",
+      "sha256": "96823227c8e1fd311754cd4f6d71cc80567aaf7d17ba82f7b0b3f62e9c104801"
+    },
+    "printability": {
+      "path": "assets/printability.json",
+      "sha256": "c55162d4fa215525831d4c729388f2b35c95d9f02027704c80c61f559de9d800"
+    },
+    "measure": null
+  },
+  "notes": "Saved with the build123d-mcp script tool; every export hashed on write."
+}

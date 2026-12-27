@@ -1,0 +1,27 @@
+{
+  "initial_geometric_policy": {
+    "adverse_cases": [
+      "one absent bridge anchor",
+      "bridge span above declared bound",
+      "island outside actual pin-tip coverage",
+      "gap collapsed or enlarged beyond range by quantization",
+      "overhang overlap below 0.5",
+      "lost required opening"
+    ],
+    "bridge_anchor_min_width_multiples": 2,
+    "bridge_max_unsupported_span_mm": 12,
+    "contact_gap_mm": {
+      "after_quantization": true,
+      "maximum": 0.32,
+      "minimum": 0.16,
+      "provenance": "Frozen v2 software eligibility bound; unchanged by v3 donor measurements. Not inferred from generated-support profile settings."
+    },
+    "contact_requirement": "Actual previously deposited sacrificial top footprint must cover the intended founded model path footprint. Sparse pin tops do not found all space between them. Carry dependency pin-before-model and derive actual air gap using bead geometry.",
+    "overhang_min_previous_deposited_width_overlap_fraction": 0.5,
+    "physical_status": "unknown; FS08P must obtain ordinary per-run physical acceptance",
+    "status": "frozen conservative numerical eligibility for native software; not measured physical qualification"
+  },
+  "schema": "3dp/public-geometric-policy/1",
+  "scope": "Numerical policy excerpt; private source records are not included.",
+  "source_sha256": "93efa716ff95dc0453eb0a7a23d0e774d99726397cc648dee91dbf88ac338e82"
+}

@@ -1,0 +1,58 @@
+{
+  "filament_changes": null,
+  "total_g": 47.210144,
+  "model_and_support_g": null,
+  "overhead_g": null,
+  "time_s": 110,
+  "preparation_and_flush_tower_s": null,
+  "flush_s": null,
+  "prime_tower_s": null,
+  "time_basis": "total_estimated",
+  "overhead_percent_of_total": null,
+  "purge_only_g": null,
+  "support_only_g": null,
+  "all_discarded_g": null,
+  "measurement_basis": "QIDI slicer estimates, not measured physical consumption",
+  "material_scope": "main_used_g includes model AND supports. overhead_g = total - main; not purge-only or all discarded material. Support/purge/tower grams are not separately available from this report. Negative remainders within two float32 ULPs are reported as zero; raw estimates are retained.",
+  "time_scope": "Flush and Prime tower are subsets of total time. Total minus main also includes preparation; it is not pure switching time.",
+  "plates": [
+    {
+      "plate_id": 1,
+      "filaments": [
+        {
+          "id": 1,
+          "total_g": 45.210144,
+          "model_and_support_g": 45.210148,
+          "overhead_g": 0.0
+        }
+      ],
+      "filament_changes": 0,
+      "total_g": 45.210144,
+      "model_and_support_g": 45.210148,
+      "overhead_g": 0.0,
+      "time_s": 100,
+      "preparation_and_flush_tower_s": 50,
+      "flush_s": null,
+      "prime_tower_s": null
+    },
+    {
+      "plate_id": 2,
+      "filaments": [
+        {
+          "id": 1,
+          "total_g": 2,
+          "model_and_support_g": null,
+          "overhead_g": null
+        }
+      ],
+      "filament_changes": null,
+      "total_g": 2,
+      "model_and_support_g": null,
+      "overhead_g": null,
+      "time_s": 10,
+      "preparation_and_flush_tower_s": null,
+      "flush_s": null,
+      "prime_tower_s": null
+    }
+  ]
+}

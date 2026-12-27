@@ -1,0 +1,9 @@
+{
+  "source": "Synthetic saved snapshot",
+  "queried_utc": "2026-09-21T12:14:00Z",
+  "firmware_state": "ready",
+  "print_stats": {"state": "complete", "filename": "trial-r1.gcode"},
+  "virtual_sdcard": {"is_active": false, "progress": 1.0},
+  "extruder": {"temperature": 146.2, "target": 0},
+  "heater_bed": {"temperature": 53.1, "target": 0}
+}

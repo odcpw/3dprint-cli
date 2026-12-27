@@ -1,0 +1,142 @@
+{
+  "ascii_stl": {
+    "bbox_mm": [
+      10.0,
+      20.0,
+      5.0
+    ],
+    "painted_triangles": 0,
+    "triangles": 1
+  },
+  "binary_stl": {
+    "bbox_mm": [
+      2.75,
+      5.5,
+      2.75
+    ],
+    "painted_triangles": 0,
+    "triangles": 1
+  },
+  "gcode_ascii": {
+    "bbox_mm": [
+      10.0,
+      20.0,
+      5.0
+    ],
+    "filament_cm3": 2.97,
+    "filament_g": 4.25,
+    "filament_mm": 1542.7,
+    "first_command": "M140",
+    "gcode_bbox_mm": [
+      989.0,
+      979.0,
+      0.4
+    ],
+    "gcode_max_mm": [
+      999.0,
+      999.0,
+      0.6
+    ],
+    "gcode_min_mm": [
+      10.0,
+      20.0,
+      0.2
+    ],
+    "has_print_end": true,
+    "has_print_start": true,
+    "layer_height": 0.2,
+    "painted_triangles": 0,
+    "preamble": [
+      "M140"
+    ],
+    "preamble_heat": [
+      "M140"
+    ],
+    "print_time_s": 3723,
+    "triangles": 1,
+    "warning": ""
+  },
+  "gcode_only": {
+    "bbox_mm": null,
+    "filament_cm3": 2.97,
+    "filament_g": 4.25,
+    "filament_mm": 1542.7,
+    "first_command": "M140",
+    "gcode_bbox_mm": [
+      989.0,
+      979.0,
+      0.4
+    ],
+    "gcode_max_mm": [
+      999.0,
+      999.0,
+      0.6
+    ],
+    "gcode_min_mm": [
+      10.0,
+      20.0,
+      0.2
+    ],
+    "has_print_end": true,
+    "has_print_start": true,
+    "layer_height": 0.2,
+    "painted_triangles": 0,
+    "preamble": [
+      "M140"
+    ],
+    "preamble_heat": [
+      "M140"
+    ],
+    "print_time_s": 3723,
+    "triangles": null,
+    "warning": ""
+  },
+  "gcode_painted": {
+    "bbox_mm": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "filament_cm3": 2.97,
+    "filament_g": 4.25,
+    "filament_mm": 1542.7,
+    "first_command": "M140",
+    "gcode_bbox_mm": [
+      989.0,
+      979.0,
+      0.4
+    ],
+    "gcode_max_mm": [
+      999.0,
+      999.0,
+      0.6
+    ],
+    "gcode_min_mm": [
+      10.0,
+      20.0,
+      0.2
+    ],
+    "has_print_end": true,
+    "has_print_start": true,
+    "layer_height": 0.2,
+    "painted_triangles": 20,
+    "preamble": [
+      "M140"
+    ],
+    "preamble_heat": [
+      "M140"
+    ],
+    "print_time_s": 3723,
+    "triangles": 20,
+    "warning": ""
+  },
+  "painted_3mf": {
+    "bbox_mm": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "painted_triangles": 20,
+    "triangles": 20
+  }
+}

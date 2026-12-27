@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+plugin/.mcp.json
+plugin/.mcp.json.bak
+**/target/
+**/node_modules/
+**/__pycache__/
+*.pyc
+*.log
+!rust-port/tests/fixtures/fslicer_walls_reference/collapse-slicer.log
+
+# Keep local workspaces and private links out of commits, including symlinks.
+/jobs
+/output
+/research
+/.beads
+/.cass
+/.doctor
+/.local
+/profiles/machines
+/skills

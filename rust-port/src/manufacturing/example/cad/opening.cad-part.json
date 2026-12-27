@@ -1,0 +1,31 @@
+{
+  "schema": "3dp/cad-part/1",
+  "name": "opening",
+  "created_utc": "2026-09-26T00:00:00Z",
+  "brief": {
+    "path": "../brief/brief.md",
+    "sha256": "0612ebe5683aaf04a6b0760e567be57192dc4f13eb9ae9e42e06f791b2a15c14"
+  },
+  "source": {
+    "path": "opening.py",
+    "sha256": "7a507ea69a0195c275654e3b3c3b0648c3c1ba4393ffc1d144fb1415908ba446"
+  },
+  "exports": [
+    {
+      "format": "stl",
+      "object_name": "opening",
+      "file": {
+        "path": "opening.stl",
+        "sha256": "53b23a4da0a0976c1560825480d03e653c1599d6dcfa4141be3d2b6dbab11882"
+      }
+    }
+  ],
+  "toolchain": {
+    "build123d": "not-executed-software-example",
+    "build123d_mcp": "not-executed-software-example"
+  },
+  "checks": {
+    "validate_passed": false
+  },
+  "notes": "Software-only adapter example: no build123d validation, geometry qualification, slicing, or physical outcome is claimed."
+}
